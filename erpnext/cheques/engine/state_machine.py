@@ -83,11 +83,13 @@ OP_CLEAR = "Clear"  # OUT-02
 OP_CANCEL = "Cancel"  # IN-10 / OUT-06
 # system transitions, never offered to users
 OP_MARK_SETTLED = "Mark Settled"  # outstanding reached zero (computed from Payment Ledger)
+# a completed installment plan has an outstanding again (e.g. a collection was cancelled)
+OP_PLAN_REOPEN = "Plan Reopened"
 # Re-derive Returned / Partially Settled / Settled from the Payment Ledger outstanding
 # of the return Journal Entry (payments matched from outside the module included).
 OP_SYNC_OUTSTANDING = "Outstanding Sync"
 
-SYSTEM_OPERATIONS = frozenset({OP_RECEIVE, OP_ISSUE, OP_MARK_SETTLED, OP_SYNC_OUTSTANDING})
+SYSTEM_OPERATIONS = frozenset({OP_RECEIVE, OP_ISSUE, OP_MARK_SETTLED, OP_SYNC_OUTSTANDING, OP_PLAN_REOPEN})
 
 # Statuses of a returned cheque whose value follows the Payment Ledger. The status
 # is derived from the outstanding amount, so it may also move back (a matched
@@ -124,6 +126,11 @@ def _build_transitions() -> dict[tuple[str, str | None, str], str]:
 	add(INCOMING, _OPEN_RECEIVABLE, OP_INSTALLMENT_PLAN, UNDER_INSTALLMENT)
 	add(INCOMING, UNDER_INSTALLMENT, OP_INSTALLMENT_TERMINATE, RETURNED)
 	add(INCOMING, UNDER_INSTALLMENT, OP_INSTALLMENT_WRITE_OFF, WRITTEN_OFF)
+	add(INCOMING, SETTLED, OP_PLAN_REOPEN, UNDER_INSTALLMENT)
+	# a bounced installment cheque whose debt is still on A6 when the plan closes:
+	# terminated -> an ordinary returned cheque on the customer receivable
+	add(INCOMING, _OPEN_RECEIVABLE, OP_INSTALLMENT_TERMINATE, RETURNED)
+	add(INCOMING, _OPEN_RECEIVABLE, OP_INSTALLMENT_WRITE_OFF, WRITTEN_OFF)
 	add(INCOMING, _OPEN_RECEIVABLE, OP_SETTLE_BY_ASSET, SETTLED_BY_ASSET)
 	add(INCOMING, _OPEN_RECEIVABLE, OP_WRITE_OFF, WRITTEN_OFF)
 	add(INCOMING, IN_SAFE, OP_ENDORSE_WR, ENDORSED_WR)
@@ -184,6 +191,7 @@ OPERATION_ROLES: dict[str, str] = {
 	OP_RECORD_DISHONOUR: ROLE_CHEQUE_MANAGER,
 	OP_MARK_SETTLED: ROLE_CHEQUE_USER,
 	OP_SYNC_OUTSTANDING: ROLE_CHEQUE_USER,
+	OP_PLAN_REOPEN: ROLE_CHEQUE_USER,
 }
 
 # role -> roles that also satisfy it

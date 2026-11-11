@@ -28,7 +28,9 @@ from erpnext.cheques.engine import state_machine as sm
 from erpnext.tests.utils import ERPNextTestSuite
 
 # Final statuses that still accept informational / exceptional operations
-FINAL_WITH_OPERATIONS = {ENDORSED_WOR, ENDORSED_DISHONOURED}
+# Final statuses that still accept operations: endorsed without recourse (rescission,
+# dishonour), and Settled (a completed installment plan can open again: system only)
+FINAL_WITH_OPERATIONS = {ENDORSED_WOR, ENDORSED_DISHONOURED, SETTLED}
 
 
 class TestChequeStateMachine(ERPNextTestSuite):

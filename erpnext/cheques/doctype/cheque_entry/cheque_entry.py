@@ -38,6 +38,7 @@ from erpnext.cheques.constants import (
 	ACC_IN_SAFE,
 	ACC_NOTES_PAYABLE,
 	CHEQUE_DIMENSION_DOCTYPE,
+	CHEQUE_DIMENSION_FIELD,
 	IN_SAFE,
 	INCOMING,
 	ISSUED,
@@ -53,6 +54,14 @@ from erpnext.cheques.constants import (
 from erpnext.cheques.doctype.cheque.cheque import engine_write, find_duplicate_cheque
 from erpnext.cheques.engine.accounts import get_account, get_settings
 from erpnext.cheques.engine.allocation import allocate, reference_rate, validate_references
+from erpnext.cheques.engine.installments import (
+	allocate_credit,
+	get_open_debts,
+	refresh_plan,
+	validate_latest_plan_document,
+	validate_plan_not_closed,
+	validate_plan_open,
+)
 from erpnext.cheques.engine.journal import ChequeJournal, cancel_journal_entry, get_account_currency
 from erpnext.cheques.engine.ledger import get_book_value, get_ledger_exchange_rate, get_return_debt
 from erpnext.cheques.engine.lifecycle import (
@@ -72,6 +81,8 @@ from erpnext.cheques.engine.state_machine import (
 	OP_ISSUE,
 	OP_RECEIVE,
 	OP_REPLACE,
+	OP_SETTLE,
+	derive_outstanding_status,
 	validate_operation_role,
 	validate_transition,
 )
@@ -79,6 +90,10 @@ from erpnext.setup.utils import get_exchange_rate
 
 RECEIVE = "Receive"
 ISSUE = "Issue"
+
+# kinds of replaced cheque (IN-07 / OUT-04)
+HELD = "Held"  # still in A1 / L1
+DEBT = "Debt"  # returned: its outstanding is settled
 
 # per entry type: (direction, operation, party types, account type, invoice doctype,
 #                  invoice party field, invoice party account field, party name field)
@@ -122,6 +137,8 @@ class ChequeEntry(Document):
 		if self.entry_type not in ENTRY_TYPES:
 			frappe.throw(_("Entry type {0} is not available.").format(self.entry_type))
 		self.set_party_details()
+		if self.installment_plan:
+			self.apply_installment_plan()
 		if self.entry_type == ISSUE:
 			self.validate_company_bank_account()
 		self.validate_party_account()
@@ -130,7 +147,7 @@ class ChequeEntry(Document):
 		self.validate_replacements()
 		self.validate_references()
 		self.set_totals()
-		if self.entry_type == RECEIVE:
+		if self.entry_type == RECEIVE and not self.installment_plan:
 			self.check_returned_cheques_limit()
 
 	def before_submit(self):
@@ -146,14 +163,56 @@ class ChequeEntry(Document):
 			self.register_cheques()
 		finally:
 			frappe.flags.pop(ENGINE_RUNNING_FLAG, None)
+		self.refresh_installment_plans()
 
 	def on_cancel(self):
 		validate_operation_role(OP_CANCEL)
+		if self.installment_plan:
+			validate_plan_not_closed(self.installment_plan)
+			validate_latest_plan_document(self.installment_plan, self)
 		frappe.flags[ENGINE_RUNNING_FLAG] = True
 		try:
 			self.cancel_cheques()
 		finally:
 			frappe.flags.pop(ENGINE_RUNNING_FLAG, None)
+		self.refresh_installment_plans()
+
+	def refresh_installment_plans(self):
+		"""The plan schedule follows its ledger; bounced installment cheques paid by
+		these cheques follow theirs."""
+		plans = {self.installment_plan} | {
+			frappe.db.get_value(CHEQUE_DIMENSION_DOCTYPE, name, "installment_plan")
+			for name in self.get_replaced_cheques()
+		}
+		for plan in sorted(p for p in plans if p):
+			for name in frappe.get_all(
+				CHEQUE_DIMENSION_DOCTYPE,
+				filters={"installment_plan": plan, "is_installment_cheque": 1},
+				pluck="name",
+			):
+				sync_outstanding(lock_cheque(name), self.posting_date, self)
+			refresh_plan(plan, self)
+
+	def apply_installment_plan(self):
+		"""INS-03: the cheques pay an installment plan. They are booked on its A6 in
+		its currency, so a later return reopens the plan by itself."""
+		if self.entry_type != RECEIVE:
+			frappe.throw(_("Only received cheques can pay an installment plan."))
+		plan = frappe.get_doc("Cheque Installment Plan", self.installment_plan)
+		if self.docstatus == 0 or self._action == "submit":
+			validate_plan_open(plan, _("receiving a cheque"))
+		if self.party != plan.customer:
+			frappe.throw(_("Installment plan {0} belongs to {1}.").format(plan.name, plan.customer))
+		self.party_account = plan.installments_account
+		if self.currency != plan.currency:
+			frappe.throw(
+				_("One currency per plan: cheques for plan {0} must be in {1}.").format(
+					plan.name, plan.currency
+				),
+				title=_("Currency"),
+			)
+		if self.references:
+			frappe.throw(_("Cheques paying an installment plan cannot be allocated to invoices."))
 
 	# ------------------------------------------------------------------
 	# validation
@@ -236,10 +295,6 @@ class ChequeEntry(Document):
 			if self.entry_type == RECEIVE:
 				if not item.bank:
 					frappe.throw(_("Row #{0}: Drawee Bank is required.").format(item.idx))
-				if item.replaces:
-					frappe.throw(
-						_("Row #{0}: Replacing incoming cheques is not available yet.").format(item.idx)
-					)
 				key = (item.bank, item.drawer_account_no, item.cheque_no)
 				duplicate = find_duplicate_cheque(
 					self.company,
@@ -268,7 +323,11 @@ class ChequeEntry(Document):
 		return list(dict.fromkeys(item.replaces for item in self.items if item.replaces))
 
 	def validate_replacements(self):
-		"""OUT-04 checks; also stores how much of the new cheques goes to the old ones."""
+		"""IN-07 / OUT-04 checks; also stores what the new cheques owe the old ones.
+
+		HELD: the old cheque is still in a clearing account (In Safe / Issued).
+		DEBT: the old cheque was returned; its outstanding is a debt to settle.
+		"""
 		self._coverage = {}
 		for name in self.get_replaced_cheques():
 			old = frappe.get_doc(CHEQUE_DIMENSION_DOCTYPE, name)
@@ -286,30 +345,48 @@ class ChequeEntry(Document):
 						label, name, _(self.config.direction), self.party, self.party_account
 					)
 				)
+			if old.is_installment_cheque and old.installment_plan != self.installment_plan:
+				frappe.throw(
+					_("{0}: cheque {1} pays installment plan {2}; set that plan on this entry.").format(
+						label, name, old.installment_plan
+					)
+				)
 			validate_transition(old.direction, old.status, OP_REPLACE)
-			if old.status == ISSUED:
+			new_total_cheque = self.cheque_round(sum(flt(r.amount) for r in rows))
+			new_total = self.party_round(sum(self.party_amount(r.amount) for r in rows))
+			if old.status in (ISSUED, IN_SAFE):
 				if old.currency != self.currency:
 					frappe.throw(
 						_("{0}: cheque {1} is in {2}; its replacement must be in the same currency.").format(
 							label, name, old.currency
 						)
 					)
-				self._coverage[name] = frappe._dict(
-					kind=ISSUED, cheque=old, need=round_amount(old.amount, old.currency)
-				)
-			else:
-				ledger = get_return_debt(
-					old.return_journal_entry, old.party_type, old.party, old.party_account
-				)
-				new_total = self.party_round(sum(self.party_amount(r.amount) for r in rows))
-				if new_total < ledger.outstanding:
+				if old.is_installment_cheque and new_total_cheque != round_amount(old.amount, old.currency):
 					frappe.throw(
-						_(
-							"{0}: the new cheques ({1}) must cover the outstanding {2} of returned cheque {3}. "
-							"Use a Settle operation for a partial payment."
-						).format(label, new_total, ledger.outstanding, name)
+						_("{0}: an installment cheque must be replaced by exactly {1}.").format(
+							label, old.amount
+						)
 					)
-				self._coverage[name] = frappe._dict(kind=RETURNED, cheque=old, need=ledger.outstanding)
+				self._coverage[name] = frappe._dict(
+					kind=HELD, cheque=old, need=round_amount(old.amount, old.currency)
+				)
+				continue
+
+			ledger = get_return_debt(old.return_journal_entry, old.party_type, old.party, old.party_account)
+			if self.entry_type == ISSUE and new_total < ledger.outstanding:
+				frappe.throw(
+					_(
+						"{0}: the new cheques ({1}) must cover the outstanding {2} of returned cheque {3}. "
+						"Use a Settle operation for a partial payment."
+					).format(label, new_total, ledger.outstanding, name)
+				)
+			if old.is_installment_cheque and new_total > ledger.outstanding:
+				frappe.throw(
+					_(
+						"{0}: cheque {1} has only {2} outstanding; the plan cannot receive more through it."
+					).format(label, name, ledger.outstanding)
+				)
+			self._coverage[name] = frappe._dict(kind=DEBT, cheque=old, need=ledger.outstanding)
 
 	def party_amount(self, amount: float) -> float:
 		"""Cheque amount expressed in the party account currency."""
@@ -360,7 +437,7 @@ class ChequeEntry(Document):
 			covered = 0.0
 			if item.replaces and item.replaces in need:
 				kind = self._coverage[item.replaces].kind
-				if kind == ISSUED:
+				if kind == HELD:
 					take = min(self.cheque_round(item.amount), need[item.replaces])  # cheque currency
 					need[item.replaces] = self.cheque_round(need[item.replaces] - take)
 					covered = self.party_amount(take)
@@ -442,12 +519,12 @@ class ChequeEntry(Document):
 		for item in self.items:
 			cheque = by_idx[item.idx]
 			covered, _left = split[item.idx]
-			if covered and self._coverage[item.replaces].kind != ISSUED:
+			if covered and self._coverage[item.replaces].kind == DEBT:
 				old = replaced[item.replaces]
 				journal.add(
 					self.party_account,
 					cheque.name,
-					debit=covered,
+					**{party_side: covered},
 					exchange_rate=get_ledger_exchange_rate(
 						old.return_journal_entry, old.party_account, old.name
 					),
@@ -456,7 +533,13 @@ class ChequeEntry(Document):
 					**party,
 				)
 
-		allocations = self.get_allocations({idx: left for idx, (_c, left) in split.items()})
+		if self.installment_plan:
+			self.add_plan_credits(journal, split, by_idx)
+		allocations = (
+			{item.idx: [] for item in self.items}
+			if self.installment_plan
+			else self.get_allocations({idx: left for idx, (_c, left) in split.items()})
+		)
 		for item in self.items:
 			for reference, amount in allocations[item.idx]:
 				journal.add(
@@ -470,30 +553,45 @@ class ChequeEntry(Document):
 					**party,
 				)
 
-		# 3. the replaced issued cheques leave L1; any part not re-issued is owed again
+		# 3. replaced cheques still held leave their clearing account at book value;
+		#    any part the new cheques do not replace is owed by / to the party again
 		for name, coverage in self._coverage.items():
-			if coverage.kind != ISSUED:
+			if coverage.kind != HELD:
 				continue
 			old = replaced[name]
-			old_clearing = get_account(self.company, ACC_NOTES_PAYABLE, bank_account=old.company_bank_account)
-			book = get_book_value(old, old_clearing, credit=True)
-			journal.add(old_clearing, old.name, debit=old.amount, base_amount=book.base_amount, clears=True)
+			if receive:
+				old_clearing = get_account(self.company, ACC_IN_SAFE, currency=old.currency)
+				book = get_book_value(old, old_clearing)
+			else:
+				old_clearing = get_account(
+					self.company, ACC_NOTES_PAYABLE, bank_account=old.company_bank_account
+				)
+				book = get_book_value(old, old_clearing, credit=True)
+			journal.add(
+				old_clearing, old.name, **{party_side: old.amount}, base_amount=book.base_amount, clears=True
+			)
 			short = not_covered[name]
 			if short > 0:
 				journal.add(
 					self.party_account,
 					old.name,
-					credit=self.party_amount(short),
+					**{cheque_side: self.party_amount(short)},
 					exchange_rate=self.party_rate(None),
 					**party,
 				)
 
 		# 4. one exchange difference row per group (a new cheque with what it replaces)
-		groups = {}
-		for item in self.items:
-			groups.setdefault(item.replaces or by_idx[item.idx].name, set()).add(by_idx[item.idx].name)
-		for key, members in groups.items():
-			journal.add_exchange_difference(key, members | ({key} if key in replaced else set()))
+		if self.installment_plan:
+			# plan debts carry the dimension of the cheque they came from: balance the whole journal
+			journal.add_exchange_difference(
+				cheques[0].name, {r[CHEQUE_DIMENSION_FIELD] for r in journal.rows}
+			)
+		else:
+			groups = {}
+			for item in self.items:
+				groups.setdefault(item.replaces or by_idx[item.idx].name, set()).add(by_idx[item.idx].name)
+			for key, members in groups.items():
+				journal.add_exchange_difference(key, members | ({key} if key in replaced else set()))
 		je = journal.post()
 
 		self.db_set("journal_entry", je.name)
@@ -504,18 +602,53 @@ class ChequeEntry(Document):
 			save_cheque(cheque)
 
 		for name, old in replaced.items():
-			first_new = next(by_idx[i.idx].name for i in self.items if i.replaces == name)
+			new_names = [by_idx[i.idx].name for i in self.items if i.replaces == name]
+			if self._coverage[name].kind == DEBT and receive:
+				ledger = get_return_debt(
+					old.return_journal_entry, old.party_type, old.party, old.party_account
+				)
+				if ledger.outstanding > 0:
+					# IN-07b partly: the new cheques are a payment, the old one stays returned
+					apply_operation(
+						old,
+						OP_SETTLE,
+						self,
+						self.posting_date,
+						values={"outstanding_amount": ledger.outstanding},
+						journal_entry=je.name,
+						to_status=derive_outstanding_status(ledger.outstanding, old.return_amount),
+						remarks=_("Partly paid by cheque {0}").format(", ".join(new_names)),
+					)
+					continue
 			apply_operation(
 				old,
 				OP_REPLACE,
 				self,
 				self.posting_date,
-				values={"replaced_by": first_new, "location": LOC_NONE, "outstanding_amount": 0},
+				values={"replaced_by": new_names[0], "location": LOC_NONE, "outstanding_amount": 0},
 				journal_entry=je.name,
-				remarks=_("Replaced by {0}").format(
-					", ".join(by_idx[i.idx].name for i in self.items if i.replaces == name)
-				),
+				remarks=_("Replaced by {0}").format(", ".join(new_names)),
 			)
+
+	def add_plan_credits(self, journal, split, by_idx):
+		"""INS-03: what the cheques leave after any replacement pays the plan's debts (R3)."""
+		plan = frappe.get_doc("Cheque Installment Plan", self.installment_plan)
+		debts = get_open_debts(plan)
+		for item in self.items:
+			_covered, left = split[item.idx]
+			if left <= 0:
+				continue
+			for row in allocate_credit(plan, left, debts):
+				journal.add(
+					plan.installments_account,
+					row.cheque,
+					credit=row.amount,
+					exchange_rate=row.exchange_rate,
+					party_type="Customer",
+					party=plan.customer,
+					reference_type="Journal Entry",
+					reference_name=row.journal_entry,
+				)
 
 	def create_cheque(self, item):
 		receive = self.entry_type == RECEIVE
@@ -540,6 +673,8 @@ class ChequeEntry(Document):
 			"exchange_rate": self.exchange_rate,
 			"base_amount": round_amount(flt(item.amount) * flt(self.exchange_rate), self.company_currency),
 			"replaces": item.replaces,
+			"installment_plan": self.installment_plan,
+			"is_installment_cheque": 1 if self.installment_plan else 0,
 			"source_doctype": self.doctype,
 			"source_name": self.name,
 			"remarks": item.remarks,

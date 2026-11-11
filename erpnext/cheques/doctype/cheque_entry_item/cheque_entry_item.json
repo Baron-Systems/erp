@@ -107,7 +107,7 @@
    "label": "Remarks"
   },
   {
-   "description": "Issue: an issued or returned cheque this cheque replaces (OUT-04). Several new cheques may replace one.",
+   "description": "A cheque this one replaces: In Safe / Issued, or Returned / Partially Settled (IN-07 / OUT-04). Several new cheques may replace one.",
    "fieldname": "replaces",
    "fieldtype": "Link",
    "label": "Replaces Cheque",
@@ -127,7 +127,7 @@
  "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-11-11 15:00:00.000000",
+ "modified": "2026-11-13 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque Entry Item",

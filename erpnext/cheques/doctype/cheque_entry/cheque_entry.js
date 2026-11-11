@@ -28,12 +28,15 @@ frappe.ui.form.on("Cheque Entry", {
 				outstanding_amount: [">", 0],
 			},
 		}));
+		frm.set_query("installment_plan", () => ({
+			filters: { customer: frm.doc.party, docstatus: 1, status: ["in", ["Active", "Overdue"]] },
+		}));
 		frm.set_query("replaces", "items", () => ({
 			filters: {
 				company: frm.doc.company,
-				direction: "Outgoing",
+				direction: issue() ? "Outgoing" : "Incoming",
 				party: frm.doc.party,
-				status: ["in", ["Issued", "Returned", "Partially Settled"]],
+				status: ["in", [issue() ? "Issued" : "In Safe", "Returned", "Partially Settled"]],
 			},
 		}));
 	},

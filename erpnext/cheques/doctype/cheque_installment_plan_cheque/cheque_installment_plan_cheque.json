@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "creation": "2026-11-13 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cheque",
+  "cheque_no",
+  "return_journal_entry",
+  "return_date",
+  "account_currency",
+  "outstanding_amount",
+  "exchange_rate",
+  "previous_values"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "cheque",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Returned Cheque",
+   "options": "Cheque",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cheque No",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "return_journal_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Return Journal",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Return Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "account_currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "description": "Outstanding of the returned cheque when the plan was approved (it includes any return charges recovered on that return).",
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Outstanding Taken Over",
+   "options": "account_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Debt Rate",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_values",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Previous Values",
+   "no_copy": 1,
+   "options": "JSON",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-13 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Installment Plan Cheque",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

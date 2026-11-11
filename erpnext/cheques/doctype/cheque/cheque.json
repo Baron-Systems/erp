@@ -66,6 +66,8 @@
   "column_break_links",
   "replaces",
   "replaced_by",
+  "installment_plan",
+  "is_installment_cheque",
   "remarks",
   "history_section",
   "history"
@@ -524,6 +526,24 @@
    "read_only": 1
   },
   {
+   "fieldname": "installment_plan",
+   "fieldtype": "Link",
+   "label": "Installment Plan",
+   "no_copy": 1,
+   "options": "Cheque Installment Plan",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "description": "Received to pay an installment plan: its party account is the plan's A6, so a return reopens the plan.",
+   "fieldname": "is_installment_cheque",
+   "fieldtype": "Check",
+   "label": "Installment Cheque",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks",
@@ -548,7 +568,7 @@
  "index_web_pages_for_search": 0,
  "links": [],
  "max_attachments": 5,
- "modified": "2026-11-12 15:00:00.000000",
+ "modified": "2026-11-13 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque",

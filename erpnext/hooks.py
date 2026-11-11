@@ -456,6 +456,7 @@ scheduler_events = {
 	"hourly": [
 		"erpnext.projects.doctype.project.project.hourly_reminder",
 		"erpnext.cheques.engine.outstanding.sync_all_returned_cheques",
+		"erpnext.cheques.engine.outstanding.refresh_open_plans",
 	],
 	"hourly_long": [],
 	"hourly_maintenance": [

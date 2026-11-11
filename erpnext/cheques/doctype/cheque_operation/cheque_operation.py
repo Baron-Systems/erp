@@ -38,7 +38,10 @@ from erpnext.cheques.constants import (
 	ACC_IN_SAFE,
 	ACC_NOTES_PAYABLE,
 	ACC_RETURNED_FEE_INCOME,
+	ACC_SETTLEMENT_ASSETS,
+	ACC_SETTLEMENT_GAIN,
 	ACC_UNDER_COLLECTION,
+	ACC_WRITE_OFF,
 	CHEQUE_DIMENSION_DOCTYPE,
 	DEPOSIT_POLICY_BLOCK,
 	DEPOSIT_POLICY_WARN,
@@ -56,6 +59,7 @@ from erpnext.cheques.doctype.cheque_operation.endorsement import (
 	EndorsementOperations,
 )
 from erpnext.cheques.engine.accounts import get_account, get_settings
+from erpnext.cheques.engine.installments import refresh_plans_of_cheques, validate_cheque_change_allowed
 from erpnext.cheques.engine.journal import ChequeJournal, cancel_journal_entry, get_account_currency
 from erpnext.cheques.engine.ledger import (
 	get_book_value,
@@ -86,8 +90,10 @@ from erpnext.cheques.engine.state_machine import (
 	OP_RESCIND_ENDORSEMENT,
 	OP_RETURN,
 	OP_SETTLE,
+	OP_SETTLE_BY_ASSET,
 	OP_SETTLE_ENDORSEE,
 	OP_TRANSFER_TO_CUSTOMER,
+	OP_WRITE_OFF,
 	derive_outstanding_status,
 	get_next_status,
 	validate_operation_role,
@@ -103,6 +109,8 @@ IMPLEMENTED_OPERATIONS = {
 		OP_RETURN,
 		OP_REDEPOSIT,
 		OP_SETTLE,
+		OP_SETTLE_BY_ASSET,
+		OP_WRITE_OFF,
 		*ENDORSEMENT_OPERATIONS,
 	),
 	OUTGOING: (OP_CLEAR, OP_RETURN, OP_SETTLE),
@@ -147,6 +155,7 @@ class ChequeOperation(EndorsementOperations, Document):
 			self.post_grouped_journal()
 		finally:
 			frappe.flags.pop(ENGINE_RUNNING_FLAG, None)
+		refresh_plans_of_cheques([item.cheque for item in self.items], self)
 
 	def on_cancel(self):
 		validate_operation_role(OP_CANCEL)
@@ -156,6 +165,7 @@ class ChequeOperation(EndorsementOperations, Document):
 			for item in self.items:
 				cheque = cheques[item.name]
 				validate_is_latest(cheque, self)
+				validate_cheque_change_allowed(cheque)
 				# an operation that created a debt cannot be undone once it is being paid
 				if self.operation_type in (OP_RETURN, OP_TRANSFER_TO_CUSTOMER, OP_RESCIND_ENDORSEMENT):
 					self.validate_debt_not_settled(cheque, cheque.return_journal_entry)
@@ -169,6 +179,12 @@ class ChequeOperation(EndorsementOperations, Document):
 				sync_outstanding(cheque, today(), self)
 		finally:
 			frappe.flags.pop(ENGINE_RUNNING_FLAG, None)
+		refresh_plans_of_cheques([item.cheque for item in self.items], self)
+
+	def fee_account(self, cheque) -> str:
+		if cheque.is_installment_cheque:
+			return frappe.db.get_value("Cheque Installment Plan", cheque.installment_plan, "party_account")
+		return cheque.party_account
 
 	# ------------------------------------------------------------------
 	# common validation
@@ -240,7 +256,7 @@ class ChequeOperation(EndorsementOperations, Document):
 
 	def operation_currency(self, item) -> str:
 		"""Currency the amounts of this operation are given in."""
-		if self.operation_type == OP_SETTLE:
+		if self.operation_type in (OP_SETTLE, OP_SETTLE_BY_ASSET, OP_WRITE_OFF):
 			return item.party_account_currency
 		if self.operation_type == OP_SETTLE_ENDORSEE:
 			account = frappe.db.get_value(CHEQUE_DIMENSION_DOCTYPE, item.cheque, "endorsee_account")
@@ -636,15 +652,19 @@ class ChequeOperation(EndorsementOperations, Document):
 		if flt(item.charges):
 			self.add_bank_charges(journal, cheque, item, self.bank_gl_account(cheque.company_bank_account))
 			if self.recover_charges:
-				fee, fee_rate = self.money_in(cheque.party_account, item.charges)
-				journal.add(cheque.party_account, cheque.name, debit=fee, exchange_rate=fee_rate, **party)
+				# R2: the charges of a returned installment cheque are an ordinary customer
+				# debt, never part of the plan (no fees on installments)
+				fee_account = self.fee_account(cheque)
+				fee, fee_rate = self.money_in(fee_account, item.charges)
+				journal.add(fee_account, cheque.name, debit=fee, exchange_rate=fee_rate, **party)
 				journal.add(
 					get_account(self.company, ACC_RETURNED_FEE_INCOME),
 					cheque.name,
 					credit=self.to_company(item.charges),
 					remark=_("Returned cheque charges recovered from the customer"),
 				)
-				debt = round_amount(debt + fee, cheque.party_account_currency)
+				if fee_account == cheque.party_account:
+					debt = round_amount(debt + fee, cheque.party_account_currency)
 		journal.add_exchange_difference(cheque.name)
 		je = journal.post()
 
@@ -719,6 +739,131 @@ class ChequeOperation(EndorsementOperations, Document):
 					"Cancel or unreconcile them first."
 				).format(_(self.operation_type), frappe.bold(cheque.name), ", ".join(settlements))
 			)
+
+	# ------------------------------------------------------------------
+	# Settle by Asset (IN-08) / Write Off (IN-09)
+	# ------------------------------------------------------------------
+	def validate_open_debt(self, item, cheque):
+		ledger = get_return_debt(
+			cheque.return_journal_entry, cheque.party_type, cheque.party, cheque.party_account
+		)
+		item.outstanding_amount = ledger.outstanding
+		if ledger.outstanding <= 0:
+			frappe.throw(_("Row #{0}: Cheque {1} has nothing outstanding.").format(item.idx, cheque.name))
+		return ledger
+
+	def validate_settle_by_asset(self):
+		self.validate_no_charges()
+		if not (self.asset_description or "").strip() or not self.valuation_document:
+			frappe.throw(_("Describe the asset received and attach its valuation."))
+		for item in self.items:
+			cheque = frappe.get_doc(CHEQUE_DIMENSION_DOCTYPE, item.cheque)
+			self.validate_open_debt(item, cheque)
+			if flt(item.asset_value) <= 0:
+				frappe.throw(_("Row #{0}: Asset Fair Value must be greater than zero.").format(item.idx))
+			get_account(self.company, ACC_SETTLEMENT_ASSETS, currency=cheque.party_account_currency)
+		get_account(self.company, ACC_SETTLEMENT_GAIN)
+		get_account(self.company, ACC_WRITE_OFF)
+
+	def submit_settle_by_asset(self, item, cheque):
+		"""IN-08: Dr A5 at fair value / Cr the debt (all of it); the difference is a
+		settlement gain (G1) or loss (E2), the rate difference an exchange difference."""
+		ledger = self.validate_open_debt(item, cheque)
+		asset_account = get_account(
+			self.company, ACC_SETTLEMENT_ASSETS, currency=cheque.party_account_currency
+		)
+		value, value_rate = self.money_in(asset_account, item.asset_value)
+		debt_rate = get_ledger_exchange_rate(cheque.return_journal_entry, cheque.party_account, cheque.name)
+		difference = self.to_company(flt(item.asset_value) - ledger.outstanding)
+
+		journal = self.journal(cheque, _("Cheque {0} settled by an asset").format(cheque.cheque_no))
+		journal.add(
+			asset_account, cheque.name, debit=value, exchange_rate=value_rate, remark=self.asset_description
+		)
+		journal.add(
+			cheque.party_account,
+			cheque.name,
+			credit=ledger.outstanding,
+			exchange_rate=debt_rate,
+			party_type=cheque.party_type,
+			party=cheque.party,
+			reference_type="Journal Entry",
+			reference_name=cheque.return_journal_entry,
+		)
+		if difference:
+			journal.add(
+				get_account(self.company, ACC_SETTLEMENT_GAIN if difference > 0 else ACC_WRITE_OFF),
+				cheque.name,
+				credit=difference if difference > 0 else 0,
+				debit=-difference if difference < 0 else 0,
+				remark=_("Asset value above the debt") if difference > 0 else _("Asset value below the debt"),
+			)
+		journal.add_exchange_difference(cheque.name)
+		je = journal.post()
+
+		item.journal_entry = je.name
+		item.to_status = get_next_status(cheque.direction, cheque.status, OP_SETTLE_BY_ASSET)
+		apply_operation(
+			cheque,
+			OP_SETTLE_BY_ASSET,
+			self,
+			self.posting_date,
+			values={"outstanding_amount": 0},
+			journal_entry=je.name,
+			amount=ledger.outstanding,
+			remarks=self.asset_description,
+		)
+
+	def validate_write_off(self):
+		self.validate_no_charges()
+		if not (self.write_off_reason or "").strip():
+			frappe.throw(_("Reason is required for a write-off."))
+		get_account(self.company, ACC_WRITE_OFF)
+		for item in self.items:
+			cheque = frappe.get_doc(CHEQUE_DIMENSION_DOCTYPE, item.cheque)
+			if cheque.is_installment_cheque:
+				frappe.throw(
+					_(
+						"Row #{0}: {1} pays installment plan {2}; write it off with the plan closure (INS-06)."
+					).format(item.idx, cheque.name, cheque.installment_plan)
+				)
+			self.validate_open_debt(item, cheque)
+
+	def submit_write_off(self, item, cheque):
+		"""IN-09: Dr E2 / Cr the debt at the value it carries: no exchange difference."""
+		ledger = self.validate_open_debt(item, cheque)
+		debt_rate = get_ledger_exchange_rate(cheque.return_journal_entry, cheque.party_account, cheque.name)
+		journal = self.journal(cheque, _("Cheque {0} written off").format(cheque.cheque_no))
+		journal.add(
+			cheque.party_account,
+			cheque.name,
+			credit=ledger.outstanding,
+			exchange_rate=debt_rate,
+			party_type=cheque.party_type,
+			party=cheque.party,
+			reference_type="Journal Entry",
+			reference_name=cheque.return_journal_entry,
+		)
+		journal.add(
+			get_account(self.company, ACC_WRITE_OFF),
+			cheque.name,
+			debit=round_amount(ledger.outstanding * debt_rate, self.company_currency),
+			remark=self.write_off_reason,
+		)
+		je = journal.post()
+
+		item.journal_entry = je.name
+		item.to_status = get_next_status(cheque.direction, cheque.status, OP_WRITE_OFF)
+		apply_operation(
+			cheque,
+			OP_WRITE_OFF,
+			self,
+			self.posting_date,
+			values={"outstanding_amount": 0},
+			journal_entry=je.name,
+			amount=ledger.outstanding,
+			remarks=self.write_off_reason,
+		)
 
 	# ------------------------------------------------------------------
 	# Settle (IN-06)

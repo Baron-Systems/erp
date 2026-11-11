@@ -14,6 +14,7 @@
   "party_type",
   "party",
   "party_name",
+  "installment_plan",
   "accounts_section",
   "currency",
   "exchange_rate",
@@ -112,6 +113,14 @@
    "in_global_search": 1,
    "label": "Party Name",
    "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.entry_type=='Receive'",
+   "description": "INS-03: the cheques pay this plan (its A6 account, plan currency).",
+   "fieldname": "installment_plan",
+   "fieldtype": "Link",
+   "label": "Installment Plan",
+   "options": "Cheque Installment Plan"
   },
   {
    "fieldname": "accounts_section",
@@ -261,7 +270,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-11 15:00:00.000000",
+ "modified": "2026-11-13 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque Entry",

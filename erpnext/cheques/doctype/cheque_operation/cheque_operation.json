@@ -30,6 +30,11 @@
   "rescission_document",
   "column_break_rescission",
   "cheque_recovered",
+  "settlement_section",
+  "asset_description",
+  "valuation_document",
+  "column_break_settlement",
+  "write_off_reason",
   "currency_section",
   "currency",
   "column_break_currency",
@@ -77,7 +82,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Operation",
-   "options": "Deposit\nCollect\nCash Collect\nReturn\nRedeposit\nSettle\nEndorse With Recourse\nEndorse Without Recourse\nConfirm Endorsement\nEndorsement Return\nEndorsee Settlement\nTransfer to Customer\nDishonoured at Endorsee\nEndorsement Rescission\nClear",
+   "options": "Deposit\nCollect\nCash Collect\nReturn\nRedeposit\nSettle\nSettle by Asset\nWrite Off\nEndorse With Recourse\nEndorse Without Recourse\nConfirm Endorsement\nEndorsement Return\nEndorsee Settlement\nTransfer to Customer\nDishonoured at Endorsee\nEndorsement Rescission\nClear",
    "reqd": 1
   },
   {
@@ -249,6 +254,39 @@
    "no_copy": 1
   },
   {
+   "depends_on": "eval:in_list(['Settle by Asset','Write Off'], doc.operation_type)",
+   "fieldname": "settlement_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement by Asset / Write Off"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Settle by Asset'",
+   "fieldname": "asset_description",
+   "fieldtype": "Small Text",
+   "label": "Asset Received",
+   "mandatory_depends_on": "eval:doc.operation_type=='Settle by Asset'"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Settle by Asset'",
+   "fieldname": "valuation_document",
+   "fieldtype": "Attach",
+   "label": "Valuation Document",
+   "mandatory_depends_on": "eval:doc.operation_type=='Settle by Asset'",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_settlement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:in_list(['Settle by Asset','Write Off'], doc.operation_type)",
+   "fieldname": "write_off_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "mandatory_depends_on": "eval:in_list(['Settle by Asset','Write Off'], doc.operation_type)",
+   "no_copy": 1
+  },
+  {
    "fieldname": "currency_section",
    "fieldtype": "Section Break"
   },
@@ -372,7 +410,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-12 15:00:00.000000",
+ "modified": "2026-11-13 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque Operation",

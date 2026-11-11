@@ -17,6 +17,12 @@ CHEQUE_DOCTYPES = (
 	"cheque_entry",
 	"cheque_operation_item",
 	"cheque_operation",
+	"cheque_installment_plan_cheque",
+	"cheque_installment",
+	"cheque_installment_plan",
+	"cheque_installment_payment",
+	"cheque_installment_closure_item",
+	"cheque_installment_closure",
 )
 
 

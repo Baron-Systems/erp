@@ -55,12 +55,14 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 		self.fx = make_incoming_fixtures()
 		self.inr = self.fx[INR]
 		self.usd = self.fx[USD]
+		# A6 is a receivable (the plan's debt, checked by reconcile_plan) and A5 holds the
+		# asset acquired in a settlement (its fair value): neither carries a cheque's face value
 		self.clearing_accounts = {
 			row.get(role)
 			for table in ("currency_accounts", "bank_accounts")
 			for row in self.fx.settings.get(table)
 			for role in CLEARING_ACCOUNT_ROLES
-			if row.get(role)
+			if row.get(role) and role not in ("installments_receivable_account", "settlement_assets_account")
 		}
 
 	# ------------------------------------------------------------------
@@ -75,6 +77,7 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 				"posting_date": kwargs.pop("posting_date", today()),
 				"party_type": "Customer",
 				"party": party,
+				"party_account": kwargs.pop("party_account", None),
 				"currency": currency,
 				"exchange_rate": rate,
 				"items": [
@@ -404,7 +407,7 @@ class TestIncomingCheques(IncomingChequeTestCase):
 
 		# the rest is paid by a normal Payment Entry matched against the return journal
 		payment = self.make_payment_against(cheque, 615)
-		self.assertIn(name, frappe.flags.get(_PENDING_KEY) or set())
+		self.assertIn(("Cheque", name), frappe.flags.get(_PENDING_KEY) or set())
 		sync_pending_cheques()  # what the commit hook does
 		cheque = self.assert_invariant(name)
 		self.assertEqual((cheque.status, cheque.outstanding_amount), (SETTLED, 0))

@@ -31,21 +31,59 @@ def on_payment_ledger_entry_submit(doc, method=None):
 		return  # the engine syncs its own cheques at the end of the operation
 	if doc.against_voucher_type != "Journal Entry" or not doc.against_voucher_no:
 		return
-	cheque = frappe.db.get_value("Cheque", {"return_journal_entry": doc.against_voucher_no}, "name")
-	if not cheque:
+	cheque = frappe.db.get_value(
+		"Cheque", {"return_journal_entry": doc.against_voucher_no}, ["name", "installment_plan"], as_dict=True
+	)
+	plan = frappe.db.get_value("Cheque Installment Plan", {"journal_entry": doc.against_voucher_no}, "name")
+	if not cheque and not plan:
 		return
 
 	pending = frappe.flags.get(_PENDING_KEY)
 	if pending is None:
 		pending = frappe.flags[_PENDING_KEY] = set()
 		frappe.db.before_commit.add(sync_pending_cheques)
-	pending.add(cheque)
+	if cheque:
+		pending.add(("Cheque", cheque.name))
+		plan = plan or cheque.installment_plan
+	if plan:
+		pending.add(("Cheque Installment Plan", plan))
 
 
 def sync_pending_cheques():
 	pending = frappe.flags.pop(_PENDING_KEY, None) or set()
-	for name in sorted(pending):
-		_safe_sync(name)
+	# cheques first: a plan reads the state of its installment cheques
+	for doctype, name in sorted(pending):
+		if doctype == "Cheque":
+			_safe_sync(name)
+	for doctype, name in sorted(pending):
+		if doctype == "Cheque Installment Plan":
+			_safe_refresh_plan(name)
+
+
+def _safe_refresh_plan(name: str):
+	from erpnext.cheques.engine.installments import refresh_plan
+
+	save_point = "cheque_plan_refresh"
+	frappe.db.savepoint(save_point)
+	try:
+		refresh_plan(name)
+	except Exception:
+		frappe.db.rollback(save_point=save_point)
+		frappe.log_error(
+			title=f"Installment plan refresh failed: {name}", reference_doctype="Cheque Installment Plan"
+		)
+	else:
+		frappe.db.release_savepoint(save_point)
+
+
+def refresh_open_plans():
+	"""Hourly: overdue installments and payments matched outside the module."""
+	for name in frappe.get_all(
+		"Cheque Installment Plan",
+		filters={"docstatus": 1, "status": ("in", ("Active", "Overdue", "Completed"))},
+		pluck="name",
+	):
+		_safe_refresh_plan(name)
 
 
 def _safe_sync(name: str):

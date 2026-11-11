@@ -51,6 +51,9 @@ TRACKED_FIELDS = (
 	"endorsement_confirmation_date",
 	"endorsement_journal_entry",
 	"endorsee_debt_journal_entry",
+	"installment_plan",
+	"party_account",
+	"party_account_currency",
 )
 
 OP_REVERSAL = "Reversal"
