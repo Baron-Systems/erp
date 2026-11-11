@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-11-10 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "currency",
+  "cheques_in_safe_account",
+  "installments_receivable_account",
+  "endorsed_with_recourse_account",
+  "endorsed_liability_account",
+  "settlement_assets_account"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Asset, not Receivable. Holds received cheques until deposit or endorsement.",
+   "fieldname": "cheques_in_safe_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cheques in Safe Account (A1)",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Asset with Account Type Receivable.",
+   "fieldname": "installments_receivable_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cheque Installments Receivable (A6)",
+   "options": "Account"
+  },
+  {
+   "columns": 2,
+   "description": "Asset. Endorsed cheques the company is still liable for (IFRS 9 continuing recognition).",
+   "fieldname": "endorsed_with_recourse_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Endorsed Cheques With Recourse (A7)",
+   "options": "Account"
+  },
+  {
+   "columns": 2,
+   "description": "Liability, not Payable. Associated liability of endorsements with recourse.",
+   "fieldname": "endorsed_liability_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Endorsed Cheques Liability (L2)",
+   "options": "Account"
+  },
+  {
+   "description": "Asset received from a customer to settle a returned cheque.",
+   "fieldname": "settlement_assets_account",
+   "fieldtype": "Link",
+   "label": "Assets Acquired in Settlement (A5)",
+   "options": "Account"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Settings Currency Account",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

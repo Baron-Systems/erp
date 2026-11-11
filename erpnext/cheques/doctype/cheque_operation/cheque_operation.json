@@ -1,0 +1,300 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "direction",
+  "operation_type",
+  "company",
+  "posting_date",
+  "column_break_main",
+  "bank_account",
+  "paid_to",
+  "return_reason",
+  "recover_charges",
+  "currency_section",
+  "currency",
+  "column_break_currency",
+  "exchange_rate",
+  "cheques_section",
+  "items",
+  "totals_section",
+  "total_amount",
+  "column_break_totals",
+  "total_allocated_amount",
+  "total_charges",
+  "more_info_section",
+  "remarks",
+  "column_break_more",
+  "journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "CHQO-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CHQO-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Incoming",
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Direction",
+   "options": "Incoming\nOutgoing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operation_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Operation",
+   "options": "Deposit\nCollect\nCash Collect\nReturn\nSettle\nClear",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:in_list(['Deposit','Collect','Clear'], doc.operation_type)",
+   "description": "Deposit: bank to deposit in. Collect / Clear: set from the cheques.",
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Company Bank Account",
+   "mandatory_depends_on": "eval:doc.operation_type=='Deposit'",
+   "options": "Bank Account"
+  },
+  {
+   "depends_on": "eval:in_list(['Cash Collect','Settle'], doc.operation_type)",
+   "description": "Incoming: account that receives the money. Outgoing settle: account the money is paid from.",
+   "fieldname": "paid_to",
+   "fieldtype": "Link",
+   "label": "Cash / Bank Account",
+   "mandatory_depends_on": "eval:in_list(['Cash Collect','Settle'], doc.operation_type)",
+   "options": "Account"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Return'",
+   "fieldname": "return_reason",
+   "fieldtype": "Link",
+   "label": "Return Reason",
+   "mandatory_depends_on": "eval:doc.operation_type=='Return'",
+   "options": "Cheque Return Reason"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.operation_type=='Return' && doc.direction=='Incoming'",
+   "fieldname": "recover_charges",
+   "fieldtype": "Check",
+   "label": "Charge Bank Charges to Customer"
+  },
+  {
+   "fieldname": "currency_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Cheque currency; for Settle, the party account currency.",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_currency",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Rate on the posting date. Internal moves (deposit) use the book value of each cheque instead.",
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "9"
+  },
+  {
+   "fieldname": "cheques_section",
+   "fieldtype": "Section Break",
+   "label": "Cheques"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Cheques",
+   "options": "Cheque Operation Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Cheque Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Settle'",
+   "fieldname": "total_allocated_amount",
+   "fieldtype": "Currency",
+   "label": "Total Settled",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:in_list(['Collect','Return','Clear'], doc.operation_type)",
+   "fieldname": "total_charges",
+   "fieldtype": "Currency",
+   "label": "Total Bank Charges",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "more_info_section",
+   "fieldtype": "Section Break",
+   "label": "More Information"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "column_break_more",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Deposit only; other operations post one journal per cheque (see the cheques table).",
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Cheque Operation",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Operation",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "operation_type",
+ "track_changes": 1
+}

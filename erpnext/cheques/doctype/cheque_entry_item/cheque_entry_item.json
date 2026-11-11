@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cheque_no",
+  "bank",
+  "drawer_account_no",
+  "drawer_name",
+  "due_date",
+  "amount",
+  "column_break_item",
+  "bank_branch",
+  "issue_date",
+  "currency",
+  "cheque",
+  "remarks",
+  "replaces",
+  "replaced_previous_values"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cheque No",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Receive: bank the cheque is drawn on (required).",
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Drawee Bank",
+   "options": "Bank"
+  },
+  {
+   "columns": 1,
+   "fieldname": "drawer_account_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Drawer Account No"
+  },
+  {
+   "columns": 2,
+   "fieldname": "drawer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Drawer Name"
+  },
+  {
+   "columns": 1,
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_item",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "Bank Branch"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cheque",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cheque",
+   "no_copy": 1,
+   "options": "Cheque",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "description": "Issue: an issued or returned cheque this cheque replaces (OUT-04). Several new cheques may replace one.",
+   "fieldname": "replaces",
+   "fieldtype": "Link",
+   "label": "Replaces Cheque",
+   "options": "Cheque"
+  },
+  {
+   "fieldname": "replaced_previous_values",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Replaced Cheque Previous Values",
+   "no_copy": 1,
+   "options": "JSON",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-11 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Entry Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,227 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-11-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_break_company",
+  "cost_center",
+  "currency_accounts_section",
+  "currency_accounts",
+  "bank_accounts_section",
+  "bank_accounts",
+  "pl_accounts_section",
+  "bank_charges_account",
+  "write_off_account",
+  "column_break_pl",
+  "returned_fee_income_account",
+  "settlement_gain_account",
+  "policy_section",
+  "default_endorsement_type",
+  "deposit_before_due_date",
+  "clearing_days",
+  "column_break_policy",
+  "reminder_days",
+  "endorsement_confirmation_days",
+  "returned_cheques_limit",
+  "returned_cheques_action"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_company",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Used on P&L lines (bank charges, write-offs, gains).",
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "currency_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts per Currency"
+  },
+  {
+   "fieldname": "currency_accounts",
+   "fieldtype": "Table",
+   "label": "Currency Accounts",
+   "options": "Cheque Settings Currency Account"
+  },
+  {
+   "fieldname": "bank_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts per Company Bank Account"
+  },
+  {
+   "fieldname": "bank_accounts",
+   "fieldtype": "Table",
+   "label": "Bank Accounts",
+   "options": "Cheque Settings Bank Account"
+  },
+  {
+   "fieldname": "pl_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Profit and Loss Accounts (Company Currency)"
+  },
+  {
+   "fieldname": "bank_charges_account",
+   "fieldtype": "Link",
+   "label": "Bank Charges Account (E1)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "write_off_account",
+   "fieldtype": "Link",
+   "label": "Bad Debts / Settlement Loss Account (E2)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_pl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "returned_fee_income_account",
+   "fieldtype": "Link",
+   "label": "Returned Cheque Fee Recovery Income (I1)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "settlement_gain_account",
+   "fieldtype": "Link",
+   "label": "Debt Settlement Gain Account (G1)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "policy_section",
+   "fieldtype": "Section Break",
+   "label": "Policies"
+  },
+  {
+   "default": "With Recourse",
+   "fieldname": "default_endorsement_type",
+   "fieldtype": "Select",
+   "label": "Default Endorsement Type",
+   "options": "With Recourse\nWithout Recourse",
+   "reqd": 1
+  },
+  {
+   "default": "Warn",
+   "fieldname": "deposit_before_due_date",
+   "fieldtype": "Select",
+   "label": "Deposit Before Due Date",
+   "options": "Allow\nWarn\nBlock",
+   "reqd": 1
+  },
+  {
+   "default": "3",
+   "description": "Days after deposit before an uncollected cheque is reported as delayed.",
+   "fieldname": "clearing_days",
+   "fieldtype": "Int",
+   "label": "Clearing Days",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_policy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "reminder_days",
+   "fieldtype": "Int",
+   "label": "Reminder Days Before Due Date",
+   "non_negative": 1
+  },
+  {
+   "default": "7",
+   "description": "Days after due date before an unconfirmed endorsement with recourse is reported.",
+   "fieldname": "endorsement_confirmation_days",
+   "fieldtype": "Int",
+   "label": "Endorsement Confirmation Days",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "0 disables the check.",
+   "fieldname": "returned_cheques_limit",
+   "fieldtype": "Int",
+   "label": "Returned Cheques Limit per Customer",
+   "non_negative": 1
+  },
+  {
+   "default": "Warn",
+   "depends_on": "eval:doc.returned_cheques_limit > 0",
+   "fieldname": "returned_cheques_action",
+   "fieldtype": "Select",
+   "label": "When Limit Is Exceeded",
+   "options": "Warn\nBlock"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque User"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

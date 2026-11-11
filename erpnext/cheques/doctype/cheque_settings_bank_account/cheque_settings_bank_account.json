@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "creation": "2026-11-10 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "bank_account",
+  "currency",
+  "under_collection_account",
+  "notes_payable_account"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bank Account",
+   "options": "Bank Account",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "description": "Currency of the bank account's GL account.",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "description": "Asset, not Receivable. Cheques deposited in this bank and not yet cleared.",
+   "fieldname": "under_collection_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cheques Under Collection Account (A2)",
+   "options": "Account"
+  },
+  {
+   "columns": 3,
+   "description": "Liability, not Payable. Cheques issued from this bank and not yet cleared.",
+   "fieldname": "notes_payable_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Issued Cheques Account (L1)",
+   "options": "Account"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Settings Bank Account",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

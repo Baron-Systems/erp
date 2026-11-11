@@ -63,7 +63,10 @@ welcome_email = "erpnext.setup.utils.welcome_email"
 setup_wizard_requires = "assets/erpnext/js/setup_wizard.js"
 setup_wizard_stages = "erpnext.setup.setup_wizard.setup_wizard.get_setup_stages"
 
-after_install = "erpnext.setup.install.after_install"
+after_install = [
+	"erpnext.setup.install.after_install",
+	"erpnext.cheques.setup.after_install",
+]
 
 boot_session = "erpnext.startup.boot.boot_session"
 notification_config = "erpnext.startup.notifications.get_notification_config"
@@ -354,6 +357,19 @@ doc_events = {
 		"on_submit": "erpnext.stock.doctype.material_request.material_request.update_completed_and_requested_qty",
 		"on_cancel": "erpnext.stock.doctype.material_request.material_request.update_completed_and_requested_qty",
 	},
+	"Journal Entry": {
+		"validate": "erpnext.cheques.journal_entry_guard.validate",
+		"before_update_after_submit": "erpnext.cheques.journal_entry_guard.before_update_after_submit",
+		"before_cancel": "erpnext.cheques.journal_entry_guard.before_cancel",
+		"on_trash": "erpnext.cheques.journal_entry_guard.on_trash",
+	},
+	"Payment Ledger Entry": {
+		"on_submit": "erpnext.cheques.engine.outstanding.on_payment_ledger_entry_submit",
+	},
+	"Cheque Print Template": {
+		"on_update": "erpnext.cheques.print_format.on_cheque_print_template_update",
+		"on_trash": "erpnext.cheques.print_format.on_cheque_print_template_trash",
+	},
 	"User": {
 		"after_insert": "frappe.contacts.doctype.contact.contact.update_contact",
 		"validate": "erpnext.setup.doctype.employee.employee.validate_employee_role",
@@ -439,6 +455,7 @@ scheduler_events = {
 	},
 	"hourly": [
 		"erpnext.projects.doctype.project.project.hourly_reminder",
+		"erpnext.cheques.engine.outstanding.sync_all_returned_cheques",
 	],
 	"hourly_long": [],
 	"hourly_maintenance": [

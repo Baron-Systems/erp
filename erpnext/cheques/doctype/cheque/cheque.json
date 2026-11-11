@@ -1,0 +1,551 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "direction",
+  "cheque_no",
+  "amount",
+  "amount_in_words",
+  "currency",
+  "column_break_main",
+  "status",
+  "location",
+  "due_date",
+  "company",
+  "party_section",
+  "party_type",
+  "party",
+  "party_name",
+  "column_break_party",
+  "original_customer",
+  "party_account",
+  "party_account_currency",
+  "cheque_details_section",
+  "bank",
+  "bank_branch",
+  "drawer_account_no",
+  "column_break_details",
+  "drawer_name",
+  "issue_date",
+  "receipt_date",
+  "deposit_date",
+  "collection_date",
+  "company_bank_account",
+  "amounts_section",
+  "exchange_rate",
+  "base_amount",
+  "column_break_amounts",
+  "return_amount",
+  "outstanding_amount",
+  "endorsement_section",
+  "endorsement_type",
+  "endorsee",
+  "column_break_endorsement",
+  "endorsement_date",
+  "return_section",
+  "return_date",
+  "return_reason",
+  "column_break_return",
+  "return_journal_entry",
+  "returned_count",
+  "links_section",
+  "source_doctype",
+  "source_name",
+  "journal_entry",
+  "column_break_links",
+  "replaces",
+  "replaced_by",
+  "remarks",
+  "history_section",
+  "history"
+ ],
+ "fields": [
+  {
+   "default": "CHQ-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CHQ-.YYYY.-",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Direction",
+   "no_copy": 1,
+   "options": "Incoming\nOutgoing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Cheque No",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_in_words",
+   "fieldtype": "Data",
+   "label": "Amount in Words",
+   "length": 500,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "no_copy": 1,
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "In Safe\nDeposited\nCollected\nReturned\nPartially Settled\nSettled\nUnder Installment\nReplaced\nSettled by Asset\nWritten Off\nEndorsed (With Recourse)\nEndorsed (Without Recourse)\nEndorsement Cleared\nEndorsed Returned\nCancelled\nIssued\nCleared",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Select",
+   "label": "Location",
+   "no_copy": 1,
+   "options": "Safe\nBank\nEndorsee\nParty\nNone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "no_copy": 1,
+   "options": "Company",
+   "read_only": 1,
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "party_section",
+   "fieldtype": "Section Break",
+   "label": "Party"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "no_copy": 1,
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Party",
+   "no_copy": 1,
+   "options": "party_type",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "label": "Party Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_party",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Customer who gave the cheque, kept when the cheque is endorsed.",
+   "fieldname": "original_customer",
+   "fieldtype": "Link",
+   "label": "Original Customer",
+   "no_copy": 1,
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "description": "Receivable / payable account credited when the cheque was received. A returned cheque is charged back to this account.",
+   "fieldname": "party_account",
+   "fieldtype": "Link",
+   "label": "Party Account",
+   "no_copy": 1,
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party_account_currency",
+   "fieldtype": "Link",
+   "label": "Party Account Currency",
+   "no_copy": 1,
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Details"
+  },
+  {
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Drawee Bank",
+   "no_copy": 1,
+   "options": "Bank",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "Bank Branch",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "drawer_account_no",
+   "fieldtype": "Data",
+   "label": "Drawer Account No",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "drawer_name",
+   "fieldtype": "Data",
+   "label": "Drawer Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Cheque Date (Written)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_date",
+   "fieldtype": "Date",
+   "label": "Receipt / Issue Posting Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "deposit_date",
+   "fieldtype": "Date",
+   "label": "Deposit Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "collection_date",
+   "fieldtype": "Date",
+   "label": "Collection Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Issuing account for outgoing cheques; deposit account for incoming cheques.",
+   "fieldname": "company_bank_account",
+   "fieldtype": "Link",
+   "label": "Company Bank Account",
+   "no_copy": 1,
+   "options": "Bank Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "no_copy": 1,
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_amount",
+   "fieldtype": "Currency",
+   "label": "Amount (Company Currency)",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_amounts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Debt charged back to the party when the cheque was returned (cheque amount and recovered charges), in the party account currency.",
+   "fieldname": "return_amount",
+   "fieldtype": "Currency",
+   "label": "Returned Debt",
+   "no_copy": 1,
+   "options": "party_account_currency",
+   "read_only": 1
+  },
+  {
+   "description": "Computed from the Payment Ledger of the return Journal Entry; includes payments matched outside the Cheques module.",
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding Amount",
+   "no_copy": 1,
+   "options": "party_account_currency",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.endorsement_type",
+   "fieldname": "endorsement_section",
+   "fieldtype": "Section Break",
+   "label": "Endorsement"
+  },
+  {
+   "fieldname": "endorsement_type",
+   "fieldtype": "Select",
+   "label": "Endorsement Type",
+   "no_copy": 1,
+   "options": "\nWith Recourse\nWithout Recourse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "endorsee",
+   "fieldtype": "Link",
+   "label": "Endorsee (Supplier)",
+   "no_copy": 1,
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_endorsement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "endorsement_date",
+   "fieldtype": "Date",
+   "label": "Endorsement Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.return_date",
+   "fieldname": "return_section",
+   "fieldtype": "Section Break",
+   "label": "Return"
+  },
+  {
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "label": "Return Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_reason",
+   "fieldtype": "Link",
+   "label": "Return Reason",
+   "no_copy": 1,
+   "options": "Cheque Return Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_return",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Debit voucher in the party ledger that carries the cheque's outstanding.",
+   "fieldname": "return_journal_entry",
+   "fieldtype": "Link",
+   "label": "Return Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "returned_count",
+   "fieldtype": "Int",
+   "label": "Times Returned",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source Document Type",
+   "no_copy": 1,
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Document",
+   "no_copy": 1,
+   "options": "source_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Creation Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_links",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "replaces",
+   "fieldtype": "Link",
+   "label": "Replaces Cheque",
+   "no_copy": 1,
+   "options": "Cheque",
+   "read_only": 1
+  },
+  {
+   "fieldname": "replaced_by",
+   "fieldtype": "Link",
+   "label": "Replaced By Cheque",
+   "no_copy": 1,
+   "options": "Cheque",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "history",
+   "fieldtype": "Table",
+   "label": "History",
+   "no_copy": 1,
+   "options": "Cheque History",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "max_attachments": 5,
+ "modified": "2026-11-11 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque User"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cheque Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "search_fields": "cheque_no,party,amount,status,due_date",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "cheque_no",
+ "track_changes": 1
+}
