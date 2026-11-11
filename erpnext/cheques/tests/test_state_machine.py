@@ -6,6 +6,7 @@ import frappe
 from erpnext.cheques.constants import (
 	CANCELLED,
 	DEPOSITED,
+	ENDORSED_DISHONOURED,
 	ENDORSED_RETURNED,
 	ENDORSED_WOR,
 	ENDORSED_WR,
@@ -27,7 +28,7 @@ from erpnext.cheques.engine import state_machine as sm
 from erpnext.tests.utils import ERPNextTestSuite
 
 # Final statuses that still accept informational / exceptional operations
-FINAL_WITH_OPERATIONS = {ENDORSED_WOR}
+FINAL_WITH_OPERATIONS = {ENDORSED_WOR, ENDORSED_DISHONOURED}
 
 
 class TestChequeStateMachine(ERPNextTestSuite):

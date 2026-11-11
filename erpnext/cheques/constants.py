@@ -62,6 +62,9 @@ ENDORSED_WR = "Endorsed (With Recourse)"
 ENDORSED_WOR = "Endorsed (Without Recourse)"
 ENDORSEMENT_CLEARED = "Endorsement Cleared"
 ENDORSED_RETURNED = "Endorsed Returned"
+# Endorsed without recourse and dishonoured by the drawer while the endorsee
+# holds it: information only, the cheque stays derecognised.
+ENDORSED_DISHONOURED = "Endorsed Dishonoured"
 CANCELLED = "Cancelled"
 ISSUED = "Issued"
 CLEARED = "Cleared"
@@ -81,6 +84,7 @@ INCOMING_STATUSES = (
 	ENDORSED_WOR,
 	ENDORSEMENT_CLEARED,
 	ENDORSED_RETURNED,
+	ENDORSED_DISHONOURED,
 	CANCELLED,
 )
 
@@ -107,6 +111,7 @@ FINAL_STATUSES = frozenset(
 		SETTLED_BY_ASSET,
 		WRITTEN_OFF,
 		ENDORSED_WOR,
+		ENDORSED_DISHONOURED,
 		ENDORSEMENT_CLEARED,
 		CANCELLED,
 		CLEARED,

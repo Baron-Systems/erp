@@ -46,8 +46,13 @@
   "endorsement_section",
   "endorsement_type",
   "endorsee",
+  "endorsee_account",
+  "endorsement_accepted_amount",
   "column_break_endorsement",
   "endorsement_date",
+  "endorsement_confirmation_date",
+  "endorsement_journal_entry",
+  "endorsee_debt_journal_entry",
   "return_section",
   "return_date",
   "return_reason",
@@ -132,7 +137,7 @@
    "in_standard_filter": 1,
    "label": "Status",
    "no_copy": 1,
-   "options": "In Safe\nDeposited\nCollected\nReturned\nPartially Settled\nSettled\nUnder Installment\nReplaced\nSettled by Asset\nWritten Off\nEndorsed (With Recourse)\nEndorsed (Without Recourse)\nEndorsement Cleared\nEndorsed Returned\nCancelled\nIssued\nCleared",
+   "options": "In Safe\nDeposited\nCollected\nReturned\nPartially Settled\nSettled\nUnder Installment\nReplaced\nSettled by Asset\nWritten Off\nEndorsed (With Recourse)\nEndorsed (Without Recourse)\nEndorsement Cleared\nEndorsed Returned\nEndorsed Dishonoured\nCancelled\nIssued\nCleared",
    "read_only": 1,
    "search_index": 1
   },
@@ -374,6 +379,23 @@
    "read_only": 1
   },
   {
+   "fieldname": "endorsee_account",
+   "fieldtype": "Link",
+   "label": "Endorsee Account",
+   "no_copy": 1,
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "description": "Without recourse: the value the endorsee accepted the cheque at (cheque currency); the rest was a loss.",
+   "fieldname": "endorsement_accepted_amount",
+   "fieldtype": "Currency",
+   "label": "Accepted by Endorsee",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break_endorsement",
    "fieldtype": "Column Break"
   },
@@ -382,6 +404,30 @@
    "fieldtype": "Date",
    "label": "Endorsement Date",
    "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "endorsement_confirmation_date",
+   "fieldtype": "Date",
+   "label": "Endorsement Confirmed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "endorsement_journal_entry",
+   "fieldtype": "Link",
+   "label": "Endorsement Journal",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "description": "Endorsement returned by the endorsee: the supplier debt that is payable again, matched in the Payment Ledger.",
+   "fieldname": "endorsee_debt_journal_entry",
+   "fieldtype": "Link",
+   "label": "Endorsee Debt Journal",
+   "no_copy": 1,
+   "options": "Journal Entry",
    "read_only": 1
   },
   {
@@ -502,7 +548,7 @@
  "index_web_pages_for_search": 0,
  "links": [],
  "max_attachments": 5,
- "modified": "2026-11-11 18:00:00.000000",
+ "modified": "2026-11-12 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque",

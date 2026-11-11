@@ -16,6 +16,8 @@
   "party_account_currency",
   "outstanding_amount",
   "allocated_amount",
+  "accepted_amount",
+  "refund_amount",
   "charges",
   "from_status",
   "to_status",
@@ -104,12 +106,30 @@
   },
   {
    "columns": 1,
-   "depends_on": "eval:parent.operation_type=='Settle'",
+   "depends_on": "eval:in_list(['Settle','Endorsee Settlement'], parent.operation_type)",
    "fieldname": "allocated_amount",
    "fieldtype": "Currency",
    "in_list_view": 1,
    "label": "Settled Amount",
    "options": "party_account_currency"
+  },
+  {
+   "depends_on": "eval:parent.operation_type=='Endorse Without Recourse'",
+   "description": "Value the endorsee accepts the cheque at (cheque currency). Defaults to the face amount.",
+   "fieldname": "accepted_amount",
+   "fieldtype": "Currency",
+   "label": "Accepted Amount",
+   "no_copy": 0,
+   "options": "currency",
+   "read_only": 0
+  },
+  {
+   "depends_on": "eval:parent.operation_type=='Endorsement Rescission'",
+   "description": "What we return to the endorsee (cheque currency). Defaults to the value it accepted.",
+   "fieldname": "refund_amount",
+   "fieldtype": "Currency",
+   "label": "Refund to Endorsee",
+   "options": "currency"
   },
   {
    "columns": 1,
@@ -159,7 +179,7 @@
  "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-11-11 15:00:00.000000",
+ "modified": "2026-11-12 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque Operation Item",

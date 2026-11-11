@@ -111,6 +111,15 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 			doc.submit()
 		return doc
 
+	def assertFailsWith(self, exception, pattern, func, *args, **kwargs):
+		"""assertFails that also checks the reason (message) of the failure."""
+		frappe.db.savepoint("cheque_test")
+		try:
+			with self.assertRaisesRegex(exception, pattern):
+				func(*args, **kwargs)
+		finally:
+			frappe.db.rollback(save_point="cheque_test")
+
 	def assertFails(self, exception, func, *args, **kwargs):
 		"""assertRaises that also undoes what the failed call wrote before raising
 		(a real request is rolled back as a whole; a test transaction is not)."""
@@ -171,20 +180,49 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 		entry.reload()
 		return [item.cheque for item in entry.items]
 
+	def expected_holdings(self, cheque) -> dict:
+		"""Clearing accounts that must carry the cheque in its status, with the sign:
+		assets a debit (+), liabilities a credit (-). Everything else must be zero."""
+		from erpnext.cheques.constants import (
+			ACC_ENDORSED_WR_ASSET,
+			ACC_ENDORSED_WR_LIABILITY,
+			ACC_IN_SAFE,
+			ACC_NOTES_PAYABLE,
+			ACC_UNDER_COLLECTION,
+			ENDORSED_RETURNED,
+			ENDORSED_WR,
+		)
+		from erpnext.cheques.engine.accounts import get_account
+
+		def acc(role, **kw):
+			return get_account(cheque.company, role, **kw)
+
+		currency, bank = cheque.currency, cheque.company_bank_account
+		return {
+			IN_SAFE: {acc(ACC_IN_SAFE, currency=currency): 1},
+			DEPOSITED: {acc(ACC_UNDER_COLLECTION, bank_account=bank): 1} if bank else {},
+			ISSUED: {acc(ACC_NOTES_PAYABLE, bank_account=bank): -1} if bank else {},
+			ENDORSED_WR: {
+				acc(ACC_ENDORSED_WR_ASSET, currency=currency): 1,
+				acc(ACC_ENDORSED_WR_LIABILITY, currency=currency): -1,
+			},
+			ENDORSED_RETURNED: {acc(ACC_ENDORSED_WR_ASSET, currency=currency): 1},
+		}.get(cheque.status, {})
+
 	def assert_invariant(self, name, account=None):
-		"""Clearing balances of the cheque match its status."""
+		"""Clearing balances of the cheque match its status (``account``, when given,
+		must be one of the accounts expected to hold it)."""
 		cheque = self.cheque(name)
 		balances = {
 			acc: bal for acc, bal in get_gl_balances(cheque.name).items() if acc in self.clearing_accounts
 		}
-		if cheque.status in (IN_SAFE, DEPOSITED, ISSUED):
-			self.assertEqual(list(balances), [account], f"{cheque.name} {cheque.status}: {balances}")
-			# assets carry a debit, issued cheques (L1, a liability) a credit
-			sign = -1 if cheque.status == ISSUED else 1
-			self.assertEqual(balances[account].amount, sign * cheque.amount)
-			self.assertGreater(sign * balances[account].base_amount, 0)
-		else:
-			self.assertEqual(balances, {}, f"{cheque.name} {cheque.status} must hold no clearing balance")
+		expected = self.expected_holdings(cheque)
+		if account:
+			self.assertIn(account, expected, f"{cheque.name} {cheque.status} is not expected on {account}")
+		self.assertEqual(set(balances), set(expected), f"{cheque.name} {cheque.status}: {balances}")
+		for acc, sign in expected.items():
+			self.assertEqual(balances[acc].amount, sign * cheque.amount, f"{cheque.name} {acc}")
+			self.assertGreater(sign * balances[acc].base_amount, 0, f"{cheque.name} {acc}")
 
 		if cheque.return_journal_entry and cheque.status in (RETURNED, PARTIALLY_SETTLED, SETTLED):
 			ledger = get_return_debt(

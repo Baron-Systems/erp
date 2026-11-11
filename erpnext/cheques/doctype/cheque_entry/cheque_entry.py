@@ -52,6 +52,7 @@ from erpnext.cheques.constants import (
 )
 from erpnext.cheques.doctype.cheque.cheque import engine_write, find_duplicate_cheque
 from erpnext.cheques.engine.accounts import get_account, get_settings
+from erpnext.cheques.engine.allocation import allocate, reference_rate, validate_references
 from erpnext.cheques.engine.journal import ChequeJournal, cancel_journal_entry, get_account_currency
 from erpnext.cheques.engine.ledger import get_book_value, get_ledger_exchange_rate, get_return_debt
 from erpnext.cheques.engine.lifecycle import (
@@ -323,53 +324,7 @@ class ChequeEntry(Document):
 		return round_amount(amount, self.currency)
 
 	def validate_references(self):
-		seen = set()
-		config = self.config
-		for ref in self.references:
-			if not ref.reference_doctype:
-				ref.reference_doctype = config.invoice
-			if ref.reference_doctype != config.invoice:
-				frappe.throw(_("Row #{0}: Only {1} can be allocated.").format(ref.idx, _(config.invoice)))
-			if (ref.reference_doctype, ref.reference_name) in seen:
-				frappe.throw(_("Row #{0}: {1} is allocated twice.").format(ref.idx, ref.reference_name))
-			seen.add((ref.reference_doctype, ref.reference_name))
-
-			invoice = frappe.db.get_value(
-				ref.reference_doctype,
-				ref.reference_name,
-				[
-					"docstatus",
-					"company",
-					f"{config.invoice_party} as party",
-					f"{config.invoice_account} as account",
-					"outstanding_amount",
-					"due_date",
-				],
-				as_dict=True,
-			)
-			if (
-				not invoice
-				or invoice.docstatus != 1
-				or invoice.company != self.company
-				or invoice.party != self.party
-				or invoice.account != self.party_account
-			):
-				frappe.throw(
-					_(
-						"Row #{0}: {1} must be a submitted invoice of {2} on account {3} in company {4}."
-					).format(ref.idx, ref.reference_name, self.party, self.party_account, self.company)
-				)
-			ref.due_date = invoice.due_date
-			ref.account_currency = self.party_account_currency
-			ref.outstanding_amount = invoice.outstanding_amount
-			if flt(ref.allocated_amount) <= 0:
-				frappe.throw(_("Row #{0}: Allocated amount must be greater than zero.").format(ref.idx))
-			if self.party_round(ref.allocated_amount) > self.party_round(invoice.outstanding_amount):
-				frappe.throw(
-					_("Row #{0}: Allocated amount {1} exceeds the outstanding {2} of {3}.").format(
-						ref.idx, ref.allocated_amount, invoice.outstanding_amount, ref.reference_name
-					)
-				)
+		validate_references(self, self.references, self.party_type, self.party, self.party_account)
 
 	def set_totals(self):
 		self.total_amount = self.cheque_round(sum(flt(i.amount) for i in self.items))
@@ -618,41 +573,19 @@ class ChequeEntry(Document):
 		return cheque
 
 	def party_rate(self, reference) -> float:
-		if self.party_account_currency == self.company_currency:
-			return 1
-		if reference:
-			# Journal Entry books a foreign invoice reference at the invoice rate
-			return flt(
-				frappe.db.get_value(reference.reference_doctype, reference.reference_name, "conversion_rate")
-			)
-		return self.exchange_rate
+		return reference_rate(
+			reference, self.party, self.party_account, self.company_currency, self.exchange_rate
+		)
 
 	def get_allocations(self, available: dict | None = None) -> dict:
-		"""Split what each cheque leaves for invoices (party currency) over the
-		references, oldest row first; the rest is an advance.
-
-		Returns ``{item.idx: [(reference or None, amount), ...]}``.
-		"""
+		"""``{item.idx: [(reference or None, amount), ...]}`` in the party currency."""
 		if available is None:
 			available = {idx: left for idx, (_c, left) in self.new_money_by_item()[0].items()}
-		remaining = [[ref, self.party_round(ref.allocated_amount)] for ref in self.references]
-		result = {}
-		for item in self.items:
-			left = self.party_round(available[item.idx])
-			parts = []
-			for slot in remaining:
-				if left <= 0:
-					break
-				if slot[1] <= 0:
-					continue
-				amount = min(left, slot[1])
-				parts.append((slot[0], amount))
-				slot[1] = self.party_round(slot[1] - amount)
-				left = self.party_round(left - amount)
-			if left > 0:
-				parts.append((None, left))
-			result[item.idx] = parts
-		return result
+		return allocate(
+			{item.idx: available[item.idx] for item in self.items},
+			self.references,
+			self.party_account_currency,
+		)
 
 	# ------------------------------------------------------------------
 	# Cancel (IN-10 / OUT-06)

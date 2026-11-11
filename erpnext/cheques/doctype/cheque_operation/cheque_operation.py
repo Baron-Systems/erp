@@ -50,6 +50,11 @@ from erpnext.cheques.constants import (
 	LOC_SAFE,
 	OUTGOING,
 )
+from erpnext.cheques.doctype.cheque_operation.endorsement import (
+	ENDORSE_OPERATIONS,
+	ENDORSEMENT_OPERATIONS,
+	EndorsementOperations,
+)
 from erpnext.cheques.engine.accounts import get_account, get_settings
 from erpnext.cheques.engine.journal import ChequeJournal, cancel_journal_entry, get_account_currency
 from erpnext.cheques.engine.ledger import (
@@ -76,9 +81,13 @@ from erpnext.cheques.engine.state_machine import (
 	OP_CLEAR,
 	OP_COLLECT,
 	OP_DEPOSIT,
+	OP_ENDORSEMENT_RETURN,
 	OP_REDEPOSIT,
+	OP_RESCIND_ENDORSEMENT,
 	OP_RETURN,
 	OP_SETTLE,
+	OP_SETTLE_ENDORSEE,
+	OP_TRANSFER_TO_CUSTOMER,
 	derive_outstanding_status,
 	get_next_status,
 	validate_operation_role,
@@ -87,12 +96,20 @@ from erpnext.setup.utils import get_exchange_rate
 
 # Operations available on Cheque Operation per direction (more are added by later phases)
 IMPLEMENTED_OPERATIONS = {
-	INCOMING: (OP_DEPOSIT, OP_COLLECT, OP_CASH_COLLECT, OP_RETURN, OP_REDEPOSIT, OP_SETTLE),
+	INCOMING: (
+		OP_DEPOSIT,
+		OP_COLLECT,
+		OP_CASH_COLLECT,
+		OP_RETURN,
+		OP_REDEPOSIT,
+		OP_SETTLE,
+		*ENDORSEMENT_OPERATIONS,
+	),
 	OUTGOING: (OP_CLEAR, OP_RETURN, OP_SETTLE),
 }
 
 
-class ChequeOperation(Document):
+class ChequeOperation(EndorsementOperations, Document):
 	# begin: auto-generated types
 	# end: auto-generated types
 
@@ -137,9 +154,13 @@ class ChequeOperation(Document):
 		try:
 			cheques = {item.name: lock_cheque(item.cheque) for item in self.items}
 			for item in self.items:
-				validate_is_latest(cheques[item.name], self)
-				if self.operation_type == OP_RETURN:
-					self.validate_return_not_settled(cheques[item.name])
+				cheque = cheques[item.name]
+				validate_is_latest(cheque, self)
+				# an operation that created a debt cannot be undone once it is being paid
+				if self.operation_type in (OP_RETURN, OP_TRANSFER_TO_CUSTOMER, OP_RESCIND_ENDORSEMENT):
+					self.validate_debt_not_settled(cheque, cheque.return_journal_entry)
+				if self.operation_type in (OP_ENDORSEMENT_RETURN, OP_RESCIND_ENDORSEMENT):
+					self.validate_debt_not_settled(cheque, cheque.endorsee_debt_journal_entry)
 
 			for journal_entry in {self.journal_entry, *(item.journal_entry for item in self.items)} - {None}:
 				cancel_journal_entry(journal_entry)
@@ -212,11 +233,19 @@ class ChequeOperation(Document):
 				}
 			)
 
-		currency_field = "party_account_currency" if self.operation_type == OP_SETTLE else "currency"
-		currencies = {item.get(currency_field) for item in self.items}
+		currencies = {self.operation_currency(item) for item in self.items}
 		if len(currencies) > 1:
 			frappe.throw(_("All cheques of one operation must be in the same currency."))
 		self.currency = currencies.pop()
+
+	def operation_currency(self, item) -> str:
+		"""Currency the amounts of this operation are given in."""
+		if self.operation_type == OP_SETTLE:
+			return item.party_account_currency
+		if self.operation_type == OP_SETTLE_ENDORSEE:
+			account = frappe.db.get_value(CHEQUE_DIMENSION_DOCTYPE, item.cheque, "endorsee_account")
+			return get_account_currency(account)
+		return item.currency
 
 	def set_exchange_rate(self):
 		if self.currency == self.company_currency:
@@ -355,6 +384,8 @@ class ChequeOperation(Document):
 		)
 
 	def post_grouped_journal(self):
+		if self.operation_type in ENDORSE_OPERATIONS:
+			return self.post_endorsement_journal()
 		if self.operation_type != OP_DEPOSIT:
 			return
 		in_safe = get_account(self.company, ACC_IN_SAFE, currency=self.currency)
@@ -679,8 +710,8 @@ class ChequeOperation(Document):
 			remarks=self.return_reason,
 		)
 
-	def validate_return_not_settled(self, cheque):
-		settlements = get_return_settlements(cheque.return_journal_entry)
+	def validate_debt_not_settled(self, cheque, journal_entry):
+		settlements = get_return_settlements(journal_entry) if journal_entry else []
 		if settlements:
 			frappe.throw(
 				_(

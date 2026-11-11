@@ -61,7 +61,12 @@ class Cheque(Document):
 		drawer_name: DF.Data | None
 		due_date: DF.Date | None
 		endorsee: DF.Link | None
+		endorsee_account: DF.Link | None
+		endorsee_debt_journal_entry: DF.Link | None
+		endorsement_accepted_amount: DF.Currency
+		endorsement_confirmation_date: DF.Date | None
 		endorsement_date: DF.Date | None
+		endorsement_journal_entry: DF.Link | None
 		endorsement_type: DF.Literal["", "With Recourse", "Without Recourse"]
 		exchange_rate: DF.Float
 		history: DF.Table[ChequeHistory]
@@ -102,6 +107,7 @@ class Cheque(Document):
 			"Endorsed (Without Recourse)",
 			"Endorsement Cleared",
 			"Endorsed Returned",
+			"Endorsed Dishonoured",
 			"Cancelled",
 			"Issued",
 			"Cleared",

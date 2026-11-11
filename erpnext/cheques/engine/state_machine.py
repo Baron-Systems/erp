@@ -19,6 +19,7 @@ from erpnext.cheques.constants import (
 	CLEARED,
 	COLLECTED,
 	DEPOSITED,
+	ENDORSED_DISHONOURED,
 	ENDORSED_RETURNED,
 	ENDORSED_WOR,
 	ENDORSED_WR,
@@ -73,7 +74,11 @@ OP_ENDORSE_WOR = "Endorse Without Recourse"  # EN-11
 OP_CONFIRM_ENDORSEMENT = "Confirm Endorsement"  # EN-02 / EN-12
 OP_ENDORSEMENT_RETURN = "Endorsement Return"  # EN-03
 OP_TRANSFER_TO_CUSTOMER = "Transfer to Customer"  # EN-04
-OP_RECOURSE_CLAIM = "Recourse Claim"  # EN-13
+# EN-13: the endorsement is undone (breach of a warranty that survives "without
+# recourse", or a written rescission agreement); never a plain payment guarantee
+OP_RESCIND_ENDORSEMENT = "Endorsement Rescission"  # EN-13
+OP_RECORD_DISHONOUR = "Dishonoured at Endorsee"  # information only, no journal
+OP_SETTLE_ENDORSEE = "Endorsee Settlement"  # pay the supplier after EN-03
 OP_CLEAR = "Clear"  # OUT-02
 OP_CANCEL = "Cancel"  # IN-10 / OUT-06
 # system transitions, never offered to users
@@ -125,8 +130,14 @@ def _build_transitions() -> dict[tuple[str, str | None, str], str]:
 	add(INCOMING, IN_SAFE, OP_ENDORSE_WOR, ENDORSED_WOR)
 	add(INCOMING, (ENDORSED_WR, ENDORSED_WOR), OP_CONFIRM_ENDORSEMENT, ENDORSEMENT_CLEARED)
 	add(INCOMING, ENDORSED_WR, OP_ENDORSEMENT_RETURN, ENDORSED_RETURNED)
+	# the supplier is paid again (cash / bank) for a cheque it returned to us
+	add(INCOMING, ENDORSED_RETURNED, OP_SETTLE_ENDORSEE, ENDORSED_RETURNED)
 	add(INCOMING, ENDORSED_RETURNED, OP_TRANSFER_TO_CUSTOMER, RETURNED)
-	add(INCOMING, ENDORSED_WOR, OP_RECOURSE_CLAIM, RETURNED)
+	add(INCOMING, ENDORSED_WOR, OP_RECORD_DISHONOUR, ENDORSED_DISHONOURED)
+	# a rescinded cheque that was never dishonoured is a valid cheque again (A1);
+	# one that was dishonoured is only a claim on the customer (receivable)
+	add(INCOMING, ENDORSED_WOR, OP_RESCIND_ENDORSEMENT, IN_SAFE)
+	add(INCOMING, ENDORSED_DISHONOURED, OP_RESCIND_ENDORSEMENT, RETURNED)
 	add(INCOMING, IN_SAFE, OP_CANCEL, CANCELLED)
 
 	# ---- Outgoing ---------------------------------------------------------
@@ -160,14 +171,17 @@ OPERATION_ROLES: dict[str, str] = {
 	OP_INSTALLMENT_PLAN: ROLE_CHEQUE_MANAGER,
 	OP_INSTALLMENT_TERMINATE: ROLE_CHEQUE_MANAGER,
 	OP_ENDORSE_WR: ROLE_CHEQUE_MANAGER,
-	OP_ENDORSE_WOR: ROLE_CHEQUE_MANAGER,
+	# derecognition is an accounting judgement (IFRS 9 3.2.6)
+	OP_ENDORSE_WOR: ROLE_ACCOUNTS_MANAGER,
 	OP_ENDORSEMENT_RETURN: ROLE_CHEQUE_MANAGER,
 	OP_TRANSFER_TO_CUSTOMER: ROLE_CHEQUE_MANAGER,
+	OP_SETTLE_ENDORSEE: ROLE_CHEQUE_MANAGER,
 	OP_CANCEL: ROLE_CHEQUE_MANAGER,
 	OP_INSTALLMENT_WRITE_OFF: ROLE_ACCOUNTS_MANAGER,
 	OP_SETTLE_BY_ASSET: ROLE_ACCOUNTS_MANAGER,
 	OP_WRITE_OFF: ROLE_ACCOUNTS_MANAGER,
-	OP_RECOURSE_CLAIM: ROLE_ACCOUNTS_MANAGER,
+	OP_RESCIND_ENDORSEMENT: ROLE_ACCOUNTS_MANAGER,
+	OP_RECORD_DISHONOUR: ROLE_CHEQUE_MANAGER,
 	OP_MARK_SETTLED: ROLE_CHEQUE_USER,
 	OP_SYNC_OUTSTANDING: ROLE_CHEQUE_USER,
 }

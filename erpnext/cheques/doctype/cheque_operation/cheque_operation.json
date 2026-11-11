@@ -15,12 +15,29 @@
   "paid_to",
   "return_reason",
   "recover_charges",
+  "endorsement_section",
+  "endorsee",
+  "endorsee_account",
+  "column_break_endorsement",
+  "endorsement_proof",
+  "derecognition_section",
+  "no_recourse_agreement",
+  "no_continuing_involvement",
+  "column_break_derecognition",
+  "derecognition_assessment",
+  "rescission_section",
+  "rescission_basis",
+  "rescission_document",
+  "column_break_rescission",
+  "cheque_recovered",
   "currency_section",
   "currency",
   "column_break_currency",
   "exchange_rate",
   "cheques_section",
   "items",
+  "references_section",
+  "references",
   "totals_section",
   "total_amount",
   "column_break_totals",
@@ -60,7 +77,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Operation",
-   "options": "Deposit\nCollect\nCash Collect\nReturn\nRedeposit\nSettle\nClear",
+   "options": "Deposit\nCollect\nCash Collect\nReturn\nRedeposit\nSettle\nEndorse With Recourse\nEndorse Without Recourse\nConfirm Endorsement\nEndorsement Return\nEndorsee Settlement\nTransfer to Customer\nDishonoured at Endorsee\nEndorsement Rescission\nClear",
    "reqd": 1
   },
   {
@@ -94,20 +111,20 @@
    "options": "Bank Account"
   },
   {
-   "depends_on": "eval:in_list(['Cash Collect','Settle'], doc.operation_type)",
+   "depends_on": "eval:in_list(['Cash Collect','Settle','Endorsee Settlement'], doc.operation_type)",
    "description": "Incoming: account that receives the money. Outgoing settle: account the money is paid from.",
    "fieldname": "paid_to",
    "fieldtype": "Link",
    "label": "Cash / Bank Account",
-   "mandatory_depends_on": "eval:in_list(['Cash Collect','Settle'], doc.operation_type)",
+   "mandatory_depends_on": "eval:in_list(['Cash Collect','Settle','Endorsee Settlement'], doc.operation_type)",
    "options": "Account"
   },
   {
-   "depends_on": "eval:doc.operation_type=='Return'",
+   "depends_on": "eval:in_list(['Return','Endorsement Return','Transfer to Customer','Dishonoured at Endorsee'], doc.operation_type)",
    "fieldname": "return_reason",
    "fieldtype": "Link",
    "label": "Return Reason",
-   "mandatory_depends_on": "eval:doc.operation_type=='Return'",
+   "mandatory_depends_on": "eval:in_list(['Return','Endorsement Return','Transfer to Customer','Dishonoured at Endorsee'], doc.operation_type)",
    "options": "Cheque Return Reason"
   },
   {
@@ -116,6 +133,120 @@
    "fieldname": "recover_charges",
    "fieldtype": "Check",
    "label": "Charge Bank Charges to Customer"
+  },
+  {
+   "depends_on": "eval:in_list(['Endorse With Recourse','Endorse Without Recourse'], doc.operation_type)",
+   "fieldname": "endorsement_section",
+   "fieldtype": "Section Break",
+   "label": "Endorsement",
+   "no_copy": 0,
+   "read_only": 0
+  },
+  {
+   "depends_on": "eval:in_list(['Endorse With Recourse','Endorse Without Recourse'], doc.operation_type)",
+   "fieldname": "endorsee",
+   "fieldtype": "Link",
+   "label": "Endorsee (Supplier)",
+   "mandatory_depends_on": "eval:in_list(['Endorse With Recourse','Endorse Without Recourse'], doc.operation_type)",
+   "no_copy": 0,
+   "options": "Supplier",
+   "read_only": 0
+  },
+  {
+   "depends_on": "eval:in_list(['Endorse With Recourse','Endorse Without Recourse'], doc.operation_type)",
+   "description": "Payable account of the endorsee; defaults to the supplier's account.",
+   "fieldname": "endorsee_account",
+   "fieldtype": "Link",
+   "label": "Endorsee Account",
+   "no_copy": 0,
+   "options": "Account",
+   "read_only": 0
+  },
+  {
+   "fieldname": "column_break_endorsement",
+   "fieldtype": "Column Break",
+   "no_copy": 0,
+   "read_only": 0
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "description": "Copy of the cheque endorsed \"without recourse\" (بدون ضمان).",
+   "fieldname": "endorsement_proof",
+   "fieldtype": "Attach",
+   "label": "Without Recourse Proof",
+   "mandatory_depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "no_copy": 1,
+   "read_only": 0
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "fieldname": "derecognition_section",
+   "fieldtype": "Section Break",
+   "label": "Derecognition Assessment (IFRS 9 3.2.6)"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "fieldname": "no_recourse_agreement",
+   "fieldtype": "Check",
+   "label": "No guarantee, repurchase or conditional-payment agreement with the endorsee",
+   "no_copy": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "fieldname": "no_continuing_involvement",
+   "fieldtype": "Check",
+   "label": "The company keeps no collection role or other continuing involvement",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_derecognition",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "description": "Why substantially all risks and rewards pass to the endorsee. Approved by the Accounts Manager who submits this document.",
+   "fieldname": "derecognition_assessment",
+   "fieldtype": "Small Text",
+   "label": "Accountant's Assessment",
+   "mandatory_depends_on": "eval:doc.operation_type=='Endorse Without Recourse'",
+   "no_copy": 1
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "fieldname": "rescission_section",
+   "fieldtype": "Section Break",
+   "label": "Endorsement Rescission"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "description": "Warranty Breach: the cheque is forged, altered, void or our title was defective. Rescission Agreement: written agreement with the endorsee.",
+   "fieldname": "rescission_basis",
+   "fieldtype": "Select",
+   "label": "Basis",
+   "mandatory_depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "options": "\nWarranty Breach\nRescission Agreement"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "fieldname": "rescission_document",
+   "fieldtype": "Attach",
+   "label": "Supporting Document",
+   "mandatory_depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_rescission",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.operation_type=='Endorsement Rescission'",
+   "fieldname": "cheque_recovered",
+   "fieldtype": "Check",
+   "label": "The cheque paper is back with us / the rescission condition is met",
+   "no_copy": 1
   },
   {
    "fieldname": "currency_section",
@@ -151,6 +282,24 @@
    "label": "Cheques",
    "options": "Cheque Operation Item",
    "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:in_list(['Endorse With Recourse','Endorse Without Recourse'], doc.operation_type)",
+   "description": "Optional. Amounts in the endorsee account currency; the rest is an advance.",
+   "fieldname": "references_section",
+   "fieldtype": "Section Break",
+   "label": "Allocate to Supplier Invoices",
+   "no_copy": 0,
+   "read_only": 0
+  },
+  {
+   "fieldname": "references",
+   "fieldtype": "Table",
+   "label": "References",
+   "no_copy": 1,
+   "options": "Cheque Entry Reference",
+   "read_only": 0
   },
   {
    "fieldname": "totals_section",
@@ -223,7 +372,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-11 18:00:00.000000",
+ "modified": "2026-11-12 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque Operation",

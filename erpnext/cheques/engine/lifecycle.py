@@ -43,6 +43,14 @@ TRACKED_FIELDS = (
 	"returned_count",
 	"outstanding_amount",
 	"replaced_by",
+	"endorsement_type",
+	"endorsee",
+	"endorsee_account",
+	"endorsement_date",
+	"endorsement_accepted_amount",
+	"endorsement_confirmation_date",
+	"endorsement_journal_entry",
+	"endorsee_debt_journal_entry",
 )
 
 OP_REVERSAL = "Reversal"

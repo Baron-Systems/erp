@@ -184,11 +184,19 @@ def get_return_journals(cheque) -> list[frappe._dict]:
 	journal stays a debt of its own (e.g. charges recovered on an earlier return).
 	Built from the history and the Payment Ledger, so it is always current.
 	"""
-	from erpnext.cheques.engine.state_machine import OP_RECOURSE_CLAIM, OP_RETURN, OP_TRANSFER_TO_CUSTOMER
+	from erpnext.cheques.engine.state_machine import (
+		OP_RESCIND_ENDORSEMENT,
+		OP_RETURN,
+		OP_TRANSFER_TO_CUSTOMER,
+	)
 
 	result = []
 	for row in cheque.history:
-		if row.is_reverted or row.operation not in (OP_RETURN, OP_TRANSFER_TO_CUSTOMER, OP_RECOURSE_CLAIM):
+		if row.is_reverted or row.operation not in (
+			OP_RETURN,
+			OP_TRANSFER_TO_CUSTOMER,
+			OP_RESCIND_ENDORSEMENT,
+		):
 			continue
 		if not row.journal_entry:
 			continue

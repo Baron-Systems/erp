@@ -32,6 +32,7 @@ frappe.query_reports["Cheque Register"] = {
 					"Endorsed (Without Recourse)",
 					"Endorsement Cleared",
 					"Endorsed Returned",
+					"Endorsed Dishonoured",
 					"Cancelled",
 					"Issued",
 					"Cleared",

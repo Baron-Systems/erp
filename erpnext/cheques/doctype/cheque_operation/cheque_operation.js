@@ -19,6 +19,39 @@ frappe.ui.form.on("Cheque Operation", {
 			filters: { company: frm.doc.company, account_type: ["in", ["Cash", "Bank"]], is_group: 0, disabled: 0 },
 		}));
 		frm.set_query("return_reason", () => ({ filters: { disabled: 0 } }));
+		frm.set_query("endorsee_account", () => ({
+			filters: { company: frm.doc.company, account_type: "Payable", is_group: 0, disabled: 0 },
+		}));
+		frm.set_query("reference_doctype", "references", () => ({
+			filters: { name: ["in", ["Purchase Invoice", "Journal Entry"]] },
+		}));
+		frm.set_query("reference_name", "references", (doc, cdt, cdn) => {
+			const row = locals[cdt][cdn];
+			if (row.reference_doctype === "Journal Entry") {
+				// supplier debts created when an endorsed cheque came back (EN-03)
+				return { filters: { company: frm.doc.company, docstatus: 1, cheque_reference_type: "Cheque Operation" } };
+			}
+			return {
+				filters: {
+					company: frm.doc.company,
+					supplier: frm.doc.endorsee,
+					credit_to: frm.doc.endorsee_account,
+					docstatus: 1,
+					outstanding_amount: [">", 0],
+				},
+			};
+		});
+	},
+
+	endorsee(frm) {
+		if (!(frm.doc.company && frm.doc.endorsee)) return;
+		frappe
+			.xcall("erpnext.accounts.party.get_party_account", {
+				party_type: "Supplier",
+				party: frm.doc.endorsee,
+				company: frm.doc.company,
+			})
+			.then((account) => frm.set_value("endorsee_account", account));
 	},
 
 	direction(frm) {
@@ -81,6 +114,7 @@ frappe.ui.form.on("Cheque Operation Item", {
 					outstanding_amount: c.outstanding_amount,
 					from_status: c.status,
 					allocated_amount: frm.doc.operation_type === "Settle" ? c.outstanding_amount : 0,
+					accepted_amount: frm.doc.operation_type === "Endorse Without Recourse" ? c.amount : 0,
 				});
 				const currency = frm.doc.operation_type === "Settle" ? c.party_account_currency : c.currency;
 				if (frm.doc.currency !== currency) {
