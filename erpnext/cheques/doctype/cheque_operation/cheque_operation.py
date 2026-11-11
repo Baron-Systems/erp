@@ -11,6 +11,9 @@ Return (IN-05/05b)     Dr AR (party)           Cr A2 or A1             rate of t
                        Dr E1 (charges)         Cr Bank                 (IN-05c, deposited only)
                        Dr AR (party)           Cr I1                   (IN-05d, optional)
 Settle (IN-06)         Dr Cash / Bank          Cr AR, against the return journal, + FX
+Redeposit (IN-11)      Dr A2 [bank]            Cr AR, against the return journal
+                       at the value the debt was booked at: no exchange difference;
+                       recovered charges stay a separate debt on the return journal
 
 Clear (OUT-02)         Dr L1 [bank]            Cr Bank                 L1 at book value, bank at rate of the day, + FX
                        Dr E1 (charges)         Cr Bank
@@ -54,6 +57,7 @@ from erpnext.cheques.engine.ledger import (
 	get_ledger_exchange_rate,
 	get_return_debt,
 	get_return_settlements,
+	get_returned_cheque_debt_row,
 )
 from erpnext.cheques.engine.lifecycle import (
 	apply_operation,
@@ -71,6 +75,7 @@ from erpnext.cheques.engine.state_machine import (
 	OP_CLEAR,
 	OP_COLLECT,
 	OP_DEPOSIT,
+	OP_REDEPOSIT,
 	OP_RETURN,
 	OP_SETTLE,
 	derive_outstanding_status,
@@ -81,7 +86,7 @@ from erpnext.setup.utils import get_exchange_rate
 
 # Operations available on Cheque Operation per direction (more are added by later phases)
 IMPLEMENTED_OPERATIONS = {
-	INCOMING: (OP_DEPOSIT, OP_COLLECT, OP_CASH_COLLECT, OP_RETURN, OP_SETTLE),
+	INCOMING: (OP_DEPOSIT, OP_COLLECT, OP_CASH_COLLECT, OP_RETURN, OP_REDEPOSIT, OP_SETTLE),
 	OUTGOING: (OP_CLEAR, OP_RETURN, OP_SETTLE),
 }
 
@@ -299,6 +304,21 @@ class ChequeOperation(Document):
 	# ------------------------------------------------------------------
 	def validate_deposit(self):
 		self.validate_no_charges()
+		self.validate_deposit_bank()
+		if self.operation_type == OP_REDEPOSIT:
+			return
+
+		policy = get_settings(self.company).deposit_before_due_date
+		early = [i for i in self.items if getdate(i.due_date) > getdate(self.posting_date)]
+		if early and policy in (DEPOSIT_POLICY_BLOCK, DEPOSIT_POLICY_WARN):
+			message = _("Cheques not yet due: {0}").format(
+				", ".join(f"{i.cheque_no} ({frappe.format(i.due_date, 'Date')})" for i in early)
+			)
+			if policy == DEPOSIT_POLICY_BLOCK:
+				frappe.throw(message, title=_("Deposit Before Due Date"))
+			frappe.msgprint(message, indicator="orange", alert=True)
+
+	def validate_deposit_bank(self):
 		if not self.bank_account:
 			frappe.throw(_("Company Bank Account is required for a deposit."))
 		bank = frappe.db.get_value(
@@ -316,16 +336,6 @@ class ChequeOperation(Document):
 			)
 		get_account(self.company, ACC_UNDER_COLLECTION, bank_account=self.bank_account)
 
-		policy = get_settings(self.company).deposit_before_due_date
-		early = [i for i in self.items if getdate(i.due_date) > getdate(self.posting_date)]
-		if early and policy in (DEPOSIT_POLICY_BLOCK, DEPOSIT_POLICY_WARN):
-			message = _("Cheques not yet due: {0}").format(
-				", ".join(f"{i.cheque_no} ({frappe.format(i.due_date, 'Date')})" for i in early)
-			)
-			if policy == DEPOSIT_POLICY_BLOCK:
-				frappe.throw(message, title=_("Deposit Before Due Date"))
-			frappe.msgprint(message, indicator="orange", alert=True)
-
 	def submit_deposit(self, item, cheque):
 		item.to_status = DEPOSITED
 		apply_operation(
@@ -337,6 +347,7 @@ class ChequeOperation(Document):
 				"location": LOC_BANK,
 				"company_bank_account": self.bank_account,
 				"deposit_date": self.posting_date,
+				"deposit_count": (cheque.deposit_count or 0) + 1,
 			},
 		)
 
@@ -364,6 +375,68 @@ class ChequeOperation(Document):
 			cheque = lock_cheque(item.cheque)
 			cheque.history[-1].journal_entry = je.name
 			save_cheque(cheque)
+
+	# ------------------------------------------------------------------
+	# Redeposit (IN-11)
+	# ------------------------------------------------------------------
+	def validate_redeposit(self):
+		self.validate_deposit()
+		for item in self.items:
+			self.validate_fully_unpaid(item, frappe.get_doc(CHEQUE_DIMENSION_DOCTYPE, item.cheque))
+
+	def validate_fully_unpaid(self, item, cheque):
+		"""The status may lag behind a payment matched elsewhere: check the ledger."""
+		ledger = get_return_debt(
+			cheque.return_journal_entry, cheque.party_type, cheque.party, cheque.party_account
+		)
+		if ledger.outstanding < ledger.debt:
+			frappe.throw(
+				_(
+					"Row #{0}: Part of the debt of returned cheque {1} is already paid ({2} of {3} outstanding). "
+					"A partly paid cheque cannot be deposited again."
+				).format(item.idx, cheque.name, ledger.outstanding, ledger.debt)
+			)
+
+	def submit_redeposit(self, item, cheque):
+		self.validate_fully_unpaid(item, cheque)
+		under_collection = get_account(self.company, ACC_UNDER_COLLECTION, bank_account=self.bank_account)
+		debt = get_returned_cheque_debt_row(cheque)
+		# the cheque goes back to the bank at the value its debt carries in the ledger,
+		# so moving it out of the receivable creates no exchange difference
+		rate = debt.base_amount / flt(cheque.amount)
+
+		journal = self.journal(cheque, _("Cheque {0} deposited again").format(cheque.cheque_no))
+		journal.add(under_collection, cheque.name, debit=cheque.amount, exchange_rate=rate)
+		journal.add(
+			cheque.party_account,
+			cheque.name,
+			credit=debt.amount,
+			exchange_rate=debt.exchange_rate,
+			party_type=cheque.party_type,
+			party=cheque.party,
+			reference_type="Journal Entry",
+			reference_name=cheque.return_journal_entry,
+		)
+		# only a rounding cent can be left when the face amount does not divide evenly
+		journal.add_exchange_difference(cheque.name)
+		je = journal.post()
+
+		item.journal_entry = je.name
+		item.to_status = get_next_status(cheque.direction, cheque.status, OP_REDEPOSIT)
+		apply_operation(
+			cheque,
+			OP_REDEPOSIT,
+			self,
+			self.posting_date,
+			values={
+				"location": LOC_BANK,
+				"company_bank_account": self.bank_account,
+				"deposit_date": self.posting_date,
+				"deposit_count": (cheque.deposit_count or 0) + 1,
+				"outstanding_amount": 0,
+			},
+			journal_entry=je.name,
+		)
 
 	# ------------------------------------------------------------------
 	# Collect (IN-03)

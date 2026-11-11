@@ -34,6 +34,7 @@
   "issue_date",
   "receipt_date",
   "deposit_date",
+  "deposit_count",
   "collection_date",
   "company_bank_account",
   "amounts_section",
@@ -283,6 +284,14 @@
    "read_only": 1
   },
   {
+   "default": "0",
+   "fieldname": "deposit_count",
+   "fieldtype": "Int",
+   "label": "Times Deposited",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "collection_date",
    "fieldtype": "Date",
    "label": "Collection Date",
@@ -493,7 +502,7 @@
  "index_web_pages_for_search": 0,
  "links": [],
  "max_attachments": 5,
- "modified": "2026-11-11 15:00:00.000000",
+ "modified": "2026-11-11 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cheques",
  "name": "Cheque",

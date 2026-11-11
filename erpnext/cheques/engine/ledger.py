@@ -125,3 +125,36 @@ def get_ledger_exchange_rate(journal_entry: str, account: str, cheque: str) -> f
 		order_by="idx asc",
 	)
 	return flt(rate) or 1
+
+
+def get_returned_cheque_debt_row(cheque) -> frappe._dict:
+	"""The party row of the return journal that charged back the cheque itself.
+
+	The return journal books the cheque amount first and any recovered charges in
+	a later row, so the first party row is the cheque's own debt. Returns its
+	amount in the party account currency, its rate and its company currency value.
+	"""
+	row = frappe.db.get_value(
+		"Journal Entry Account",
+		{
+			"parent": cheque.return_journal_entry,
+			"account": cheque.party_account,
+			CHEQUE_DIMENSION_FIELD: cheque.name,
+		},
+		[
+			"debit_in_account_currency",
+			"credit_in_account_currency",
+			"debit",
+			"credit",
+			"exchange_rate",
+		],
+		as_dict=True,
+		order_by="idx asc",
+	)
+	if not row:
+		frappe.throw(_("Return journal of cheque {0} has no party row.").format(cheque.name))
+	return frappe._dict(
+		amount=flt(row.debit_in_account_currency or row.credit_in_account_currency, 2),
+		base_amount=flt(row.debit or row.credit, 2),
+		exchange_rate=flt(row.exchange_rate) or 1,
+	)

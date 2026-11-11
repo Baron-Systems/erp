@@ -34,6 +34,7 @@ TRACKED_FIELDS = (
 	"location",
 	"company_bank_account",
 	"deposit_date",
+	"deposit_count",
 	"collection_date",
 	"return_date",
 	"return_reason",

@@ -54,6 +54,7 @@ class Cheque(Document):
 		company_bank_account: DF.Link | None
 		collection_date: DF.Date | None
 		currency: DF.Link | None
+		deposit_count: DF.Int
 		deposit_date: DF.Date | None
 		direction: DF.Literal["Incoming", "Outgoing"]
 		drawer_account_no: DF.Data | None

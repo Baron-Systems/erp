@@ -123,6 +123,47 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 	def reason(self):
 		return frappe.get_all("Cheque Return Reason", filters={"disabled": 0}, pluck="name", limit=1)[0]
 
+	def make_payment_against(self, cheque, amount):
+		payment = frappe.get_doc(
+			{
+				"doctype": "Payment Entry",
+				"payment_type": "Receive",
+				"company": TEST_COMPANY,
+				"posting_date": today(),
+				"party_type": cheque.party_type,
+				"party": cheque.party,
+				"paid_from": cheque.party_account,
+				"paid_to": CASH,
+				"paid_amount": amount,
+				"received_amount": amount,
+				"source_exchange_rate": 1,
+				"target_exchange_rate": 1,
+				"reference_no": "PE-REF",
+				"reference_date": today(),
+				"references": [
+					{
+						"reference_doctype": "Journal Entry",
+						"reference_name": cheque.return_journal_entry,
+						"allocated_amount": amount,
+					}
+				],
+			}
+		)
+		payment.insert()
+		payment.submit()
+		return payment
+
+	def make_cheque_user(self):
+		email = "cheque.user@example.com"
+		if not frappe.db.exists("User", email):
+			user = frappe.get_doc(
+				{"doctype": "User", "email": email, "first_name": "Cheque", "send_welcome_email": 0}
+			).insert(ignore_permissions=True)
+		else:
+			user = frappe.get_doc("User", email)
+		user.add_roles(ROLE_CHEQUE_USER, "Accounts User")
+		return email
+
 	def cheque(self, name):
 		return frappe.get_doc("Cheque", name)
 
@@ -578,46 +619,6 @@ class TestIncomingCheques(IncomingChequeTestCase):
 		self.assertGreaterEqual(row.party_returned, 1)
 
 	# ------------------------------------------------------------------
-	def make_payment_against(self, cheque, amount):
-		payment = frappe.get_doc(
-			{
-				"doctype": "Payment Entry",
-				"payment_type": "Receive",
-				"company": TEST_COMPANY,
-				"posting_date": today(),
-				"party_type": cheque.party_type,
-				"party": cheque.party,
-				"paid_from": cheque.party_account,
-				"paid_to": CASH,
-				"paid_amount": amount,
-				"received_amount": amount,
-				"source_exchange_rate": 1,
-				"target_exchange_rate": 1,
-				"reference_no": "PE-REF",
-				"reference_date": today(),
-				"references": [
-					{
-						"reference_doctype": "Journal Entry",
-						"reference_name": cheque.return_journal_entry,
-						"allocated_amount": amount,
-					}
-				],
-			}
-		)
-		payment.insert()
-		payment.submit()
-		return payment
-
-	def make_cheque_user(self):
-		email = "cheque.user@example.com"
-		if not frappe.db.exists("User", email):
-			user = frappe.get_doc(
-				{"doctype": "User", "email": email, "first_name": "Cheque", "send_welcome_email": 0}
-			).insert(ignore_permissions=True)
-		else:
-			user = frappe.get_doc("User", email)
-		user.add_roles(ROLE_CHEQUE_USER, "Accounts User")
-		return email
 
 
 OP_DEPOSIT = "Deposit"
