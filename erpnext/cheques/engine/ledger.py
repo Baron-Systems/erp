@@ -212,3 +212,61 @@ def get_return_journals(cheque) -> list[frappe._dict]:
 			)
 		)
 	return result
+
+
+def get_return_charges(cheque) -> list[frappe._dict]:
+	"""Every return charge recovered from the party on this cheque, oldest first.
+
+	In a return journal the first party row is the cheque's own debt; any later
+	party row with the cheque dimension is a charge recovered from the customer
+	(IN-04). For an installment cheque the charge is on the customer receivable,
+	not on the plan (R2), so it is a debt of its own; on the same account as the
+	cheque's debt it is part of that debt's outstanding.
+	"""
+	from erpnext.cheques.constants import INCOMING
+	from erpnext.cheques.engine.state_machine import OP_RETURN, OP_TRANSFER_TO_CUSTOMER
+
+	if cheque.direction != INCOMING:
+		return []
+	result = []
+	for row in cheque.history:
+		if (
+			row.is_reverted
+			or row.operation not in (OP_RETURN, OP_TRANSFER_TO_CUSTOMER)
+			or not row.journal_entry
+		):
+			continue
+		party_rows = frappe.get_all(
+			"Journal Entry Account",
+			filters={
+				"parent": row.journal_entry,
+				CHEQUE_DIMENSION_FIELD: cheque.name,
+				"party_type": cheque.party_type,
+				"party": cheque.party,
+			},
+			fields=["account", "debit_in_account_currency", "credit_in_account_currency", "debit", "idx"],
+			order_by="idx asc",
+		)
+		debt_row = next((r for r in party_rows if flt(r.debit_in_account_currency) > 0), None)
+		for r in party_rows:
+			if r is debt_row or flt(r.debit_in_account_currency) <= 0:
+				continue
+			p, bp = _precisions(r.account)
+			charge = frappe._dict(
+				journal_entry=row.journal_entry,
+				posting_date=row.posting_date,
+				operation=row.operation,
+				account=r.account,
+				account_currency=frappe.get_cached_value("Account", r.account, "account_currency"),
+				amount=flt(r.debit_in_account_currency, p),
+				base_amount=flt(r.debit, bp),
+				is_current=row.journal_entry == cheque.return_journal_entry,
+				separate_debt=bool(debt_row) and r.account != debt_row.account,
+				outstanding=None,
+			)
+			if charge.separate_debt:
+				charge.outstanding = get_return_debt(
+					row.journal_entry, cheque.party_type, cheque.party, r.account
+				).outstanding
+			result.append(charge)
+	return result

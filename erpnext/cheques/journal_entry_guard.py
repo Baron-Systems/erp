@@ -17,6 +17,10 @@ from erpnext.cheques.constants import (
 	JE_REFERENCE_NAME_FIELD,
 	JE_REFERENCE_TYPE_FIELD,
 )
+from erpnext.cheques.engine.revaluation import (
+	is_cheque_revaluation,
+	validate_revaluation_cancel,
+)
 
 
 class ChequeJournalEntryProtected(frappe.ValidationError):
@@ -38,7 +42,7 @@ def validate(doc, method=None):
 	because the cheque dimension is copied to the amended document)."""
 	if doc.flags.get(ENGINE_FLAG):
 		return
-	if is_cheque_journal_entry(doc):
+	if is_cheque_journal_entry(doc) and not is_cheque_revaluation(doc):
 		_throw(
 			_(
 				"Journal Entries linked to cheques can only be created by the Cheques module. "
@@ -74,6 +78,9 @@ def before_update_after_submit(doc, method=None):
 def before_cancel(doc, method=None):
 	if doc.flags.get(ENGINE_FLAG) or not is_cheque_journal_entry(doc):
 		return
+	if is_cheque_revaluation(doc):
+		validate_revaluation_cancel(doc)
+		return
 	reference = doc.get(JE_REFERENCE_NAME_FIELD)
 	if reference:
 		_throw(
@@ -85,6 +92,6 @@ def before_cancel(doc, method=None):
 
 
 def on_trash(doc, method=None):
-	if doc.flags.get(ENGINE_FLAG) or not is_cheque_journal_entry(doc):
+	if doc.flags.get(ENGINE_FLAG) or not is_cheque_journal_entry(doc) or is_cheque_revaluation(doc):
 		return
 	_throw(_("Journal Entries linked to cheques cannot be deleted; they are part of the cheque history."))

@@ -228,6 +228,9 @@ def cancel_journal_entry(name: str | None):
 	je = frappe.get_doc("Journal Entry", name)
 	if je.docstatus != 1:
 		return
+	from erpnext.cheques.engine.revaluation import validate_no_revaluation_after
+
+	validate_no_revaluation_after(je)
 	je.flags.ignore_permissions = True
 	with engine_write(je):
 		je.cancel()

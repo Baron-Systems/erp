@@ -36,6 +36,7 @@ from erpnext.cheques.engine.outstanding import (
 	sync_all_returned_cheques,
 	sync_pending_cheques,
 )
+from erpnext.cheques.engine.reconciliation import expected_holdings, get_clearing_accounts
 from erpnext.cheques.engine.state_machine import ChequeOperationNotPermitted, InvalidChequeTransition
 from erpnext.cheques.report.cheque_register.cheque_register import execute as cheque_register
 from erpnext.cheques.report.returned_cheques.returned_cheques import execute as returned_cheques
@@ -55,15 +56,9 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 		self.fx = make_incoming_fixtures()
 		self.inr = self.fx[INR]
 		self.usd = self.fx[USD]
-		# A6 is a receivable (the plan's debt, checked by reconcile_plan) and A5 holds the
-		# asset acquired in a settlement (its fair value): neither carries a cheque's face value
-		self.clearing_accounts = {
-			row.get(role)
-			for table in ("currency_accounts", "bank_accounts")
-			for row in self.fx.settings.get(table)
-			for role in CLEARING_ACCOUNT_ROLES
-			if row.get(role) and role not in ("installments_receivable_account", "settlement_assets_account")
-		}
+		# A6 (a receivable, checked by reconcile_plan) and A5 (an asset at fair value)
+		# do not carry a cheque's face value: same set as the GL reconciliation report
+		self.clearing_accounts = get_clearing_accounts(TEST_COMPANY)
 
 	# ------------------------------------------------------------------
 	# helpers
@@ -184,33 +179,9 @@ class IncomingChequeTestCase(ERPNextTestSuite):
 		return [item.cheque for item in entry.items]
 
 	def expected_holdings(self, cheque) -> dict:
-		"""Clearing accounts that must carry the cheque in its status, with the sign:
-		assets a debit (+), liabilities a credit (-). Everything else must be zero."""
-		from erpnext.cheques.constants import (
-			ACC_ENDORSED_WR_ASSET,
-			ACC_ENDORSED_WR_LIABILITY,
-			ACC_IN_SAFE,
-			ACC_NOTES_PAYABLE,
-			ACC_UNDER_COLLECTION,
-			ENDORSED_RETURNED,
-			ENDORSED_WR,
-		)
-		from erpnext.cheques.engine.accounts import get_account
-
-		def acc(role, **kw):
-			return get_account(cheque.company, role, **kw)
-
-		currency, bank = cheque.currency, cheque.company_bank_account
-		return {
-			IN_SAFE: {acc(ACC_IN_SAFE, currency=currency): 1},
-			DEPOSITED: {acc(ACC_UNDER_COLLECTION, bank_account=bank): 1} if bank else {},
-			ISSUED: {acc(ACC_NOTES_PAYABLE, bank_account=bank): -1} if bank else {},
-			ENDORSED_WR: {
-				acc(ACC_ENDORSED_WR_ASSET, currency=currency): 1,
-				acc(ACC_ENDORSED_WR_LIABILITY, currency=currency): -1,
-			},
-			ENDORSED_RETURNED: {acc(ACC_ENDORSED_WR_ASSET, currency=currency): 1},
-		}.get(cheque.status, {})
+		"""Clearing accounts that must carry the cheque in its status (the same rule
+		as the GL reconciliation report)."""
+		return expected_holdings(cheque)
 
 	def assert_invariant(self, name, account=None):
 		"""Clearing balances of the cheque match its status (``account``, when given,

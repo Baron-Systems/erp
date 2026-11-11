@@ -13,6 +13,7 @@ from frappe import _
 from frappe.query_builder.functions import Sum
 from frappe.utils import flt
 
+from erpnext.cheques.engine.ledger import get_return_charges
 from erpnext.cheques.engine.precision import currency_precision
 from erpnext.cheques.engine.state_machine import OUTSTANDING_STATUSES
 
@@ -86,6 +87,27 @@ def get_columns():
 			"options": "party_account_currency",
 			"width": 120,
 		},
+		{
+			"label": _("Return Charges (This Return)"),
+			"fieldname": "current_charges",
+			"fieldtype": "Currency",
+			"options": "party_account_currency",
+			"width": 120,
+		},
+		{
+			"label": _("Previous Return Charges"),
+			"fieldname": "previous_charges",
+			"fieldtype": "Currency",
+			"options": "party_account_currency",
+			"width": 120,
+		},
+		{
+			"label": _("Charges Outstanding on Customer Account"),
+			"fieldname": "charges_outstanding",
+			"fieldtype": "Currency",
+			"options": "party_account_currency",
+			"width": 140,
+		},
 		{"label": _("Days Since Return"), "fieldname": "age", "fieldtype": "Int", "width": 90},
 		{"label": _("Times Returned"), "fieldname": "returned_count", "fieldtype": "Int", "width": 80},
 		{
@@ -149,7 +171,18 @@ def get_data(filters):
 		row.paid_amount = flt(row.return_amount - row.outstanding, precision)
 		row.age = (today - frappe.utils.getdate(row.return_date)).days if row.return_date else None
 		row.party_returned = party_counts.get((row.party_type, row.party), 0)
+		add_charges(row, precision)
 	return rows
+
+
+def add_charges(row, precision):
+	"""Every return charge on the cheque, the earlier returns kept apart. The charge
+	of an installment cheque is a debt on the customer receivable (R2): its
+	outstanding is shown separately because it is not part of the plan."""
+	charges = get_return_charges(frappe.get_doc("Cheque", row.name))
+	row.current_charges = flt(sum(c.amount for c in charges if c.is_current), precision)
+	row.previous_charges = flt(sum(c.amount for c in charges if not c.is_current), precision)
+	row.charges_outstanding = flt(sum(flt(c.outstanding) for c in charges if c.separate_debt), precision)
 
 
 def get_ledger_outstanding(journals: list[str]) -> dict:

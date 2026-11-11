@@ -1,0 +1,314 @@
+{
+ "app": "erpnext",
+ "charts": [],
+ "content": "[{\"id\": \"chq0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cheques in Safe\", \"col\": 4}}, {\"id\": \"chq0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cheques Under Collection\", \"col\": 4}}, {\"id\": \"chq0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Returned Cheques\", \"col\": 4}}, {\"id\": \"chq0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Issued Cheques Outstanding\", \"col\": 4}}, {\"id\": \"chq0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Endorsed With Recourse\", \"col\": 4}}, {\"id\": \"chq0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Installment Plans\", \"col\": 4}}, {\"id\": \"chq0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"chq0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Receive Cheques\", \"col\": 3}}, {\"id\": \"chq0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cheque Operations\", \"col\": 3}}, {\"id\": \"chq0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Installment Plans\", \"col\": 3}}, {\"id\": \"chq0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cash Forecast\", \"col\": 3}}, {\"id\": \"chq0000012\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cheques &amp; Installments</b></span>\", \"col\": 12}}, {\"id\": \"chq0000013\", \"type\": \"card\", \"data\": {\"card_name\": \"Cheques\", \"col\": 4}}, {\"id\": \"chq0000014\", \"type\": \"card\", \"data\": {\"card_name\": \"Installments\", \"col\": 4}}, {\"id\": \"chq0000015\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"chq0000016\", \"type\": \"card\", \"data\": {\"card_name\": \"Reconciliation\", \"col\": 4}}, {\"id\": \"chq0000017\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-14 09:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "banknote",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Cheques",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheques",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque",
+   "link_count": 0,
+   "link_to": "Cheque",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Entry",
+   "link_count": 0,
+   "link_to": "Cheque Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Operation",
+   "link_count": 0,
+   "link_to": "Cheque Operation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Installments",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Installment Plan",
+   "link_count": 0,
+   "link_to": "Cheque Installment Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Installment Payment",
+   "link_count": 0,
+   "link_to": "Cheque Installment Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Installment Closure",
+   "link_count": 0,
+   "link_to": "Cheque Installment Closure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Installment Collection",
+   "link_count": 0,
+   "link_to": "Installment Collection",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cheque Register",
+   "link_count": 0,
+   "link_to": "Cheque Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Returned Cheques",
+   "link_count": 0,
+   "link_to": "Returned Cheques",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Endorsement Register",
+   "link_count": 0,
+   "link_to": "Endorsement Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Endorsed Cheques Company Liability",
+   "link_count": 0,
+   "link_to": "Endorsed Cheques Company Liability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cheque Cash Forecast",
+   "link_count": 0,
+   "link_to": "Cheque Cash Forecast",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reconciliation",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cheque Clearing Reconciliation",
+   "link_count": 0,
+   "link_to": "Cheque Clearing Reconciliation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Installment GL Reconciliation",
+   "link_count": 0,
+   "link_to": "Installment GL Reconciliation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Settings",
+   "link_count": 0,
+   "link_to": "Cheque Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Return Reason",
+   "link_count": 0,
+   "link_to": "Cheque Return Reason",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Print Template",
+   "link_count": 0,
+   "link_to": "Cheque Print Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheques",
+ "number_cards": [
+  {
+   "label": "Cheques in Safe",
+   "number_card_name": "Cheques in Safe"
+  },
+  {
+   "label": "Cheques Under Collection",
+   "number_card_name": "Cheques Under Collection"
+  },
+  {
+   "label": "Open Returned Cheques",
+   "number_card_name": "Open Returned Cheques"
+  },
+  {
+   "label": "Issued Cheques Outstanding",
+   "number_card_name": "Issued Cheques Outstanding"
+  },
+  {
+   "label": "Endorsed With Recourse",
+   "number_card_name": "Endorsed With Recourse"
+  },
+  {
+   "label": "Overdue Installment Plans",
+   "number_card_name": "Overdue Installment Plans"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Receive Cheques",
+   "link_to": "Cheque Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Cheque Operations",
+   "link_to": "Cheque Operation",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Installment Plans",
+   "link_to": "Cheque Installment Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Cash Forecast",
+   "link_to": "Cheque Cash Forecast",
+   "type": "Report"
+  }
+ ],
+ "title": "Cheques",
+ "type": "Workspace"
+}

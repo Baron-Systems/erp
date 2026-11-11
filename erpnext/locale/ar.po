@@ -57074,4 +57074,200 @@ msgstr "المبيعات"
 
 msgid "Minimum quantity"
 msgstr "كمية الحد الادنى"
-  
+
+#: erpnext/desktop_icon/cheques.json
+#: erpnext/workspace_sidebar/cheques.json
+msgid "Cheques"
+msgstr "الشيكات"
+
+#: erpnext/workspace_sidebar/cheques.json
+msgid "Installments"
+msgstr "الأقساط"
+
+#: erpnext/cheques
+msgid "Cheques in Safe"
+msgstr "شيكات في الخزنة"
+
+#: erpnext/cheques
+msgid "Cheques Under Collection"
+msgstr "شيكات برسم التحصيل"
+
+#: erpnext/cheques
+msgid "Open Returned Cheques"
+msgstr "شيكات مرتجعة قائمة"
+
+#: erpnext/cheques
+msgid "Issued Cheques Outstanding"
+msgstr "شيكات صادرة قائمة"
+
+#: erpnext/cheques
+msgid "Endorsed With Recourse"
+msgstr "مظهّرة مع حق الرجوع"
+
+#: erpnext/cheques
+msgid "Overdue Installment Plans"
+msgstr "خطط أقساط متأخرة"
+
+#: erpnext/cheques
+msgid "Receive Cheques"
+msgstr "استلام شيكات"
+
+#: erpnext/cheques
+msgid "Cheque Operations"
+msgstr "عمليات الشيكات"
+
+#: erpnext/cheques
+msgid "Installment Plans"
+msgstr "خطط الأقساط"
+
+#: erpnext/cheques
+msgid "Cash Forecast"
+msgstr "التنبؤ النقدي"
+
+#: erpnext/cheques
+msgid "Cheques &amp; Installments"
+msgstr "الشيكات والأقساط"
+
+#: erpnext/cheques
+msgid "Reconciliation"
+msgstr "المطابقة"
+
+#: erpnext/cheques
+msgid "Cheque Cash Forecast"
+msgstr "التنبؤ النقدي للشيكات"
+
+#: erpnext/cheques
+msgid "Installment Collection"
+msgstr "تحصيل الأقساط"
+
+#: erpnext/cheques
+msgid "Installment GL Reconciliation"
+msgstr "مطابقة الأقساط مع دفتر الأستاذ"
+
+#: erpnext/cheques
+msgid "Cheque Clearing Reconciliation"
+msgstr "مطابقة حسابات الشيكات الوسيطة"
+
+#: erpnext/cheques
+msgid "Cheque Installment Plan"
+msgstr "خطة تقسيط شيكات"
+
+#: erpnext/cheques
+msgid "Cheque Installment Payment"
+msgstr "دفعة قسط شيكات"
+
+#: erpnext/cheques
+msgid "Cheque Installment Closure"
+msgstr "إغلاق خطة تقسيط"
+
+#: erpnext/cheques
+msgid "Cheque Entry"
+msgstr "إدخال شيكات"
+
+#: erpnext/cheques
+msgid "Cheque Operation"
+msgstr "عملية شيك"
+
+#: erpnext/cheques
+msgid "Cheque Settings"
+msgstr "إعدادات الشيكات"
+
+#: erpnext/cheques
+msgid "Cheque Return Reason"
+msgstr "سبب إرجاع الشيك"
+
+#: erpnext/cheques
+msgid "Cheque Register"
+msgstr "سجل الشيكات"
+
+#: erpnext/cheques
+msgid "Returned Cheques"
+msgstr "الشيكات المرتجعة"
+
+#: erpnext/cheques
+msgid "Endorsement Register"
+msgstr "سجل التظهير"
+
+#: erpnext/cheques
+msgid "Endorsed Cheques Company Liability"
+msgstr "التزام الشركة عن الشيكات المظهّرة"
+
+#: erpnext/cheques
+msgid "Previous Return Charges"
+msgstr "عمولات الإرجاع السابقة"
+
+#: erpnext/cheques
+msgid "Return Charges (This Return)"
+msgstr "عمولات الإرجاع (هذا الإرجاع)"
+
+#: erpnext/cheques
+msgid "Charges Outstanding on Customer Account"
+msgstr "عمولات قائمة على حساب العميل"
+
+#: erpnext/cheques
+msgid "Open Debt (Payment Ledger)"
+msgstr "الدين المفتوح (Payment Ledger)"
+
+#: erpnext/cheques
+msgid "GL Balance on Cheque Dimension"
+msgstr "رصيد الأستاذ على بُعد الشيك"
+
+#: erpnext/cheques
+msgid "External Credits without Dimension"
+msgstr "دفعات خارجية بلا بُعد شيك"
+
+#: erpnext/cheques
+msgid "GL - Payment Ledger"
+msgstr "الأستاذ - Payment Ledger"
+
+#: erpnext/cheques
+msgid "Unexplained"
+msgstr "غير مفسَّر"
+
+#: erpnext/cheques
+msgid "Not Linked to a Plan"
+msgstr "غير مرتبط بخطة"
+
+#: erpnext/cheques
+msgid "External Credit"
+msgstr "دفعة خارجية"
+
+#: erpnext/cheques
+msgid "Expected (by Status)"
+msgstr "المتوقع (حسب الحالة)"
+
+#: erpnext/cheques
+msgid "Pending Cheques"
+msgstr "شيكات معلّقة"
+
+#: erpnext/cheques
+msgid "Collected"
+msgstr "المحصّل"
+
+#: erpnext/cheques
+msgid "Days Overdue"
+msgstr "أيام التأخير"
+
+#: erpnext/cheques
+msgid "Incoming Cheques"
+msgstr "شيكات واردة"
+
+#: erpnext/cheques
+msgid "Issued Cheques"
+msgstr "شيكات صادرة"
+
+#: erpnext/cheques
+msgid "Installments (No Cheque Yet)"
+msgstr "أقساط بلا شيكات بعد"
+
+#: erpnext/cheques
+msgid "Cumulative Net"
+msgstr "الصافي التراكمي"
+
+#: erpnext/cheques
+msgid "Endorsed with Recourse (Contingent)"
+msgstr "مظهّرة مع حق الرجوع (محتملة)"
+
+#: erpnext/cheques
+msgid "Past Due"
+msgstr "مستحق سابقاً"

@@ -156,6 +156,10 @@ class ChequeOperation(EndorsementOperations, Document):
 		finally:
 			frappe.flags.pop(ENGINE_RUNNING_FLAG, None)
 		refresh_plans_of_cheques([item.cheque for item in self.items], self)
+		if self.operation_type == OP_RETURN:
+			from erpnext.cheques.engine.notifications import notify_returned
+
+			notify_returned(self)
 
 	def on_cancel(self):
 		validate_operation_role(OP_CANCEL)

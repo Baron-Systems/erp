@@ -358,6 +358,7 @@ doc_events = {
 		"on_cancel": "erpnext.stock.doctype.material_request.material_request.update_completed_and_requested_qty",
 	},
 	"Journal Entry": {
+		"before_validate": "erpnext.cheques.engine.revaluation.split_revaluation",
 		"validate": "erpnext.cheques.journal_entry_guard.validate",
 		"before_update_after_submit": "erpnext.cheques.journal_entry_guard.before_update_after_submit",
 		"before_cancel": "erpnext.cheques.journal_entry_guard.before_cancel",
@@ -467,7 +468,9 @@ scheduler_events = {
 		"erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization",
 		"erpnext.utilities.doctype.video.video.update_youtube_data",
 	],
-	"daily": [],
+	"daily": [
+		"erpnext.cheques.engine.notifications.send_daily_alerts",
+	],
 	"daily_long": [],
 	"daily_maintenance": [
 		"erpnext.support.doctype.issue.issue.auto_close_tickets",
