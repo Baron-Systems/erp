@@ -15,6 +15,14 @@ from frappe.query_builder.functions import Sum
 from frappe.utils import flt
 
 from erpnext.cheques.constants import CHEQUE_DIMENSION_FIELD
+from erpnext.cheques.engine.precision import currency_precision
+
+
+def _precisions(account: str) -> tuple[int, int]:
+	"""(account currency precision, company currency precision) of ``account``."""
+	currency, company = frappe.get_cached_value("Account", account, ["account_currency", "company"])
+	company_currency = frappe.get_cached_value("Company", company, "default_currency")
+	return currency_precision(currency), currency_precision(company_currency)
 
 
 def get_gl_balance(cheque: str, account: str) -> frappe._dict:
@@ -28,7 +36,8 @@ def get_gl_balance(cheque: str, account: str) -> frappe._dict:
 		)
 		.where((gle[CHEQUE_DIMENSION_FIELD] == cheque) & (gle.account == account) & (gle.is_cancelled == 0))
 	).run(as_dict=True)[0]
-	return frappe._dict(amount=flt(row.amount, 2), base_amount=flt(row.base_amount, 2))
+	p, bp = _precisions(account)
+	return frappe._dict(amount=flt(row.amount, p), base_amount=flt(row.base_amount, bp))
 
 
 def get_gl_balances(cheque: str) -> dict[str, frappe._dict]:
@@ -44,11 +53,13 @@ def get_gl_balances(cheque: str) -> dict[str, frappe._dict]:
 		.where((gle[CHEQUE_DIMENSION_FIELD] == cheque) & (gle.is_cancelled == 0))
 		.groupby(gle.account)
 	).run(as_dict=True)
-	return {
-		r.account: frappe._dict(amount=flt(r.amount, 2), base_amount=flt(r.base_amount, 2))
-		for r in rows
-		if flt(r.amount, 2) or flt(r.base_amount, 2)
-	}
+	result = {}
+	for r in rows:
+		p, bp = _precisions(r.account)
+		balance = frappe._dict(amount=flt(r.amount, p), base_amount=flt(r.base_amount, bp))
+		if balance.amount or balance.base_amount:
+			result[r.account] = balance
+	return result
 
 
 def get_book_value(cheque, account: str, credit: bool = False) -> frappe._dict:
@@ -60,7 +71,11 @@ def get_book_value(cheque, account: str, credit: bool = False) -> frappe._dict:
 	"""
 	balance = get_gl_balance(cheque.name, account)
 	sign = -1 if credit else 1
-	if flt(balance.amount * sign, 2) != flt(cheque.amount, 2) or balance.base_amount * sign <= 0:
+	precision = currency_precision(cheque.currency)
+	if (
+		flt(balance.amount * sign, precision) != flt(cheque.amount, precision)
+		or balance.base_amount * sign <= 0
+	):
 		frappe.throw(
 			_(
 				"Cheque {0} should carry {1} in account {2}, but the ledger shows {3}. "
@@ -93,7 +108,8 @@ def get_return_debt(return_journal_entry: str, party_type: str, party: str, acco
 		if r.voucher_no == return_journal_entry and flt(r.amount_in_account_currency) > 0
 	)
 	outstanding = sum(flt(r.amount_in_account_currency) for r in rows)
-	return frappe._dict(debt=flt(debt, 2), outstanding=flt(outstanding, 2))
+	p, _bp = _precisions(account)
+	return frappe._dict(debt=flt(debt, p), outstanding=flt(outstanding, p))
 
 
 def get_return_settlements(return_journal_entry: str) -> list[str]:
@@ -153,8 +169,38 @@ def get_returned_cheque_debt_row(cheque) -> frappe._dict:
 	)
 	if not row:
 		frappe.throw(_("Return journal of cheque {0} has no party row.").format(cheque.name))
+	p, bp = _precisions(cheque.party_account)
 	return frappe._dict(
-		amount=flt(row.debit_in_account_currency or row.credit_in_account_currency, 2),
-		base_amount=flt(row.debit or row.credit, 2),
+		amount=flt(row.debit_in_account_currency or row.credit_in_account_currency, p),
+		base_amount=flt(row.debit or row.credit, bp),
 		exchange_rate=flt(row.exchange_rate) or 1,
 	)
+
+
+def get_return_journals(cheque) -> list[frappe._dict]:
+	"""Every debt the cheque created on its party, oldest first.
+
+	A cheque can be returned, deposited again and returned again; each return
+	journal stays a debt of its own (e.g. charges recovered on an earlier return).
+	Built from the history and the Payment Ledger, so it is always current.
+	"""
+	from erpnext.cheques.engine.state_machine import OP_RECOURSE_CLAIM, OP_RETURN, OP_TRANSFER_TO_CUSTOMER
+
+	result = []
+	for row in cheque.history:
+		if row.is_reverted or row.operation not in (OP_RETURN, OP_TRANSFER_TO_CUSTOMER, OP_RECOURSE_CLAIM):
+			continue
+		if not row.journal_entry:
+			continue
+		ledger = get_return_debt(row.journal_entry, cheque.party_type, cheque.party, cheque.party_account)
+		result.append(
+			frappe._dict(
+				journal_entry=row.journal_entry,
+				posting_date=row.posting_date,
+				operation=row.operation,
+				debt=ledger.debt,
+				outstanding=ledger.outstanding,
+				is_current=row.journal_entry == cheque.return_journal_entry,
+			)
+		)
+	return result

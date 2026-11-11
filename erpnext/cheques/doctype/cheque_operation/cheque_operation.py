@@ -69,6 +69,7 @@ from erpnext.cheques.engine.lifecycle import (
 	validate_is_latest,
 )
 from erpnext.cheques.engine.outstanding import ENGINE_RUNNING_FLAG
+from erpnext.cheques.engine.precision import round_amount
 from erpnext.cheques.engine.state_machine import (
 	OP_CANCEL,
 	OP_CASH_COLLECT,
@@ -226,9 +227,11 @@ class ChequeOperation(Document):
 			frappe.throw(_("Exchange Rate must be greater than zero."))
 
 	def set_totals(self):
-		self.total_amount = flt(sum(flt(i.amount) for i in self.items), 2)
-		self.total_charges = flt(sum(flt(i.charges) for i in self.items), 2)
-		self.total_allocated_amount = flt(sum(flt(i.allocated_amount) for i in self.items), 2)
+		self.total_amount = flt(sum(flt(i.amount) for i in self.items), self.precision("total_amount"))
+		self.total_charges = flt(sum(flt(i.charges) for i in self.items), self.precision("total_charges"))
+		self.total_allocated_amount = flt(
+			sum(flt(i.allocated_amount) for i in self.items), self.precision("total_allocated_amount")
+		)
 
 	def validate_no_charges(self):
 		for item in self.items:
@@ -291,12 +294,12 @@ class ChequeOperation(Document):
 		)
 
 	def to_company(self, amount: float) -> float:
-		return flt(flt(amount) * flt(self.exchange_rate), 2)
+		return round_amount(flt(amount) * flt(self.exchange_rate), self.company_currency)
 
 	def money_in(self, account: str, amount: float) -> tuple[float, float]:
 		"""(amount in ``account`` currency, rate) for ``amount`` given in the operation currency."""
 		if get_account_currency(account) == self.currency:
-			return flt(amount, 2), self.exchange_rate
+			return round_amount(amount, self.currency), self.exchange_rate
 		return self.to_company(amount), 1
 
 	# ------------------------------------------------------------------
@@ -367,8 +370,8 @@ class ChequeOperation(Document):
 		for item in self.items:
 			cheque = frappe.get_doc(CHEQUE_DIMENSION_DOCTYPE, item.cheque)
 			book = get_book_value(cheque, in_safe)
-			journal.add(under_collection, cheque.name, debit=cheque.amount, exchange_rate=book.exchange_rate)
-			journal.add(in_safe, cheque.name, credit=cheque.amount, exchange_rate=book.exchange_rate)
+			journal.add(under_collection, cheque.name, debit=cheque.amount, base_amount=book.base_amount)
+			journal.add(in_safe, cheque.name, credit=cheque.amount, base_amount=book.base_amount, clears=True)
 		je = journal.post()
 		self.db_set("journal_entry", je.name)
 		for item in self.items:
@@ -403,10 +406,9 @@ class ChequeOperation(Document):
 		debt = get_returned_cheque_debt_row(cheque)
 		# the cheque goes back to the bank at the value its debt carries in the ledger,
 		# so moving it out of the receivable creates no exchange difference
-		rate = debt.base_amount / flt(cheque.amount)
 
 		journal = self.journal(cheque, _("Cheque {0} deposited again").format(cheque.cheque_no))
-		journal.add(under_collection, cheque.name, debit=cheque.amount, exchange_rate=rate)
+		journal.add(under_collection, cheque.name, debit=cheque.amount, base_amount=debt.base_amount)
 		journal.add(
 			cheque.party_account,
 			cheque.name,
@@ -417,8 +419,7 @@ class ChequeOperation(Document):
 			reference_type="Journal Entry",
 			reference_name=cheque.return_journal_entry,
 		)
-		# only a rounding cent can be left when the face amount does not divide evenly
-		journal.add_exchange_difference(cheque.name)
+		# both rows carry exactly debt.base_amount: there is nothing to balance
 		je = journal.post()
 
 		item.journal_entry = je.name
@@ -466,7 +467,9 @@ class ChequeOperation(Document):
 
 		journal = self.journal(cheque, _("Collect cheque {0}").format(cheque.cheque_no))
 		journal.add(bank, cheque.name, debit=cheque.amount, exchange_rate=self.exchange_rate)
-		journal.add(under_collection, cheque.name, credit=cheque.amount, exchange_rate=book.exchange_rate)
+		journal.add(
+			under_collection, cheque.name, credit=cheque.amount, base_amount=book.base_amount, clears=True
+		)
 		self.add_bank_charges(journal, cheque, item, bank)
 		journal.add_exchange_difference(cheque.name)
 		je = journal.post()
@@ -508,7 +511,7 @@ class ChequeOperation(Document):
 		book = get_book_value(cheque, issued, credit=True)
 
 		journal = self.journal(cheque, _("Issued cheque {0} cleared").format(cheque.cheque_no))
-		journal.add(issued, cheque.name, debit=cheque.amount, exchange_rate=book.exchange_rate)
+		journal.add(issued, cheque.name, debit=cheque.amount, base_amount=book.base_amount, clears=True)
 		journal.add(bank, cheque.name, credit=cheque.amount, exchange_rate=self.exchange_rate)
 		self.add_bank_charges(journal, cheque, item, bank)
 		journal.add_exchange_difference(cheque.name)
@@ -541,7 +544,7 @@ class ChequeOperation(Document):
 
 		journal = self.journal(cheque, _("Cash collection of cheque {0}").format(cheque.cheque_no))
 		journal.add(self.paid_to, cheque.name, debit=amount, exchange_rate=rate)
-		journal.add(in_safe, cheque.name, credit=cheque.amount, exchange_rate=book.exchange_rate)
+		journal.add(in_safe, cheque.name, credit=cheque.amount, base_amount=book.base_amount, clears=True)
 		journal.add_exchange_difference(cheque.name)
 		je = journal.post()
 
@@ -597,7 +600,7 @@ class ChequeOperation(Document):
 		)
 		party = {"party_type": cheque.party_type, "party": cheque.party}
 		journal.add(cheque.party_account, cheque.name, debit=debt, exchange_rate=rate, **party)
-		journal.add(source, cheque.name, credit=cheque.amount, exchange_rate=book.exchange_rate)
+		journal.add(source, cheque.name, credit=cheque.amount, base_amount=book.base_amount, clears=True)
 
 		if flt(item.charges):
 			self.add_bank_charges(journal, cheque, item, self.bank_gl_account(cheque.company_bank_account))
@@ -610,7 +613,7 @@ class ChequeOperation(Document):
 					credit=self.to_company(item.charges),
 					remark=_("Returned cheque charges recovered from the customer"),
 				)
-				debt = flt(debt + fee, 2)
+				debt = round_amount(debt + fee, cheque.party_account_currency)
 		journal.add_exchange_difference(cheque.name)
 		je = journal.post()
 
@@ -643,7 +646,7 @@ class ChequeOperation(Document):
 		journal = self.journal(
 			cheque, _("Returned issued cheque {0}: {1}").format(cheque.cheque_no, self.return_reason)
 		)
-		journal.add(issued, cheque.name, debit=cheque.amount, exchange_rate=book.exchange_rate)
+		journal.add(issued, cheque.name, debit=cheque.amount, base_amount=book.base_amount, clears=True)
 		journal.add(
 			cheque.party_account,
 			cheque.name,
@@ -681,9 +684,9 @@ class ChequeOperation(Document):
 		if settlements:
 			frappe.throw(
 				_(
-					"The return of cheque {0} cannot be cancelled: payments are matched against it ({1}). "
+					"{0} cannot be cancelled: payments are matched against the debt of cheque {1} ({2}). "
 					"Cancel or unreconcile them first."
-				).format(frappe.bold(cheque.name), ", ".join(settlements))
+				).format(_(self.operation_type), frappe.bold(cheque.name), ", ".join(settlements))
 			)
 
 	# ------------------------------------------------------------------
@@ -701,7 +704,7 @@ class ChequeOperation(Document):
 			item.outstanding_amount = ledger.outstanding
 			if flt(item.allocated_amount) <= 0:
 				frappe.throw(_("Row #{0}: Settled Amount must be greater than zero.").format(item.idx))
-			if flt(item.allocated_amount, 2) > ledger.outstanding:
+			if round_amount(item.allocated_amount, cheque.party_account_currency) > ledger.outstanding:
 				frappe.throw(
 					_("Row #{0}: Settled Amount {1} exceeds the outstanding {2} of cheque {3}.").format(
 						item.idx, item.allocated_amount, ledger.outstanding, cheque.name
@@ -712,7 +715,7 @@ class ChequeOperation(Document):
 		ledger = get_return_debt(
 			cheque.return_journal_entry, cheque.party_type, cheque.party, cheque.party_account
 		)
-		if flt(item.allocated_amount, 2) > ledger.outstanding:
+		if round_amount(item.allocated_amount, cheque.party_account_currency) > ledger.outstanding:
 			frappe.throw(
 				_("Row #{0}: Settled Amount exceeds the outstanding {1} of cheque {2}.").format(
 					item.idx, ledger.outstanding, cheque.name

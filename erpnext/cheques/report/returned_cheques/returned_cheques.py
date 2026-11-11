@@ -13,6 +13,7 @@ from frappe import _
 from frappe.query_builder.functions import Sum
 from frappe.utils import flt
 
+from erpnext.cheques.engine.precision import currency_precision
 from erpnext.cheques.engine.state_machine import OUTSTANDING_STATUSES
 
 
@@ -143,8 +144,9 @@ def get_data(filters):
 	party_counts = get_party_returned_counts(filters.company, {(r.party_type, r.party) for r in rows})
 	today = frappe.utils.getdate()
 	for row in rows:
-		row.outstanding = flt(outstanding.get(row.return_journal_entry), 2)
-		row.paid_amount = flt(row.return_amount - row.outstanding, 2)
+		precision = currency_precision(row.party_account_currency)
+		row.outstanding = flt(outstanding.get(row.return_journal_entry), precision)
+		row.paid_amount = flt(row.return_amount - row.outstanding, precision)
 		row.age = (today - frappe.utils.getdate(row.return_date)).days if row.return_date else None
 		row.party_returned = party_counts.get((row.party_type, row.party), 0)
 	return rows

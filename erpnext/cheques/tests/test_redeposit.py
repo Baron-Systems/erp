@@ -13,7 +13,12 @@ import frappe
 from frappe.utils import flt
 
 from erpnext.cheques.constants import COLLECTED, DEPOSITED, PARTIALLY_SETTLED, RETURNED
-from erpnext.cheques.engine.ledger import get_gl_balance, get_gl_balances, get_return_debt
+from erpnext.cheques.engine.ledger import (
+	get_gl_balance,
+	get_gl_balances,
+	get_return_debt,
+	get_return_journals,
+)
 from erpnext.cheques.engine.lifecycle import ChequeOperationNotLatest
 from erpnext.cheques.tests.test_incoming import (
 	CASH,
@@ -110,6 +115,15 @@ class TestRedeposit(IncomingChequeTestCase):
 		# one cheque debt + the old charges: never two cheque debts
 		self.assertEqual(self.ar(name).amount, 10)
 		self.assertEqual((self.returned(name, first), self.returned(name, second)), (10, 1000))
+		# every earlier return stays linked to the cheque with its own balance
+		journals = get_return_journals(self.cheque(name))
+		self.assertEqual(
+			[(j.journal_entry, j.debt, j.outstanding, j.is_current) for j in journals],
+			[
+				(first.items[0].journal_entry, 1010, 10, False),
+				(second.items[0].journal_entry, 1000, 1000, True),
+			],
+		)
 
 		# a third presentation, this time paid
 		self.redeposit(name)

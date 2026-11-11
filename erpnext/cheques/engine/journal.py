@@ -27,9 +27,11 @@ from erpnext.cheques.constants import (
 )
 from erpnext.cheques.doctype.cheque.cheque import engine_write
 from erpnext.cheques.engine.accounts import get_settings
+from erpnext.cheques.engine.precision import currency_precision, solve_exchange_rate
 
-# Precision of company currency amounts on Journal Entry Account (debit / credit)
-BASE_PRECISION = 2
+
+class ChequeLedgerResidue(frappe.ValidationError):
+	pass
 
 
 def get_cost_center(company: str) -> str:
@@ -68,7 +70,10 @@ class ChequeJournal:
 		self.title = title
 		self.cheque_no = cheque_no
 		self.cheque_date = cheque_date
+		self.base_precision = currency_precision(self.company_currency)
 		self.rows: list[dict] = []
+		# (cheque, account) pairs this journal must leave at exactly zero
+		self.clearing_exits: set[tuple[str, str]] = set()
 
 	# ------------------------------------------------------------------
 	def add(
@@ -85,23 +90,36 @@ class ChequeJournal:
 		is_advance: str | None = None,
 		cost_center: str | None = None,
 		remark: str | None = None,
+		base_amount: float | None = None,
+		clears: bool = False,
 	):
-		"""``debit`` / ``credit`` are in the currency of ``account``."""
-		if flt(debit) < 0 or flt(credit) < 0:
-			frappe.throw(_("Cheque journal amounts cannot be negative."))
-		if not flt(debit) and not flt(credit):
-			return
+		"""``debit`` / ``credit`` are in the currency of ``account``.
+
+		``base_amount``: book the row at exactly this company currency value (the
+		rate is derived). ``clears``: the cheque leaves ``account`` completely; the
+		journal is rejected if anything, even a rounding residue, stays behind.
+		"""
 		currency = get_account_currency(account)
+		precision = currency_precision(currency)
+		debit, credit = flt(debit, precision), flt(credit, precision)
+		if debit < 0 or credit < 0:
+			frappe.throw(_("Cheque journal amounts cannot be negative."))
+		if not debit and not credit:
+			return
 		if currency == self.company_currency:
 			exchange_rate = 1
+		elif base_amount is not None:
+			exchange_rate = solve_exchange_rate(debit or credit, base_amount, self.base_precision)
+		if clears:
+			self.clearing_exits.add((cheque, account))
 		if not flt(exchange_rate):
 			frappe.throw(_("Exchange rate is required for account {0}.").format(account))
 		self.rows.append(
 			{
 				"account": account,
 				"account_currency": currency,
-				"debit_in_account_currency": flt(debit),
-				"credit_in_account_currency": flt(credit),
+				"debit_in_account_currency": debit,
+				"credit_in_account_currency": credit,
 				"exchange_rate": flt(exchange_rate),
 				"party_type": party_type,
 				"party": party,
@@ -114,18 +132,20 @@ class ChequeJournal:
 			}
 		)
 
-	@staticmethod
-	def base(row: dict) -> float:
+	def base(self, row: dict) -> float:
 		"""Company currency amount exactly as Journal Entry computes it (debit positive)."""
-		debit = flt(flt(row["debit_in_account_currency"]) * flt(row["exchange_rate"]), BASE_PRECISION)
-		credit = flt(flt(row["credit_in_account_currency"]) * flt(row["exchange_rate"]), BASE_PRECISION)
-		return debit - credit
+		p = self.base_precision
+		debit = flt(flt(row["debit_in_account_currency"]) * flt(row["exchange_rate"]), p)
+		credit = flt(flt(row["credit_in_account_currency"]) * flt(row["exchange_rate"]), p)
+		return flt(debit - credit, p)
 
 	def add_exchange_difference(self, cheque: str, members: set[str] | None = None):
 		"""Balance in company currency the rows of ``members`` (default: ``cheque``)
 		with one gain / loss row carrying the dimension ``cheque``."""
 		members = members or {cheque}
-		difference = flt(sum(self.base(r) for r in self.rows if r[CHEQUE_DIMENSION_FIELD] in members), 2)
+		difference = flt(
+			sum(self.base(r) for r in self.rows if r[CHEQUE_DIMENSION_FIELD] in members), self.base_precision
+		)
 		if not difference:
 			return
 		account = get_exchange_gain_loss_account(self.company)
@@ -150,7 +170,7 @@ class ChequeJournal:
 			) == ("Profit and Loss"):
 				row["cost_center"] = cost_center
 
-		total = flt(sum(self.base(r) for r in self.rows), 2)
+		total = flt(sum(self.base(r) for r in self.rows), self.base_precision)
 		if total:
 			frappe.throw(
 				_("Cheque journal {0} is not balanced in company currency (difference {1}).").format(
@@ -183,7 +203,23 @@ class ChequeJournal:
 		with engine_write(je):
 			je.insert()
 			je.submit()
+		self.validate_clearing_exits()
 		return je
+
+	def validate_clearing_exits(self):
+		"""A cheque that left a clearing account must leave nothing behind there,
+		neither in the account currency nor in the company currency."""
+		from erpnext.cheques.engine.ledger import get_gl_balance
+
+		for cheque, account in sorted(self.clearing_exits):
+			balance = get_gl_balance(cheque, account)
+			if balance.amount or balance.base_amount:
+				frappe.throw(
+					_("Cheque {0} would leave a residue of {1} / {2} (company currency) in {3}.").format(
+						cheque, balance.amount, balance.base_amount, account
+					),
+					ChequeLedgerResidue,
+				)
 
 
 def cancel_journal_entry(name: str | None):

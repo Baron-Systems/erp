@@ -19,6 +19,7 @@ from frappe.query_builder.functions import Sum
 from frappe.utils import flt
 
 from erpnext.cheques.engine.lifecycle import lock_cheque, sync_outstanding
+from erpnext.cheques.engine.precision import currency_precision
 from erpnext.cheques.engine.state_machine import OUTSTANDING_STATUSES
 
 ENGINE_RUNNING_FLAG = "in_cheque_engine"
@@ -65,7 +66,7 @@ def sync_all_returned_cheques():
 	cheques = frappe.get_all(
 		"Cheque",
 		filters={"status": ("in", OUTSTANDING_STATUSES), "return_journal_entry": ("is", "set")},
-		fields=["name", "return_journal_entry", "outstanding_amount"],
+		fields=["name", "return_journal_entry", "outstanding_amount", "party_account_currency"],
 	)
 	if not cheques:
 		return
@@ -84,5 +85,8 @@ def sync_all_returned_cheques():
 		).run()
 	)
 	for cheque in cheques:
-		if flt(ledger.get(cheque.return_journal_entry), 2) != flt(cheque.outstanding_amount, 2):
+		precision = currency_precision(cheque.party_account_currency)
+		if flt(ledger.get(cheque.return_journal_entry), precision) != flt(
+			cheque.outstanding_amount, precision
+		):
 			_safe_sync(cheque.name)

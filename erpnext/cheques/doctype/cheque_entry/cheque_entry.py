@@ -65,6 +65,7 @@ from erpnext.cheques.engine.lifecycle import (
 	validate_is_latest,
 )
 from erpnext.cheques.engine.outstanding import ENGINE_RUNNING_FLAG
+from erpnext.cheques.engine.precision import round_amount
 from erpnext.cheques.engine.state_machine import (
 	OP_CANCEL,
 	OP_ISSUE,
@@ -292,12 +293,14 @@ class ChequeEntry(Document):
 							label, name, old.currency
 						)
 					)
-				self._coverage[name] = frappe._dict(kind=ISSUED, cheque=old, need=flt(old.amount, 2))
+				self._coverage[name] = frappe._dict(
+					kind=ISSUED, cheque=old, need=round_amount(old.amount, old.currency)
+				)
 			else:
 				ledger = get_return_debt(
 					old.return_journal_entry, old.party_type, old.party, old.party_account
 				)
-				new_total = flt(sum(self.party_amount(r.amount) for r in rows), 2)
+				new_total = self.party_round(sum(self.party_amount(r.amount) for r in rows))
 				if new_total < ledger.outstanding:
 					frappe.throw(
 						_(
@@ -310,8 +313,14 @@ class ChequeEntry(Document):
 	def party_amount(self, amount: float) -> float:
 		"""Cheque amount expressed in the party account currency."""
 		if self.party_account_currency == self.currency:
-			return flt(amount, 2)
-		return flt(flt(amount) * flt(self.exchange_rate), 2)
+			return self.party_round(amount)
+		return self.party_round(flt(amount) * flt(self.exchange_rate))
+
+	def party_round(self, amount) -> float:
+		return round_amount(amount, self.party_account_currency)
+
+	def cheque_round(self, amount) -> float:
+		return round_amount(amount, self.currency)
 
 	def validate_references(self):
 		seen = set()
@@ -355,7 +364,7 @@ class ChequeEntry(Document):
 			ref.outstanding_amount = invoice.outstanding_amount
 			if flt(ref.allocated_amount) <= 0:
 				frappe.throw(_("Row #{0}: Allocated amount must be greater than zero.").format(ref.idx))
-			if flt(ref.allocated_amount, 2) > flt(invoice.outstanding_amount, 2):
+			if self.party_round(ref.allocated_amount) > self.party_round(invoice.outstanding_amount):
 				frappe.throw(
 					_("Row #{0}: Allocated amount {1} exceeds the outstanding {2} of {3}.").format(
 						ref.idx, ref.allocated_amount, invoice.outstanding_amount, ref.reference_name
@@ -363,21 +372,25 @@ class ChequeEntry(Document):
 				)
 
 	def set_totals(self):
-		self.total_amount = flt(sum(flt(i.amount) for i in self.items), 2)
-		self.base_total_amount = flt(
-			sum(flt(flt(i.amount) * flt(self.exchange_rate), 2) for i in self.items), 2
+		self.total_amount = self.cheque_round(sum(flt(i.amount) for i in self.items))
+		self.base_total_amount = round_amount(
+			sum(
+				round_amount(flt(i.amount) * flt(self.exchange_rate), self.company_currency)
+				for i in self.items
+			),
+			self.company_currency,
 		)
-		self.total_party_amount = flt(sum(self.party_amount(i.amount) for i in self.items), 2)
-		self.total_allocated_amount = flt(sum(flt(r.allocated_amount) for r in self.references), 2)
+		self.total_party_amount = self.party_round(sum(self.party_amount(i.amount) for i in self.items))
+		self.total_allocated_amount = self.party_round(sum(flt(r.allocated_amount) for r in self.references))
 		split, _short = self.new_money_by_item()
-		available = flt(sum(left for _covered, left in split.values()), 2)
+		available = self.party_round(sum(left for _covered, left in split.values()))
 		if self.total_allocated_amount > available:
 			frappe.throw(
 				_("Total allocated {0} cannot exceed the amount available for invoices {1}.").format(
 					self.total_allocated_amount, available
 				)
 			)
-		self.unallocated_amount = flt(available - self.total_allocated_amount, 2)
+		self.unallocated_amount = self.party_round(available - self.total_allocated_amount)
 
 	def new_money_by_item(self) -> tuple[dict, dict]:
 		"""Split each new cheque between the cheque it replaces and new money.
@@ -393,14 +406,14 @@ class ChequeEntry(Document):
 			if item.replaces and item.replaces in need:
 				kind = self._coverage[item.replaces].kind
 				if kind == ISSUED:
-					take = min(flt(item.amount, 2), need[item.replaces])  # cheque currency
-					need[item.replaces] = flt(need[item.replaces] - take, 2)
+					take = min(self.cheque_round(item.amount), need[item.replaces])  # cheque currency
+					need[item.replaces] = self.cheque_round(need[item.replaces] - take)
 					covered = self.party_amount(take)
 				else:
 					take = min(self.party_amount(item.amount), need[item.replaces])  # party currency
-					need[item.replaces] = flt(need[item.replaces] - take, 2)
+					need[item.replaces] = self.party_round(need[item.replaces] - take)
 					covered = take
-			result[item.idx] = (covered, flt(self.party_amount(item.amount) - covered, 2))
+			result[item.idx] = (covered, self.party_round(self.party_amount(item.amount) - covered))
 		return result, need
 
 	def check_returned_cheques_limit(self):
@@ -509,7 +522,7 @@ class ChequeEntry(Document):
 			old = replaced[name]
 			old_clearing = get_account(self.company, ACC_NOTES_PAYABLE, bank_account=old.company_bank_account)
 			book = get_book_value(old, old_clearing, credit=True)
-			journal.add(old_clearing, old.name, debit=old.amount, exchange_rate=book.exchange_rate)
+			journal.add(old_clearing, old.name, debit=old.amount, base_amount=book.base_amount, clears=True)
 			short = not_covered[name]
 			if short > 0:
 				journal.add(
@@ -570,7 +583,7 @@ class ChequeEntry(Document):
 			"party_account_currency": self.party_account_currency,
 			"bank_branch": item.bank_branch,
 			"exchange_rate": self.exchange_rate,
-			"base_amount": flt(flt(item.amount) * flt(self.exchange_rate), 2),
+			"base_amount": round_amount(flt(item.amount) * flt(self.exchange_rate), self.company_currency),
 			"replaces": item.replaces,
 			"source_doctype": self.doctype,
 			"source_name": self.name,
@@ -622,10 +635,10 @@ class ChequeEntry(Document):
 		"""
 		if available is None:
 			available = {idx: left for idx, (_c, left) in self.new_money_by_item()[0].items()}
-		remaining = [[ref, flt(ref.allocated_amount, 2)] for ref in self.references]
+		remaining = [[ref, self.party_round(ref.allocated_amount)] for ref in self.references]
 		result = {}
 		for item in self.items:
-			left = flt(available[item.idx], 2)
+			left = self.party_round(available[item.idx])
 			parts = []
 			for slot in remaining:
 				if left <= 0:
@@ -634,8 +647,8 @@ class ChequeEntry(Document):
 					continue
 				amount = min(left, slot[1])
 				parts.append((slot[0], amount))
-				slot[1] = flt(slot[1] - amount, 2)
-				left = flt(left - amount, 2)
+				slot[1] = self.party_round(slot[1] - amount)
+				left = self.party_round(left - amount)
 			if left > 0:
 				parts.append((None, left))
 			result[item.idx] = parts
