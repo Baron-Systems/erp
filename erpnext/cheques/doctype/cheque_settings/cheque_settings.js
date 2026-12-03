@@ -55,6 +55,50 @@ frappe.ui.form.on("Cheque Settings", {
 		frm.set_query("under_collection_account", "bank_accounts", row_query({ root_type: "Asset", ...clearing }));
 		frm.set_query("notes_payable_account", "bank_accounts", row_query({ root_type: "Liability", ...clearing }));
 	},
+
+	refresh(frm) {
+		if (!frm.doc.company || !frappe.model.can_create("Account")) return;
+		frm.add_custom_button(__("Create Default Accounts"), () => {
+			frappe.db.get_value("Company", frm.doc.company, "default_currency").then(({ message }) => {
+				frappe.prompt(
+					{
+						fieldname: "currency",
+						label: __("Currency"),
+						fieldtype: "Link",
+						options: "Currency",
+						reqd: 1,
+						default: message?.default_currency,
+						description: __(
+							"Adds the missing cheque accounts in this currency to the chart of accounts and fills the empty fields below. Existing values are kept."
+						),
+					},
+					({ currency }) => {
+						const run = () =>
+							frappe
+								.call({
+									method: "erpnext.cheques.default_accounts.make_default_accounts",
+									args: { company: frm.doc.company, currency },
+									freeze: true,
+								})
+								.then(({ message }) => {
+									frappe.show_alert({
+										message: __("{0} accounts created", [message.created.length]),
+										indicator: "green",
+									});
+									if (frm.is_new()) {
+										frappe.set_route("Form", "Cheque Settings", message.settings);
+									} else {
+										frm.reload_doc();
+									}
+								});
+						frm.is_dirty() && !frm.is_new() ? frm.save().then(run) : run();
+					},
+					__("Create Default Accounts"),
+					__("Create")
+				);
+			});
+		});
+	},
 });
 
 frappe.ui.form.on("Cheque Settings Bank Account", {

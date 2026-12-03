@@ -4589,7 +4589,7 @@ msgstr "اسأل دائماً"
 #: erpnext/templates/form_grid/stock_entry_grid.html:11
 #: erpnext/templates/pages/order.html:103 erpnext/templates/pages/rfq.html:46
 msgid "Amount"
-msgstr "كمية"
+msgstr "المبلغ"
 
 #: erpnext/regional/report/uae_vat_201/uae_vat_201.py:22
 msgid "Amount (AED)"
@@ -9713,7 +9713,7 @@ msgstr "رقم الشيك"
 #. Name of a DocType
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.json
 msgid "Cheque Print Template"
-msgstr "نمودج طباعة الشيك"
+msgstr "نموذج طباعة الشيك"
 
 #. Label of the cheque_size (Select) field in DocType 'Cheque Print Template'
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.json
@@ -23896,7 +23896,7 @@ msgstr "إصدار إشعار الائتمان"
 #. Label of the complaint_date (Date) field in DocType 'Warranty Claim'
 #: erpnext/support/doctype/warranty_claim/warranty_claim.json
 msgid "Issue Date"
-msgstr "تاريخ القضية"
+msgstr "تاريخ الإصدار"
 
 #: erpnext/stock/doctype/material_request/material_request.js:168
 msgid "Issue Material"
@@ -23946,7 +23946,7 @@ msgstr "إصدار إشعار مدين بكمية 0 مقابل فاتورة مب
 #: erpnext/stock/doctype/material_request/material_request.json
 #: erpnext/stock/doctype/material_request/material_request_list.js:44
 msgid "Issued"
-msgstr "نشر"
+msgstr "صادر"
 
 #. Name of a report
 #: erpnext/manufacturing/report/issued_items_against_work_order/issued_items_against_work_order.json
@@ -31414,7 +31414,7 @@ msgstr "  سعر الصرف الصادر"
 #: erpnext/accounts/doctype/payment_entry_reference/payment_entry_reference.json
 #: erpnext/accounts/doctype/payment_schedule/payment_schedule.json
 msgid "Outstanding"
-msgstr "معلقة"
+msgstr "المستحق"
 
 #. Label of the base_outstanding (Currency) field in DocType 'Payment Schedule'
 #: erpnext/accounts/doctype/payment_schedule/payment_schedule.json
@@ -31552,7 +31552,7 @@ msgstr "تم تجاهل الفوترة الزائدة لـ {} لأن لديك د
 #: erpnext/selling/doctype/sales_order/sales_order_list.js:30
 #: erpnext/templates/pages/task_info.html:75
 msgid "Overdue"
-msgstr "تأخير"
+msgstr "متأخر"
 
 #. Label of the overdue_days (Data) field in DocType 'Overdue Payment'
 #: erpnext/accounts/doctype/overdue_payment/overdue_payment.json
@@ -55645,7 +55645,7 @@ msgstr "محطات العمل"
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.json
 #: erpnext/setup/doctype/company/company.py:658
 msgid "Write Off"
-msgstr "لا تصلح"
+msgstr "شطب"
 
 #. Label of the write_off_account (Link) field in DocType 'POS Invoice'
 #. Label of the write_off_account (Link) field in DocType 'POS Profile'
@@ -57094,15 +57094,15 @@ msgstr "شيكات برسم التحصيل"
 
 #: erpnext/cheques
 msgid "Open Returned Cheques"
-msgstr "شيكات مرتجعة قائمة"
+msgstr "شيكات راجعة مفتوحة"
 
 #: erpnext/cheques
 msgid "Issued Cheques Outstanding"
-msgstr "شيكات صادرة قائمة"
+msgstr "شيكات صادرة غير مصروفة"
 
 #: erpnext/cheques
 msgid "Endorsed With Recourse"
-msgstr "مظهّرة مع حق الرجوع"
+msgstr "مظهَّرة مع حق الرجوع"
 
 #: erpnext/cheques
 msgid "Overdue Installment Plans"
@@ -57118,11 +57118,11 @@ msgstr "عمليات الشيكات"
 
 #: erpnext/cheques
 msgid "Installment Plans"
-msgstr "خطط الأقساط"
+msgstr "خطط التقسيط"
 
 #: erpnext/cheques
 msgid "Cash Forecast"
-msgstr "التنبؤ النقدي"
+msgstr "التدفق النقدي المتوقع"
 
 #: erpnext/cheques
 msgid "Cheques &amp; Installments"
@@ -57134,7 +57134,7 @@ msgstr "المطابقة"
 
 #: erpnext/cheques
 msgid "Cheque Cash Forecast"
-msgstr "التنبؤ النقدي للشيكات"
+msgstr "التدفق النقدي المتوقع للشيكات"
 
 #: erpnext/cheques
 msgid "Installment Collection"
@@ -57154,7 +57154,7 @@ msgstr "خطة تقسيط شيكات"
 
 #: erpnext/cheques
 msgid "Cheque Installment Payment"
-msgstr "دفعة قسط شيكات"
+msgstr "دفعة قسط"
 
 #: erpnext/cheques
 msgid "Cheque Installment Closure"
@@ -57162,7 +57162,7 @@ msgstr "إغلاق خطة تقسيط"
 
 #: erpnext/cheques
 msgid "Cheque Entry"
-msgstr "إدخال شيكات"
+msgstr "سند شيكات"
 
 #: erpnext/cheques
 msgid "Cheque Operation"
@@ -57174,7 +57174,7 @@ msgstr "إعدادات الشيكات"
 
 #: erpnext/cheques
 msgid "Cheque Return Reason"
-msgstr "سبب إرجاع الشيك"
+msgstr "سبب رجوع الشيك"
 
 #: erpnext/cheques
 msgid "Cheque Register"
@@ -57182,7 +57182,7 @@ msgstr "سجل الشيكات"
 
 #: erpnext/cheques
 msgid "Returned Cheques"
-msgstr "الشيكات المرتجعة"
+msgstr "الشيكات الراجعة"
 
 #: erpnext/cheques
 msgid "Endorsement Register"
@@ -57190,23 +57190,23 @@ msgstr "سجل التظهير"
 
 #: erpnext/cheques
 msgid "Endorsed Cheques Company Liability"
-msgstr "التزام الشركة عن الشيكات المظهّرة"
+msgstr "التزام الشركة عن الشيكات المظهَّرة"
 
 #: erpnext/cheques
 msgid "Previous Return Charges"
-msgstr "عمولات الإرجاع السابقة"
+msgstr "عمولات رجوع سابقة"
 
 #: erpnext/cheques
 msgid "Return Charges (This Return)"
-msgstr "عمولات الإرجاع (هذا الإرجاع)"
+msgstr "عمولات الرجوع (هذا الرجوع)"
 
 #: erpnext/cheques
 msgid "Charges Outstanding on Customer Account"
-msgstr "عمولات قائمة على حساب العميل"
+msgstr "عمولات متبقية على حساب العميل"
 
 #: erpnext/cheques
 msgid "Open Debt (Payment Ledger)"
-msgstr "الدين المفتوح (Payment Ledger)"
+msgstr "الدين المفتوح (دفتر الدفعات)"
 
 #: erpnext/cheques
 msgid "GL Balance on Cheque Dimension"
@@ -57218,7 +57218,7 @@ msgstr "دفعات خارجية بلا بُعد شيك"
 
 #: erpnext/cheques
 msgid "GL - Payment Ledger"
-msgstr "الأستاذ - Payment Ledger"
+msgstr "الأستاذ - دفتر الدفعات"
 
 #: erpnext/cheques
 msgid "Unexplained"
@@ -57238,11 +57238,11 @@ msgstr "المتوقع (حسب الحالة)"
 
 #: erpnext/cheques
 msgid "Pending Cheques"
-msgstr "شيكات معلّقة"
+msgstr "شيكات قيد التحصيل"
 
 #: erpnext/cheques
 msgid "Collected"
-msgstr "المحصّل"
+msgstr "محصّل"
 
 #: erpnext/cheques
 msgid "Days Overdue"
@@ -57258,7 +57258,7 @@ msgstr "شيكات صادرة"
 
 #: erpnext/cheques
 msgid "Installments (No Cheque Yet)"
-msgstr "أقساط بلا شيكات بعد"
+msgstr "أقساط بدون شيكات بعد"
 
 #: erpnext/cheques
 msgid "Cumulative Net"
@@ -57266,8 +57266,2103 @@ msgstr "الصافي التراكمي"
 
 #: erpnext/cheques
 msgid "Endorsed with Recourse (Contingent)"
-msgstr "مظهّرة مع حق الرجوع (محتملة)"
+msgstr "مظهَّرة مع حق الرجوع (التزام محتمل)"
 
 #: erpnext/cheques
 msgid "Past Due"
 msgstr "مستحق سابقاً"
+
+#: erpnext/cheques
+msgid "Cheque Journal Entry"
+msgstr "قيد يومية شيك"
+
+#: erpnext/cheques
+msgid "Journal Entries linked to cheques can only be created by the Cheques module. Remove the Cheque dimension from the rows or use Cheque Entry / Cheque Operation."
+msgstr "قيود اليومية المرتبطة بالشيكات لا يُنشئها إلا موديول الشيكات. احذف بُعد الشيك من الأسطر أو استخدم سند شيكات / عملية شيك."
+
+#: erpnext/cheques
+msgid "Row #{0}: The Cheque dimension cannot be changed after submission."
+msgstr "السطر #{0}: لا يمكن تغيير بُعد الشيك بعد الاعتماد."
+
+#: erpnext/cheques
+msgid "The cheque reference of a submitted Journal Entry cannot be changed."
+msgstr "لا يمكن تغيير مرجع الشيك في قيد يومية معتمد."
+
+#: erpnext/cheques
+msgid "This Journal Entry was created by {0}. Cancel that document instead."
+msgstr "أُنشئ قيد اليومية هذا من {0}. ألغِ ذلك المستند بدلاً منه."
+
+#: erpnext/cheques
+msgid "This Journal Entry belongs to a cheque and can only be cancelled by the Cheques module."
+msgstr "قيد اليومية هذا يخص شيكاً ولا يُلغى إلا من موديول الشيكات."
+
+#: erpnext/cheques
+msgid "Journal Entries linked to cheques cannot be deleted; they are part of the cheque history."
+msgstr "لا يمكن حذف قيود اليومية المرتبطة بالشيكات؛ فهي جزء من سجل الشيك."
+
+#: erpnext/cheques
+msgid "Cheques are created by Cheque Entry and changed by Cheque Operation only."
+msgstr "تُنشأ الشيكات من سند الشيكات ولا تتغير إلا من خلال عملية شيك."
+
+#: erpnext/cheques
+msgid "Outstanding: {0}"
+msgstr "المتبقي: {0}"
+
+#: erpnext/cheques
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: erpnext/cheques
+msgid "Incoming"
+msgstr "وارد"
+
+#: erpnext/cheques
+msgid "Outgoing"
+msgstr "صادر"
+
+#: erpnext/cheques
+msgid "Cheque No"
+msgstr "رقم الشيك"
+
+#: erpnext/cheques
+msgid "Currency"
+msgstr "العملة"
+
+#: erpnext/cheques
+msgid "In Safe"
+msgstr "في الخزنة"
+
+#: erpnext/cheques
+msgid "Deposited"
+msgstr "مودَع برسم التحصيل"
+
+#: erpnext/cheques
+msgid "Partially Settled"
+msgstr "مسدَّد جزئياً"
+
+#: erpnext/cheques
+msgid "Under Installment"
+msgstr "مقسَّط"
+
+#: erpnext/cheques
+msgid "Replaced"
+msgstr "مستبدَل"
+
+#: erpnext/cheques
+msgid "Settled by Asset"
+msgstr "مسدَّد بأصل"
+
+#: erpnext/cheques
+msgid "Written Off"
+msgstr "معدوم"
+
+#: erpnext/cheques
+msgid "Endorsed (With Recourse)"
+msgstr "مظهَّر (مع حق الرجوع)"
+
+#: erpnext/cheques
+msgid "Endorsed (Without Recourse)"
+msgstr "مظهَّر (بدون حق الرجوع)"
+
+#: erpnext/cheques
+msgid "Endorsement Cleared"
+msgstr "تظهير منتهٍ (محصّل)"
+
+#: erpnext/cheques
+msgid "Endorsed Returned"
+msgstr "مظهَّر راجع"
+
+#: erpnext/cheques
+msgid "Endorsed Dishonoured"
+msgstr "مظهَّر مرفوض لدى المظهَّر له"
+
+#: erpnext/cheques
+msgid "Cancelled"
+msgstr "ملغى"
+
+#: erpnext/cheques
+msgid "Cleared"
+msgstr "مصروف"
+
+#: erpnext/cheques
+msgid "Location"
+msgstr "مكان الشيك"
+
+#: erpnext/cheques
+msgid "Safe"
+msgstr "الخزنة"
+
+#: erpnext/cheques
+msgid "Endorsee"
+msgstr "المظهَّر له"
+
+#: erpnext/cheques
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#: erpnext/cheques
+msgid "Original Customer"
+msgstr "العميل الأصلي"
+
+#: erpnext/cheques
+msgid "Customer who gave the cheque, kept when the cheque is endorsed."
+msgstr "العميل الذي سلّم الشيك، ويبقى محفوظاً عند تظهير الشيك."
+
+#: erpnext/cheques
+msgid "Receivable / payable account credited when the cheque was received. A returned cheque is charged back to this account."
+msgstr "حساب الذمم المدينة / الدائنة الذي قُيّد عند استلام الشيك. الشيك الراجع يُعاد تحميله على هذا الحساب."
+
+#: erpnext/cheques
+msgid "Cheque Details"
+msgstr "تفاصيل الشيك"
+
+#: erpnext/cheques
+msgid "Drawee Bank"
+msgstr "البنك المسحوب عليه"
+
+#: erpnext/cheques
+msgid "Bank Branch"
+msgstr "الفرع"
+
+#: erpnext/cheques
+msgid "Drawer Account No"
+msgstr "رقم حساب الساحب"
+
+#: erpnext/cheques
+msgid "Drawer Name"
+msgstr "اسم الساحب"
+
+#: erpnext/cheques
+msgid "Cheque Date (Written)"
+msgstr "تاريخ الشيك (المكتوب)"
+
+#: erpnext/cheques
+msgid "Receipt / Issue Posting Date"
+msgstr "تاريخ الاستلام / الإصدار"
+
+#: erpnext/cheques
+msgid "Deposit Date"
+msgstr "تاريخ الإيداع"
+
+#: erpnext/cheques
+msgid "Times Deposited"
+msgstr "عدد مرات الإيداع"
+
+#: erpnext/cheques
+msgid "Collection Date"
+msgstr "تاريخ التحصيل"
+
+#: erpnext/cheques
+msgid "Issuing account for outgoing cheques; deposit account for incoming cheques."
+msgstr "حساب الإصدار للشيكات الصادرة؛ وحساب الإيداع للشيكات الواردة."
+
+#: erpnext/cheques
+msgid "Returned Debt"
+msgstr "دين الشيك الراجع"
+
+#: erpnext/cheques
+msgid "Debt charged back to the party when the cheque was returned (cheque amount and recovered charges), in the party account currency."
+msgstr "الدين المُعاد تحميله على الطرف عند رجوع الشيك (قيمة الشيك والعمولات المستردة)، بعملة حساب الطرف."
+
+#: erpnext/cheques
+msgid "Computed from the Payment Ledger of the return Journal Entry; includes payments matched outside the Cheques module."
+msgstr "يُحسب من دفتر الدفعات لقيد الإرجاع، ويشمل الدفعات المطابَقة خارج موديول الشيكات."
+
+#: erpnext/cheques
+msgid "Endorsement"
+msgstr "التظهير"
+
+#: erpnext/cheques
+msgid "Endorsement Type"
+msgstr "نوع التظهير"
+
+#: erpnext/cheques
+msgid "With Recourse"
+msgstr "مع حق الرجوع"
+
+#: erpnext/cheques
+msgid "Without Recourse"
+msgstr "بدون حق الرجوع"
+
+#: erpnext/cheques
+msgid "Endorsee (Supplier)"
+msgstr "المظهَّر له (المورد)"
+
+#: erpnext/cheques
+msgid "Endorsee Account"
+msgstr "حساب المظهَّر له"
+
+#: erpnext/cheques
+msgid "Accepted by Endorsee"
+msgstr "القيمة المقبولة لدى المظهَّر له"
+
+#: erpnext/cheques
+msgid "Without recourse: the value the endorsee accepted the cheque at (cheque currency); the rest was a loss."
+msgstr "بدون حق الرجوع: القيمة التي قبل بها المظهَّر له الشيك (بعملة الشيك)؛ والفرق خسارة."
+
+#: erpnext/cheques
+msgid "Endorsement Date"
+msgstr "تاريخ التظهير"
+
+#: erpnext/cheques
+msgid "Endorsement Confirmed On"
+msgstr "تاريخ تأكيد التظهير"
+
+#: erpnext/cheques
+msgid "Endorsement Journal"
+msgstr "قيد التظهير"
+
+#: erpnext/cheques
+msgid "Endorsee Debt Journal"
+msgstr "قيد دين المظهَّر له"
+
+#: erpnext/cheques
+msgid "Endorsement returned by the endorsee: the supplier debt that is payable again, matched in the Payment Ledger."
+msgstr "تظهير أعاده المظهَّر له: دين المورد الذي عاد مستحق الدفع، مطابَقاً في دفتر الدفعات."
+
+#: erpnext/cheques
+msgid "Return Date"
+msgstr "تاريخ الرجوع"
+
+#: erpnext/cheques
+msgid "Return Reason"
+msgstr "سبب الرجوع"
+
+#: erpnext/cheques
+msgid "Return Journal Entry"
+msgstr "قيد الرجوع"
+
+#: erpnext/cheques
+msgid "Debit voucher in the party ledger that carries the cheque's outstanding."
+msgstr "سند المديونية في دفتر الطرف الذي يحمل المتبقي من الشيك."
+
+#: erpnext/cheques
+msgid "Times Returned"
+msgstr "عدد مرات الرجوع"
+
+#: erpnext/cheques
+msgid "Creation Journal Entry"
+msgstr "قيد الإنشاء"
+
+#: erpnext/cheques
+msgid "Replaces Cheque"
+msgstr "بديل عن الشيك"
+
+#: erpnext/cheques
+msgid "Replaced By Cheque"
+msgstr "استُبدل بالشيك"
+
+#: erpnext/cheques
+msgid "Installment Plan"
+msgstr "خطة التقسيط"
+
+#: erpnext/cheques
+msgid "Installment Cheque"
+msgstr "شيك قسط"
+
+#: erpnext/cheques
+msgid "Received to pay an installment plan: its party account is the plan's A6, so a return reopens the plan."
+msgstr "شيك مستلم لسداد خطة تقسيط: حساب الطرف فيه هو حساب الأقساط (A6) للخطة، لذا يعيد رجوعه فتح الخطة."
+
+#: erpnext/cheques
+msgid "History"
+msgstr "السجل"
+
+#: erpnext/cheques
+msgid "Cheque User"
+msgstr "مستخدم الشيكات"
+
+#: erpnext/cheques
+msgid "Cheque Manager"
+msgstr "مدير الشيكات"
+
+#: erpnext/cheques
+msgid "Accounts Manager"
+msgstr "مدير الحسابات"
+
+#: erpnext/cheques
+msgid "Accounts User"
+msgstr "مستخدم الحسابات"
+
+#: erpnext/cheques
+msgid "System Manager"
+msgstr "مدير النظام"
+
+#: erpnext/cheques
+msgid "deleted"
+msgstr "حُذف"
+
+#: erpnext/cheques
+msgid "Cheque is missing: {0}"
+msgstr "الشيك غير موجود: {0}"
+
+#: erpnext/cheques
+msgid "Status {0} is not valid for an {1} cheque."
+msgstr "الحالة {0} غير صالحة لشيك {1}."
+
+#: erpnext/cheques
+msgid "Cheque amount must be greater than zero."
+msgstr "يجب أن يكون مبلغ الشيك أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Cheque No {0} is already registered as {1}."
+msgstr "رقم الشيك {0} مسجّل مسبقاً باسم {1}."
+
+#: erpnext/cheques
+msgid "Cheques cannot be {0} directly. Use Cheque Entry or Cheque Operation."
+msgstr "لا يمكن {0} الشيكات مباشرة. استخدم سند شيكات أو عملية شيك."
+
+#: erpnext/cheques
+msgid "created or modified"
+msgstr "إنشاء أو تعديل"
+
+#: erpnext/cheques
+msgid "Not Allowed"
+msgstr "غير مسموح"
+
+#: erpnext/cheques
+msgid "Account the cheques are drawn on."
+msgstr "الحساب المسحوبة عليه الشيكات."
+
+#: erpnext/cheques
+msgid "INS-03: the cheques pay this plan (its A6 account, plan currency)."
+msgstr "INS-03: الشيكات تسدد هذه الخطة (حساب الأقساط A6 الخاص بها، وبعملة الخطة)."
+
+#: erpnext/cheques
+msgid "Currency and Accounts"
+msgstr "العملة والحسابات"
+
+#: erpnext/cheques
+msgid "Cheque Currency"
+msgstr "عملة الشيك"
+
+#: erpnext/cheques
+msgid "Issue: the currency of the company bank account."
+msgstr "إصدار: عملة حساب بنك الشركة."
+
+#: erpnext/cheques
+msgid "Rate of the cheque currency to the company currency on the posting date."
+msgstr "سعر عملة الشيك مقابل عملة الشركة في تاريخ الترحيل."
+
+#: erpnext/cheques
+msgid "Receive: receivable account credited now and charged back if the cheque is returned. Issue: payable account debited now and credited back if the cheque is returned."
+msgstr "استلام: حساب الذمم المدينة يُقيد دائناً الآن ويُعاد تحميله إذا رجع الشيك. إصدار: حساب الذمم الدائنة يُقيد مديناً الآن ويُعاد قيده دائناً إذا رجع الشيك."
+
+#: erpnext/cheques
+msgid "Allocate to Invoices"
+msgstr "التخصيص على الفواتير"
+
+#: erpnext/cheques
+msgid "Optional. Amounts are in the party account currency; whatever is not allocated is posted as an advance."
+msgstr "اختياري. المبالغ بعملة حساب الطرف؛ وما لا يُخصص يُرحّل كدفعة مقدمة."
+
+#: erpnext/cheques
+msgid "Total Amount (Company Currency)"
+msgstr "إجمالي المبلغ (عملة الشركة)"
+
+#: erpnext/cheques
+msgid "Total (Party Account Currency)"
+msgstr "الإجمالي (عملة حساب الطرف)"
+
+#: erpnext/cheques
+msgid "Total Allocated"
+msgstr "إجمالي المخصص"
+
+#: erpnext/cheques
+msgid "Unallocated (Advance)"
+msgstr "غير مخصص (دفعة مقدمة)"
+
+#: erpnext/cheques
+msgid "Amended From"
+msgstr "معدَّل من"
+
+#: erpnext/cheques
+msgid "Entry type {0} is not available."
+msgstr "نوع السند {0} غير متاح."
+
+#: erpnext/cheques
+msgid "Only received cheques can pay an installment plan."
+msgstr "لا يسدد خطة التقسيط إلا الشيكات المستلمة."
+
+#: erpnext/cheques
+msgid "receiving a cheque"
+msgstr "استلام شيك"
+
+#: erpnext/cheques
+msgid "Installment plan {0} belongs to {1}."
+msgstr "خطة التقسيط {0} تخص {1}."
+
+#: erpnext/cheques
+msgid "One currency per plan: cheques for plan {0} must be in {1}."
+msgstr "عملة واحدة لكل خطة: يجب أن تكون شيكات الخطة {0} بعملة {1}."
+
+#: erpnext/cheques
+msgid "Cheques paying an installment plan cannot be allocated to invoices."
+msgstr "الشيكات التي تسدد خطة تقسيط لا يمكن تخصيصها على فواتير."
+
+#: erpnext/cheques
+msgid "Party Type for {0} must be one of: {1}."
+msgstr "نوع الطرف لـ {0} يجب أن يكون أحد: {1}."
+
+#: erpnext/cheques
+msgid "{0} is not an enabled bank account of company {1}."
+msgstr "{0} ليس حساباً بنكياً مفعّلاً للشركة {1}."
+
+#: erpnext/cheques
+msgid "Bank Account {0} has no GL account."
+msgstr "الحساب البنكي {0} غير مربوط بحساب في دليل الحسابات."
+
+#: erpnext/cheques
+msgid "Party Account {0} must be a {1} account of company {2}."
+msgstr "حساب الطرف {0} يجب أن يكون حساب {1} للشركة {2}."
+
+#: erpnext/cheques
+msgid "Party Account {0} is a group or disabled."
+msgstr "حساب الطرف {0} حساب رئيسي أو معطّل."
+
+#: erpnext/cheques
+msgid "A {0} cheque cannot be booked on a {1} party account. Use an account in {0} or in the company currency."
+msgstr "لا يمكن تسجيل شيك بعملة {0} على حساب طرف بعملة {1}. استخدم حساباً بعملة {0} أو بعملة الشركة."
+
+#: erpnext/cheques
+msgid "Exchange Rate must be greater than zero."
+msgstr "يجب أن يكون سعر الصرف أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Add at least one cheque."
+msgstr "أضف شيكاً واحداً على الأقل."
+
+#: erpnext/cheques
+msgid "Row #{0}: Amount must be greater than zero."
+msgstr "السطر #{0}: يجب أن يكون المبلغ أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Row #{0}: Issue Date cannot be after the Due Date."
+msgstr "السطر #{0}: لا يمكن أن يكون تاريخ الإصدار بعد تاريخ الاستحقاق."
+
+#: erpnext/cheques
+msgid "Row #{0}: Drawee Bank is required."
+msgstr "السطر #{0}: البنك المسحوب عليه مطلوب."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque No {1} is entered twice."
+msgstr "السطر #{0}: رقم الشيك {1} مُدخل مرتين."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque No {1} is already registered as {2}."
+msgstr "السطر #{0}: رقم الشيك {1} مسجّل مسبقاً باسم {2}."
+
+#: erpnext/cheques
+msgid "Rows {0}"
+msgstr "الأسطر {0}"
+
+#: erpnext/cheques
+msgid "{0}: cheque {1} must be an {2} cheque of {3} on account {4}."
+msgstr "{0}: يجب أن يكون الشيك {1} شيكاً {2} لـ {3} على الحساب {4}."
+
+#: erpnext/cheques
+msgid "{0}: cheque {1} pays installment plan {2}; set that plan on this entry."
+msgstr "{0}: الشيك {1} يسدد خطة التقسيط {2}؛ حدد تلك الخطة في هذا السند."
+
+#: erpnext/cheques
+msgid "{0}: cheque {1} is in {2}; its replacement must be in the same currency."
+msgstr "{0}: الشيك {1} بعملة {2}؛ ويجب أن يكون بديله بالعملة نفسها."
+
+#: erpnext/cheques
+msgid "{0}: an installment cheque must be replaced by exactly {1}."
+msgstr "{0}: شيك القسط يجب أن يُستبدل بمبلغ {1} تماماً."
+
+#: erpnext/cheques
+msgid "{0}: the new cheques ({1}) must cover the outstanding {2} of returned cheque {3}. Use a Settle operation for a partial payment."
+msgstr "{0}: يجب أن تغطي الشيكات الجديدة ({1}) المتبقي {2} من الشيك الراجع {3}. استخدم عملية تسديد للدفع الجزئي."
+
+#: erpnext/cheques
+msgid "{0}: cheque {1} has only {2} outstanding; the plan cannot receive more through it."
+msgstr "{0}: المتبقي على الشيك {1} هو {2} فقط؛ لا يمكن للخطة أن تستلم أكثر من خلاله."
+
+#: erpnext/cheques
+msgid "Total allocated {0} cannot exceed the amount available for invoices {1}."
+msgstr "إجمالي المخصص {0} لا يمكن أن يتجاوز المبلغ المتاح للفواتير {1}."
+
+#: erpnext/cheques
+msgid "{0} has {1} unsettled returned cheques (limit {2})."
+msgstr "لدى {0} عدد {1} من الشيكات الراجعة غير المسددة (الحد {2})."
+
+#: erpnext/cheques
+msgid "Returned Cheques Limit"
+msgstr "حد الشيكات الراجعة"
+
+#: erpnext/cheques
+msgid "[{0}] {1} cheques: {2}"
+msgstr "[{0}] شيكات {1}: {2}"
+
+#: erpnext/cheques
+msgid "Partly paid by cheque {0}"
+msgstr "مدفوع جزئياً بالشيك {0}"
+
+#: erpnext/cheques
+msgid "Replaced by {0}"
+msgstr "استُبدل بـ {0}"
+
+#: erpnext/cheques
+msgid "Cheque Entry cancelled"
+msgstr "أُلغي سند الشيكات"
+
+#: erpnext/cheques
+msgid "Cheque Entry Item"
+msgstr "بند سند الشيكات"
+
+#: erpnext/cheques
+msgid "Receive: bank the cheque is drawn on (required)."
+msgstr "استلام: البنك المسحوب عليه الشيك (إلزامي)."
+
+#: erpnext/cheques
+msgid "A cheque this one replaces: In Safe / Issued, or Returned / Partially Settled (IN-07 / OUT-04). Several new cheques may replace one."
+msgstr "الشيك الذي يحل هذا الشيك محله: في الخزنة / صادر، أو راجع / مسدَّد جزئياً (IN-07 / OUT-04). يمكن لعدة شيكات جديدة أن تحل محل شيك واحد."
+
+#: erpnext/cheques
+msgid "Replaced Cheque Previous Values"
+msgstr "القيم السابقة للشيك المستبدَل"
+
+#: erpnext/cheques
+msgid "Cheque Entry Reference"
+msgstr "مرجع سند الشيكات"
+
+#: erpnext/cheques
+msgid "Cheque History"
+msgstr "سجل الشيك"
+
+#: erpnext/cheques
+msgid "Operation"
+msgstr "العملية"
+
+#: erpnext/cheques
+msgid "From Status"
+msgstr "من حالة"
+
+#: erpnext/cheques
+msgid "To Status"
+msgstr "إلى حالة"
+
+#: erpnext/cheques
+msgid "Reference"
+msgstr "المرجع"
+
+#: erpnext/cheques
+msgid "Reverted"
+msgstr "مُلغاة"
+
+#: erpnext/cheques
+msgid "User"
+msgstr "المستخدم"
+
+#: erpnext/cheques
+msgid "Cheque Installment"
+msgstr "قسط شيكات"
+
+#: erpnext/cheques
+msgid "Money actually received: cash, bank, collected / derecognised cheques."
+msgstr "المبالغ المستلمة فعلاً: نقداً، أو بنكاً، أو شيكات محصّلة / ملغى الاعتراف بها."
+
+#: erpnext/cheques
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: erpnext/cheques
+msgid "Pending Cheque"
+msgstr "بشيك قيد التحصيل"
+
+#: erpnext/cheques
+msgid "Closure"
+msgstr "الإغلاق"
+
+#: erpnext/cheques
+msgid "Terminate (INS-05): the open balance goes back to the customer receivable. Write Off (INS-06): bad debt, Accounts Manager only."
+msgstr "إنهاء (INS-05): يعود الرصيد المفتوح إلى ذمة العميل. إعدام (INS-06): دين معدوم، لمدير الحسابات فقط."
+
+#: erpnext/cheques
+msgid "Terminate"
+msgstr "إنهاء"
+
+#: erpnext/cheques
+msgid "Reason"
+msgstr "السبب"
+
+#: erpnext/cheques
+msgid "Amount Closed"
+msgstr "المبلغ المُغلق"
+
+#: erpnext/cheques
+msgid "Debts Closed"
+msgstr "الديون المُغلقة"
+
+#: erpnext/cheques
+msgid "Installment cheques for {0} are still pending. Wait until they are collected or returned."
+msgstr "شيكات الأقساط لـ {0} ما زالت قيد التحصيل. انتظر حتى تُحصّل أو ترجع."
+
+#: erpnext/cheques
+msgid "Reason is required."
+msgstr "السبب مطلوب."
+
+#: erpnext/cheques
+msgid "The plan changed since this document was saved. Save it again."
+msgstr "تغيرت الخطة منذ حفظ هذا المستند. احفظه مرة أخرى."
+
+#: erpnext/cheques
+msgid "{0} of installment plan {1} ({2}): {3}"
+msgstr "{0} لخطة التقسيط {1} ({2}): {3}"
+
+#: erpnext/cheques
+msgid "original cheque"
+msgstr "الشيك الأصلي"
+
+#: erpnext/cheques
+msgid "installment cheque"
+msgstr "شيك القسط"
+
+#: erpnext/cheques
+msgid "Share fully paid"
+msgstr "الحصة مسددة بالكامل"
+
+#: erpnext/cheques
+msgid "[{0}] {1} installment plan {2}, cheque {3}"
+msgstr "[{0}] {1} خطة التقسيط {2}، الشيك {3}"
+
+#: erpnext/cheques
+msgid "Installment plan written off"
+msgstr "إعدام خطة التقسيط"
+
+#: erpnext/cheques
+msgid "Payments are matched against {0} ({1}). Cancel or unreconcile them first."
+msgstr "هناك دفعات مطابَقة على {0} ({1}). ألغها أو ألغِ مطابقتها أولاً."
+
+#: erpnext/cheques
+msgid "Cheque Installment Closure Item"
+msgstr "بند إغلاق خطة تقسيط"
+
+#: erpnext/cheques
+msgid "Debt Journal"
+msgstr "قيد الدين"
+
+#: erpnext/cheques
+msgid "Cheque Status"
+msgstr "حالة الشيك"
+
+#: erpnext/cheques
+msgid "Previous Values"
+msgstr "القيم السابقة"
+
+#: erpnext/cheques
+msgid "Cash / Bank Account"
+msgstr "حساب الصندوق / البنك"
+
+#: erpnext/cheques
+msgid "Must be in the plan currency."
+msgstr "يجب أن يكون بعملة الخطة."
+
+#: erpnext/cheques
+msgid "a payment"
+msgstr "دفعة"
+
+#: erpnext/cheques
+msgid "Amount must be greater than zero."
+msgstr "يجب أن يكون المبلغ أكبر من صفر."
+
+#: erpnext/cheques
+msgid "{0} is more than the outstanding {1} of the plan (pending cheques {2} excluded)."
+msgstr "{0} أكبر من المتبقي على الخطة {1} (باستثناء شيكات قيد التحصيل {2})."
+
+#: erpnext/cheques
+msgid "Overpayment"
+msgstr "دفع زائد"
+
+#: erpnext/cheques
+msgid "Cash / Bank Account must be an enabled Cash or Bank account of {0}."
+msgstr "حساب الصندوق / البنك يجب أن يكون حساب نقدية أو بنك مفعّلاً لـ {0}."
+
+#: erpnext/cheques
+msgid "One currency per plan: the Cash / Bank Account must be in {0}."
+msgstr "عملة واحدة لكل خطة: يجب أن يكون حساب الصندوق / البنك بعملة {0}."
+
+#: erpnext/cheques
+msgid "[{0}] Installment payment, plan {1}"
+msgstr "[{0}] دفعة قسط، الخطة {1}"
+
+#: erpnext/cheques
+msgid "Get Returned Cheques"
+msgstr "جلب الشيكات الراجعة"
+
+#: erpnext/cheques
+msgid "Generate Installments"
+msgstr "توليد الأقساط"
+
+#: erpnext/cheques
+msgid "Create"
+msgstr "إنشاء"
+
+#: erpnext/cheques
+msgid "Terminate / Write Off"
+msgstr "إنهاء / إعدام"
+
+#: erpnext/cheques
+msgid "Select the company and the customer first."
+msgstr "اختر الشركة والعميل أولاً."
+
+#: erpnext/cheques
+msgid "Add the returned cheques and save first."
+msgstr "أضف الشيكات الراجعة واحفظ أولاً."
+
+#: erpnext/cheques
+msgid "Number of Installments"
+msgstr "عدد الأقساط"
+
+#: erpnext/cheques
+msgid "First Due Date"
+msgstr "تاريخ استحقاق أول قسط"
+
+#: erpnext/cheques
+msgid "Approval Date"
+msgstr "تاريخ الاعتماد"
+
+#: erpnext/cheques
+msgid "Active"
+msgstr "سارية"
+
+#: erpnext/cheques
+msgid "Completed"
+msgstr "مكتملة"
+
+#: erpnext/cheques
+msgid "Terminated"
+msgstr "منتهية"
+
+#: erpnext/cheques
+msgid "Customer Receivable"
+msgstr "ذمة العميل"
+
+#: erpnext/cheques
+msgid "Installments Receivable (A6)"
+msgstr "ذمم الأقساط (A6)"
+
+#: erpnext/cheques
+msgid "One currency per plan: the currency of the customer receivable of the returned cheques."
+msgstr "عملة واحدة لكل خطة: عملة ذمة العميل للشيكات الراجعة."
+
+#: erpnext/cheques
+msgid "No interest and no fees: the installments must add up exactly to the outstanding taken over."
+msgstr "بدون فوائد ولا رسوم: يجب أن يساوي مجموع الأقساط المتبقي المنقول تماماً."
+
+#: erpnext/cheques
+msgid "Plan Amount"
+msgstr "مبلغ الخطة"
+
+#: erpnext/cheques
+msgid "Outstanding (A6)"
+msgstr "المتبقي (A6)"
+
+#: erpnext/cheques
+msgid "Transferred / Written Off"
+msgstr "محوَّل / معدوم"
+
+#: erpnext/cheques
+msgid "Approval Journal"
+msgstr "قيد الاعتماد"
+
+#: erpnext/cheques
+msgid "Add the returned cheques to put under installment."
+msgstr "أضف الشيكات الراجعة المراد تقسيطها."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} is entered twice."
+msgstr "السطر #{0}: الشيك {1} مُدخل مرتين."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} is not an incoming cheque of {2} in company {3}."
+msgstr "السطر #{0}: الشيك {1} ليس شيكاً وارداً من {2} في الشركة {3}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Only returned cheques can be put under installment; {1} is {2}."
+msgstr "السطر #{0}: لا يُقسَّط إلا الشيكات الراجعة؛ حالة {1} هي {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} is a cheque of installment plan {2}; its debt is already in that plan."
+msgstr "السطر #{0}: {1} شيك ضمن خطة التقسيط {2}؛ ودينه موجود في تلك الخطة."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} has nothing outstanding."
+msgstr "السطر #{0}: لا يوجد متبقٍ على الشيك {1}."
+
+#: erpnext/cheques
+msgid "All cheques of a plan must be on the same customer receivable account (one currency per plan)."
+msgstr "يجب أن تكون كل شيكات الخطة على حساب ذمة العميل نفسه (عملة واحدة لكل خطة)."
+
+#: erpnext/cheques
+msgid "Add the installments."
+msgstr "أضف الأقساط."
+
+#: erpnext/cheques
+msgid "Installment #{0}: Amount must be greater than zero."
+msgstr "القسط #{0}: يجب أن يكون المبلغ أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Installment #{0}: Due Date is before the approval date."
+msgstr "القسط #{0}: تاريخ الاستحقاق قبل تاريخ الاعتماد."
+
+#: erpnext/cheques
+msgid "The installments add up to {0} but the outstanding taken over is {1}. No interest or fees: they must be equal."
+msgstr "مجموع الأقساط {0} بينما المتبقي المنقول {1}. بدون فوائد أو رسوم: يجب أن يتساويا."
+
+#: erpnext/cheques
+msgid "Installments Do Not Match"
+msgstr "الأقساط غير مطابقة"
+
+#: erpnext/cheques
+msgid "Row #{0}: the outstanding of cheque {1} changed to {2} since the plan was saved. Save the plan again."
+msgstr "السطر #{0}: تغير المتبقي على الشيك {1} إلى {2} منذ حفظ الخطة. احفظ الخطة مرة أخرى."
+
+#: erpnext/cheques
+msgid "[{0}] Installment plan for {1}"
+msgstr "[{0}] خطة تقسيط لـ {1}"
+
+#: erpnext/cheques
+msgid "Installment plan {0}"
+msgstr "خطة التقسيط {0}"
+
+#: erpnext/cheques
+msgid "Installment plan {0} cannot be cancelled: payments or cheques exist on it ({1}). Close it with a termination instead, or cancel those documents first."
+msgstr "لا يمكن إلغاء خطة التقسيط {0}: توجد عليها دفعات أو شيكات ({1}). أغلقها بالإنهاء بدلاً من ذلك، أو ألغِ تلك المستندات أولاً."
+
+#: erpnext/cheques
+msgid "Cheque Installment Plan Cheque"
+msgstr "شيك خطة التقسيط"
+
+#: erpnext/cheques
+msgid "Returned Cheque"
+msgstr "الشيك الراجع"
+
+#: erpnext/cheques
+msgid "Return Journal"
+msgstr "قيد الرجوع"
+
+#: erpnext/cheques
+msgid "Outstanding Taken Over"
+msgstr "المتبقي المنقول"
+
+#: erpnext/cheques
+msgid "Outstanding of the returned cheque when the plan was approved (it includes any return charges recovered on that return)."
+msgstr "المتبقي على الشيك الراجع عند اعتماد الخطة (يشمل عمولات الرجوع المستردة على ذلك الرجوع)."
+
+#: erpnext/cheques
+msgid "Debt Rate"
+msgstr "سعر صرف الدين"
+
+#: erpnext/cheques
+msgid "Collect"
+msgstr "تحصيل"
+
+#: erpnext/cheques
+msgid "Cash Collect"
+msgstr "تحصيل نقدي"
+
+#: erpnext/cheques
+msgid "Redeposit"
+msgstr "إعادة إيداع"
+
+#: erpnext/cheques
+msgid "Settle"
+msgstr "تسديد"
+
+#: erpnext/cheques
+msgid "Settle by Asset"
+msgstr "تسديد بأصل"
+
+#: erpnext/cheques
+msgid "Endorse With Recourse"
+msgstr "تظهير مع حق الرجوع"
+
+#: erpnext/cheques
+msgid "Endorse Without Recourse"
+msgstr "تظهير بدون حق الرجوع"
+
+#: erpnext/cheques
+msgid "Confirm Endorsement"
+msgstr "تأكيد التظهير"
+
+#: erpnext/cheques
+msgid "Endorsement Return"
+msgstr "إرجاع التظهير"
+
+#: erpnext/cheques
+msgid "Endorsee Settlement"
+msgstr "تسديد المظهَّر له"
+
+#: erpnext/cheques
+msgid "Transfer to Customer"
+msgstr "تحميل على العميل"
+
+#: erpnext/cheques
+msgid "Dishonoured at Endorsee"
+msgstr "رفض لدى المظهَّر له"
+
+#: erpnext/cheques
+msgid "Endorsement Rescission"
+msgstr "فسخ التظهير"
+
+#: erpnext/cheques
+msgid "Deposit / Redeposit: bank to deposit in. Collect / Clear: set from the cheques."
+msgstr "إيداع / إعادة إيداع: البنك المراد الإيداع فيه. تحصيل / صرف: يُعبّأ من الشيكات."
+
+#: erpnext/cheques
+msgid "Incoming: account that receives the money. Outgoing settle: account the money is paid from."
+msgstr "وارد: الحساب الذي يستلم المبلغ. تسديد صادر: الحساب الذي يُدفع منه المبلغ."
+
+#: erpnext/cheques
+msgid "Charge Bank Charges to Customer"
+msgstr "تحميل العمولة البنكية على العميل"
+
+#: erpnext/cheques
+msgid "Payable account of the endorsee; defaults to the supplier's account."
+msgstr "حساب الذمم الدائنة للمظهَّر له؛ افتراضياً حساب المورد."
+
+#: erpnext/cheques
+msgid "Without Recourse Proof"
+msgstr "إثبات التظهير بدون حق الرجوع"
+
+#: erpnext/cheques
+msgid "Copy of the cheque endorsed \"without recourse\" (بدون ضمان)."
+msgstr "نسخة من الشيك المظهَّر \"بدون ضمان\"."
+
+#: erpnext/cheques
+msgid "Derecognition Assessment (IFRS 9 3.2.6)"
+msgstr "تقييم إلغاء الاعتراف (IFRS 9 3.2.6)"
+
+#: erpnext/cheques
+msgid "No guarantee, repurchase or conditional-payment agreement with the endorsee"
+msgstr "لا يوجد ضمان أو اتفاق إعادة شراء أو دفع مشروط مع المظهَّر له"
+
+#: erpnext/cheques
+msgid "The company keeps no collection role or other continuing involvement"
+msgstr "لا تحتفظ الشركة بدور في التحصيل أو بأي ارتباط مستمر"
+
+#: erpnext/cheques
+msgid "Accountant's Assessment"
+msgstr "تقييم المحاسب"
+
+#: erpnext/cheques
+msgid "Why substantially all risks and rewards pass to the endorsee. Approved by the Accounts Manager who submits this document."
+msgstr "لماذا تنتقل جميع المخاطر والمنافع جوهرياً إلى المظهَّر له. يعتمده مدير الحسابات الذي يعتمد هذا المستند."
+
+#: erpnext/cheques
+msgid "Basis"
+msgstr "الأساس"
+
+#: erpnext/cheques
+msgid "Warranty Breach: the cheque is forged, altered, void or our title was defective. Rescission Agreement: written agreement with the endorsee."
+msgstr "إخلال بالضمان: الشيك مزوّر أو معدَّل أو باطل أو أن ملكيتنا له كانت معيبة. اتفاق فسخ: اتفاق مكتوب مع المظهَّر له."
+
+#: erpnext/cheques
+msgid "Warranty Breach"
+msgstr "إخلال بالضمان"
+
+#: erpnext/cheques
+msgid "Rescission Agreement"
+msgstr "اتفاق فسخ"
+
+#: erpnext/cheques
+msgid "Supporting Document"
+msgstr "المستند المؤيد"
+
+#: erpnext/cheques
+msgid "The cheque paper is back with us / the rescission condition is met"
+msgstr "ورقة الشيك عادت إلينا / تحقق شرط الفسخ"
+
+#: erpnext/cheques
+msgid "Settlement by Asset / Write Off"
+msgstr "التسديد بأصل / الإعدام"
+
+#: erpnext/cheques
+msgid "Asset Received"
+msgstr "الأصل المستلم"
+
+#: erpnext/cheques
+msgid "Valuation Document"
+msgstr "مستند التقييم"
+
+#: erpnext/cheques
+msgid "Cheque currency; for Settle, the party account currency."
+msgstr "عملة الشيك؛ وفي التسديد عملة حساب الطرف."
+
+#: erpnext/cheques
+msgid "Rate on the posting date. Internal moves (deposit) use the book value of each cheque instead."
+msgstr "السعر في تاريخ الترحيل. الحركات الداخلية (الإيداع) تستخدم القيمة الدفترية لكل شيك بدلاً منه."
+
+#: erpnext/cheques
+msgid "Allocate to Supplier Invoices"
+msgstr "التخصيص على فواتير المورد"
+
+#: erpnext/cheques
+msgid "Optional. Amounts in the endorsee account currency; the rest is an advance."
+msgstr "اختياري. المبالغ بعملة حساب المظهَّر له؛ والباقي دفعة مقدمة."
+
+#: erpnext/cheques
+msgid "Total Cheque Amount"
+msgstr "إجمالي مبالغ الشيكات"
+
+#: erpnext/cheques
+msgid "Total Settled"
+msgstr "إجمالي المسدَّد"
+
+#: erpnext/cheques
+msgid "Total Bank Charges"
+msgstr "إجمالي العمولات البنكية"
+
+#: erpnext/cheques
+msgid "Deposit only; other operations post one journal per cheque (see the cheques table)."
+msgstr "للإيداع فقط؛ العمليات الأخرى تُرحّل قيداً لكل شيك (انظر جدول الشيكات)."
+
+#: erpnext/cheques
+msgid "Operation {0} is not available for {1} cheques."
+msgstr "العملية {0} غير متاحة للشيكات {1}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} belongs to company {2}."
+msgstr "السطر #{0}: الشيك {1} يخص الشركة {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} is not an {2} cheque."
+msgstr "السطر #{0}: الشيك {1} ليس شيكاً {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} is not possible on cheque {2} with status {3}."
+msgstr "السطر #{0}: لا يمكن تنفيذ {1} على الشيك {2} وحالته {3}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Posting Date cannot be before the last operation on cheque {1} ({2})."
+msgstr "السطر #{0}: لا يمكن أن يسبق تاريخ الترحيل آخر عملية على الشيك {1} ({2})."
+
+#: erpnext/cheques
+msgid "All cheques of one operation must be in the same currency."
+msgstr "يجب أن تكون كل شيكات العملية الواحدة بالعملة نفسها."
+
+#: erpnext/cheques
+msgid "Row #{0}: Bank charges are not allowed for {1}."
+msgstr "السطر #{0}: العمولات البنكية غير مسموحة في {1}."
+
+#: erpnext/cheques
+msgid "Paid To must be an enabled Cash or Bank account of company {0}."
+msgstr "حساب الاستلام يجب أن يكون حساب نقدية أو بنك مفعّلاً للشركة {0}."
+
+#: erpnext/cheques
+msgid "Paid To account currency must be {0} or the company currency {1}."
+msgstr "عملة حساب الاستلام يجب أن تكون {0} أو عملة الشركة {1}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} is now {2} (it was {3} when this document was saved). Save the document again to review the change."
+msgstr "السطر #{0}: حالة الشيك {1} الآن {2} (وكانت {3} عند حفظ المستند). احفظ المستند مرة أخرى لمراجعة التغيير."
+
+#: erpnext/cheques
+msgid "Cheques not yet due: {0}"
+msgstr "شيكات لم تستحق بعد: {0}"
+
+#: erpnext/cheques
+msgid "Deposit Before Due Date"
+msgstr "الإيداع قبل تاريخ الاستحقاق"
+
+#: erpnext/cheques
+msgid "Company Bank Account is required for a deposit."
+msgstr "حساب بنك الشركة مطلوب للإيداع."
+
+#: erpnext/cheques
+msgid "{0} is not a bank account of company {1}."
+msgstr "{0} ليس حساباً بنكياً للشركة {1}."
+
+#: erpnext/cheques
+msgid "{0} cheques cannot be deposited in bank account {1} ({2})."
+msgstr "لا يمكن إيداع شيكات بعملة {0} في الحساب البنكي {1} ({2})."
+
+#: erpnext/cheques
+msgid "[{0}] Deposit cheques in {1}"
+msgstr "[{0}] إيداع شيكات في {1}"
+
+#: erpnext/cheques
+msgid "Row #{0}: Part of the debt of returned cheque {1} is already paid ({2} of {3} outstanding). A partly paid cheque cannot be deposited again."
+msgstr "السطر #{0}: جزء من دين الشيك الراجع {1} مسدَّد ({2} متبقٍ من {3}). لا يمكن إعادة إيداع شيك مسدَّد جزئياً."
+
+#: erpnext/cheques
+msgid "Cheque {0} deposited again"
+msgstr "أُعيد إيداع الشيك {0}"
+
+#: erpnext/cheques
+msgid "All cheques of one operation must belong to the same company bank account."
+msgstr "يجب أن تكون كل شيكات العملية الواحدة على حساب بنك الشركة نفسه."
+
+#: erpnext/cheques
+msgid "Collect cheque {0}"
+msgstr "تحصيل الشيك {0}"
+
+#: erpnext/cheques
+msgid "Bank charges"
+msgstr "عمولات بنكية"
+
+#: erpnext/cheques
+msgid "Issued cheque {0} cleared"
+msgstr "صُرف الشيك الصادر {0}"
+
+#: erpnext/cheques
+msgid "Cash collection of cheque {0}"
+msgstr "تحصيل نقدي للشيك {0}"
+
+#: erpnext/cheques
+msgid "Return Reason is required."
+msgstr "سبب الرجوع مطلوب."
+
+#: erpnext/cheques
+msgid "Return Reason {0} is disabled."
+msgstr "سبب الرجوع {0} معطّل."
+
+#: erpnext/cheques
+msgid "Row #{0}: Bank charges apply only to cheques returned by the bank."
+msgstr "السطر #{0}: العمولات البنكية تنطبق فقط على الشيكات التي أرجعها البنك."
+
+#: erpnext/cheques
+msgid "Row #{0}: Unsupported party account currency."
+msgstr "السطر #{0}: عملة حساب الطرف غير مدعومة."
+
+#: erpnext/cheques
+msgid "Returned cheque {0}: {1}"
+msgstr "شيك راجع {0}: {1}"
+
+#: erpnext/cheques
+msgid "Returned cheque charges recovered from the customer"
+msgstr "عمولات الشيك الراجع المستردة من العميل"
+
+#: erpnext/cheques
+msgid "Returned issued cheque {0}: {1}"
+msgstr "شيك صادر راجع {0}: {1}"
+
+#: erpnext/cheques
+msgid "{0} cannot be cancelled: payments are matched against the debt of cheque {1} ({2}). Cancel or unreconcile them first."
+msgstr "لا يمكن إلغاء {0}: هناك دفعات مطابَقة على دين الشيك {1} ({2}). ألغها أو ألغِ مطابقتها أولاً."
+
+#: erpnext/cheques
+msgid "Describe the asset received and attach its valuation."
+msgstr "صف الأصل المستلم وأرفق تقييمه."
+
+#: erpnext/cheques
+msgid "Row #{0}: Asset Fair Value must be greater than zero."
+msgstr "السطر #{0}: يجب أن تكون القيمة العادلة للأصل أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Cheque {0} settled by an asset"
+msgstr "سُدد الشيك {0} بأصل"
+
+#: erpnext/cheques
+msgid "Asset value above the debt"
+msgstr "قيمة الأصل أعلى من الدين"
+
+#: erpnext/cheques
+msgid "Asset value below the debt"
+msgstr "قيمة الأصل أقل من الدين"
+
+#: erpnext/cheques
+msgid "Reason is required for a write-off."
+msgstr "السبب مطلوب للإعدام."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} pays installment plan {2}; write it off with the plan closure (INS-06)."
+msgstr "السطر #{0}: {1} يسدد خطة التقسيط {2}؛ أعدمه من خلال إغلاق الخطة (INS-06)."
+
+#: erpnext/cheques
+msgid "Cheque {0} written off"
+msgstr "أُعدم الشيك {0}"
+
+#: erpnext/cheques
+msgid "Row #{0}: Bank charges are not allowed for Settle."
+msgstr "السطر #{0}: العمولات البنكية غير مسموحة في التسديد."
+
+#: erpnext/cheques
+msgid "Row #{0}: Settled Amount must be greater than zero."
+msgstr "السطر #{0}: يجب أن يكون المبلغ المسدَّد أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Row #{0}: Settled Amount {1} exceeds the outstanding {2} of cheque {3}."
+msgstr "السطر #{0}: المبلغ المسدَّد {1} يتجاوز المتبقي {2} على الشيك {3}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Settled Amount exceeds the outstanding {1} of cheque {2}."
+msgstr "السطر #{0}: المبلغ المسدَّد يتجاوز المتبقي {1} على الشيك {2}."
+
+#: erpnext/cheques
+msgid "Settlement of returned cheque {0}"
+msgstr "تسديد الشيك الراجع {0}"
+
+#: erpnext/cheques
+msgid "a copy of the cheque endorsed without recourse (بدون ضمان)"
+msgstr "نسخة من الشيك المظهَّر بدون ضمان"
+
+#: erpnext/cheques
+msgid "confirmation that no guarantee, repurchase or conditional-payment agreement exists"
+msgstr "تأكيد عدم وجود ضمان أو اتفاق إعادة شراء أو دفع مشروط"
+
+#: erpnext/cheques
+msgid "confirmation that the company keeps no continuing involvement"
+msgstr "تأكيد أن الشركة لا تحتفظ بأي ارتباط مستمر"
+
+#: erpnext/cheques
+msgid "the accountant's assessment of the transfer of risks and rewards"
+msgstr "تقييم المحاسب لانتقال المخاطر والمنافع"
+
+#: erpnext/cheques
+msgid "An endorsement without recourse needs {0}. Otherwise endorse with recourse."
+msgstr "التظهير بدون حق الرجوع يتطلب {0}. وإلا فظهّر مع حق الرجوع."
+
+#: erpnext/cheques
+msgid "Derecognition Not Supported"
+msgstr "إلغاء الاعتراف غير مدعوم"
+
+#: erpnext/cheques
+msgid "Endorsee is required."
+msgstr "المظهَّر له مطلوب."
+
+#: erpnext/cheques
+msgid "Endorsee Account must be an enabled Payable account of company {0}."
+msgstr "حساب المظهَّر له يجب أن يكون حساب ذمم دائنة مفعّلاً للشركة {0}."
+
+#: erpnext/cheques
+msgid "Endorsee Account must be in {0} or in the company currency {1}."
+msgstr "حساب المظهَّر له يجب أن يكون بعملة {0} أو بعملة الشركة {1}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Accepted Amount must be more than zero and at most {1}."
+msgstr "السطر #{0}: المبلغ المقبول يجب أن يكون أكبر من صفر وبحد أقصى {1}."
+
+#: erpnext/cheques
+msgid "Total allocated {0} cannot exceed what the cheques pay the endorsee ({1})."
+msgstr "إجمالي المخصص {0} لا يمكن أن يتجاوز ما تسدده الشيكات للمظهَّر له ({1})."
+
+#: erpnext/cheques
+msgid "Endorsed to {0} ({1})"
+msgstr "مظهَّر إلى {0} ({1})"
+
+#: erpnext/cheques
+msgid "Derecognition assessment: {0}"
+msgstr "تقييم إلغاء الاعتراف: {0}"
+
+#: erpnext/cheques
+msgid "[{0}] Cheques endorsed to {1} ({2})"
+msgstr "[{0}] شيكات مظهَّرة إلى {1} ({2})"
+
+#: erpnext/cheques
+msgid "Endorsement discount"
+msgstr "خصم التظهير"
+
+#: erpnext/cheques
+msgid "Endorsed cheque {0} paid to the endorsee"
+msgstr "صُرف الشيك المظهَّر {0} للمظهَّر له"
+
+#: erpnext/cheques
+msgid "Endorsed cheque {0} returned by {1}"
+msgstr "الشيك المظهَّر {0} أعاده {1}"
+
+#: erpnext/cheques
+msgid "Row #{0}: Settled Amount {1} exceeds what is owed to {2} ({3})."
+msgstr "السطر #{0}: المبلغ المسدَّد {1} يتجاوز المستحق لـ {2} ({3})."
+
+#: erpnext/cheques
+msgid "Row #{0}: Settled Amount exceeds the outstanding {1}."
+msgstr "السطر #{0}: المبلغ المسدَّد يتجاوز المتبقي {1}."
+
+#: erpnext/cheques
+msgid "Endorsee {0} paid for cheque {1}"
+msgstr "سُدد للمظهَّر له {0} عن الشيك {1}"
+
+#: erpnext/cheques
+msgid "Row #{0}: Cheque {1} is not back in the safe."
+msgstr "السطر #{0}: الشيك {1} لم يعد إلى الخزنة."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} must be paid first ({2} still owed for cheque {3}). Use Endorsee Settlement, a Payment Entry or an issued cheque."
+msgstr "السطر #{0}: يجب تسديد {1} أولاً (ما زال مستحقاً {2} عن الشيك {3}). استخدم تسديد المظهَّر له، أو سند دفع، أو شيكاً صادراً."
+
+#: erpnext/cheques
+msgid "Endorsed cheque {0} charged back to {1}"
+msgstr "الشيك المظهَّر {0} حُمّل على {1}"
+
+#: erpnext/cheques
+msgid "Dishonoured while held by {0}: {1}. No liability without recourse."
+msgstr "رُفض أثناء وجوده لدى {0}: {1}. لا التزام في التظهير بدون حق الرجوع."
+
+#: erpnext/cheques
+msgid "State the basis of the rescission."
+msgstr "اذكر أساس الفسخ."
+
+#: erpnext/cheques
+msgid "Attach the document supporting the rescission."
+msgstr "أرفق المستند المؤيد للفسخ."
+
+#: erpnext/cheques
+msgid "Confirm that the cheque is back with the company or the rescission condition is met."
+msgstr "أكّد أن الشيك عاد إلى الشركة أو أن شرط الفسخ تحقق."
+
+#: erpnext/cheques
+msgid "Row #{0}: Refund to Endorsee must be more than zero."
+msgstr "السطر #{0}: المبلغ المردود للمظهَّر له يجب أن يكون أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Endorsement of cheque {0} to {1} rescinded ({2})"
+msgstr "فُسخ تظهير الشيك {0} إلى {1} ({2})"
+
+#: erpnext/cheques
+msgid "Endorsement discount reversed"
+msgstr "عكس خصم التظهير"
+
+#: erpnext/cheques
+msgid "Endorsee refunded less than it accepted"
+msgstr "رُدّ للمظهَّر له أقل مما قبل"
+
+#: erpnext/cheques
+msgid "Endorsee refunded more than it accepted"
+msgstr "رُدّ للمظهَّر له أكثر مما قبل"
+
+#: erpnext/cheques
+msgid "Cheque Operation Item"
+msgstr "بند عملية شيك"
+
+#: erpnext/cheques
+msgid "Cheque Amount"
+msgstr "مبلغ الشيك"
+
+#: erpnext/cheques
+msgid "Settled Amount"
+msgstr "المبلغ المسدَّد"
+
+#: erpnext/cheques
+msgid "Accepted Amount"
+msgstr "المبلغ المقبول"
+
+#: erpnext/cheques
+msgid "Value the endorsee accepts the cheque at (cheque currency). Defaults to the face amount."
+msgstr "القيمة التي يقبل بها المظهَّر له الشيك (بعملة الشيك). افتراضياً القيمة الاسمية."
+
+#: erpnext/cheques
+msgid "Refund to Endorsee"
+msgstr "المردود للمظهَّر له"
+
+#: erpnext/cheques
+msgid "What we return to the endorsee (cheque currency). Defaults to the value it accepted."
+msgstr "ما نرده للمظهَّر له (بعملة الشيك). افتراضياً القيمة التي قبلها."
+
+#: erpnext/cheques
+msgid "Asset Fair Value"
+msgstr "القيمة العادلة للأصل"
+
+#: erpnext/cheques
+msgid "Fair value of the asset received, in the debt currency."
+msgstr "القيمة العادلة للأصل المستلم، بعملة الدين."
+
+#: erpnext/cheques
+msgid "In the bank account currency (= cheque currency)."
+msgstr "بعملة الحساب البنكي (= عملة الشيك)."
+
+#: erpnext/cheques
+msgid "Used on P&L lines (bank charges, write-offs, gains)."
+msgstr "يُستخدم في أسطر الأرباح والخسائر (العمولات البنكية، والإعدام، والأرباح)."
+
+#: erpnext/cheques
+msgid "Accounts per Currency"
+msgstr "الحسابات حسب العملة"
+
+#: erpnext/cheques
+msgid "Currency Accounts"
+msgstr "حسابات العملات"
+
+#: erpnext/cheques
+msgid "Accounts per Company Bank Account"
+msgstr "الحسابات حسب حساب بنك الشركة"
+
+#: erpnext/cheques
+msgid "Profit and Loss Accounts (Company Currency)"
+msgstr "حسابات الأرباح والخسائر (عملة الشركة)"
+
+#: erpnext/cheques
+msgid "Bank Charges Account (E1)"
+msgstr "حساب العمولات البنكية (E1)"
+
+#: erpnext/cheques
+msgid "Bad Debts / Settlement Loss Account (E2)"
+msgstr "حساب الديون المعدومة / خسائر التسوية (E2)"
+
+#: erpnext/cheques
+msgid "Returned Cheque Fee Recovery Income (I1)"
+msgstr "إيراد استرداد عمولات الشيكات الراجعة (I1)"
+
+#: erpnext/cheques
+msgid "Debt Settlement Gain Account (G1)"
+msgstr "حساب أرباح تسوية الديون (G1)"
+
+#: erpnext/cheques
+msgid "Policies"
+msgstr "السياسات"
+
+#: erpnext/cheques
+msgid "Default Endorsement Type"
+msgstr "نوع التظهير الافتراضي"
+
+#: erpnext/cheques
+msgid "Block"
+msgstr "منع"
+
+#: erpnext/cheques
+msgid "Clearing Days"
+msgstr "أيام التحصيل"
+
+#: erpnext/cheques
+msgid "Days after deposit before an uncollected cheque is reported as delayed."
+msgstr "عدد الأيام بعد الإيداع قبل اعتبار الشيك غير المحصّل متأخراً."
+
+#: erpnext/cheques
+msgid "Reminder Days Before Due Date"
+msgstr "أيام التذكير قبل الاستحقاق"
+
+#: erpnext/cheques
+msgid "Endorsement Confirmation Days"
+msgstr "أيام تأكيد التظهير"
+
+#: erpnext/cheques
+msgid "Days after due date before an unconfirmed endorsement with recourse is reported."
+msgstr "عدد الأيام بعد الاستحقاق قبل التنبيه على تظهير مع حق الرجوع غير مؤكد."
+
+#: erpnext/cheques
+msgid "Returned Cheques Limit per Customer"
+msgstr "حد الشيكات الراجعة لكل عميل"
+
+#: erpnext/cheques
+msgid "0 disables the check."
+msgstr "القيمة 0 تعطّل الفحص."
+
+#: erpnext/cheques
+msgid "When Limit Is Exceeded"
+msgstr "عند تجاوز الحد"
+
+#: erpnext/cheques
+msgid "Cost Center {0} must be a non-group cost center of company {1}."
+msgstr "مركز التكلفة {0} يجب أن يكون مركز تكلفة فرعياً للشركة {1}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Currency {1} is added more than once."
+msgstr "السطر #{0}: العملة {1} مضافة أكثر من مرة."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1}"
+msgstr "السطر #{0}: {1}"
+
+#: erpnext/cheques
+msgid "Row #{0}: Bank Account {1} is added more than once."
+msgstr "السطر #{0}: الحساب البنكي {1} مضاف أكثر من مرة."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} must be an enabled company bank account of {2}."
+msgstr "السطر #{0}: {1} يجب أن يكون حساباً بنكياً مفعّلاً للشركة {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Set the Company Account (GL) on Bank Account {1}."
+msgstr "السطر #{0}: حدد حساب الشركة في دليل الحسابات على الحساب البنكي {1}."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} cannot be the bank's own GL account."
+msgstr "السطر #{0}: {1} لا يمكن أن يكون حساب البنك نفسه في دليل الحسابات."
+
+#: erpnext/cheques
+msgid "Account {0} is used for both {1} and {2}. Each cheque role needs its own account."
+msgstr "الحساب {0} مستخدم لكل من {1} و{2}. كل دور من أدوار الشيكات يحتاج حساباً مستقلاً."
+
+#: erpnext/cheques
+msgid "{0}: Account {1} does not exist."
+msgstr "{0}: الحساب {1} غير موجود."
+
+#: erpnext/cheques
+msgid "belongs to company {0}"
+msgstr "يخص الشركة {0}"
+
+#: erpnext/cheques
+msgid "is a group account"
+msgstr "حساب رئيسي"
+
+#: erpnext/cheques
+msgid "is disabled"
+msgstr "معطّل"
+
+#: erpnext/cheques
+msgid "must have Root Type {0}"
+msgstr "يجب أن يكون نوعه الجذري {0}"
+
+#: erpnext/cheques
+msgid "must have Account Type {0}"
+msgstr "يجب أن يكون نوع الحساب {0}"
+
+#: erpnext/cheques
+msgid "cannot have Account Type {0}"
+msgstr "لا يمكن أن يكون نوع الحساب {0}"
+
+#: erpnext/cheques
+msgid "must be in currency {0}"
+msgstr "يجب أن يكون بعملة {0}"
+
+#: erpnext/cheques
+msgid "{0}: Account {1} {2}."
+msgstr "{0}: الحساب {1} {2}."
+
+#: erpnext/cheques
+msgid "Invalid Cheque Account"
+msgstr "حساب شيكات غير صالح"
+
+#: erpnext/cheques
+msgid "Cheque Settings Bank Account"
+msgstr "حساب بنكي في إعدادات الشيكات"
+
+#: erpnext/cheques
+msgid "Currency of the bank account's GL account."
+msgstr "عملة حساب البنك في دليل الحسابات."
+
+#: erpnext/cheques
+msgid "Cheques Under Collection Account (A2)"
+msgstr "حساب شيكات برسم التحصيل (A2)"
+
+#: erpnext/cheques
+msgid "Asset, not Receivable. Cheques deposited in this bank and not yet cleared."
+msgstr "أصل وليس ذمماً مدينة. الشيكات المودعة في هذا البنك ولم تُحصّل بعد."
+
+#: erpnext/cheques
+msgid "Issued Cheques Account (L1)"
+msgstr "حساب الشيكات الصادرة (L1)"
+
+#: erpnext/cheques
+msgid "Liability, not Payable. Cheques issued from this bank and not yet cleared."
+msgstr "خصم وليس ذمماً دائنة. الشيكات الصادرة من هذا البنك ولم تُصرف بعد."
+
+#: erpnext/cheques
+msgid "Cheque Settings Currency Account"
+msgstr "حساب عملة في إعدادات الشيكات"
+
+#: erpnext/cheques
+msgid "Cheques in Safe Account (A1)"
+msgstr "حساب الشيكات في الخزنة (A1)"
+
+#: erpnext/cheques
+msgid "Asset, not Receivable. Holds received cheques until deposit or endorsement."
+msgstr "أصل وليس ذمماً مدينة. يحمل الشيكات المستلمة حتى إيداعها أو تظهيرها."
+
+#: erpnext/cheques
+msgid "Cheque Installments Receivable (A6)"
+msgstr "ذمم أقساط الشيكات (A6)"
+
+#: erpnext/cheques
+msgid "Asset with Account Type Receivable."
+msgstr "أصل بنوع حساب ذمم مدينة."
+
+#: erpnext/cheques
+msgid "Endorsed Cheques With Recourse (A7)"
+msgstr "شيكات مظهَّرة مع حق الرجوع (A7)"
+
+#: erpnext/cheques
+msgid "Asset. Endorsed cheques the company is still liable for (IFRS 9 continuing recognition)."
+msgstr "أصل. الشيكات المظهَّرة التي ما زالت الشركة مسؤولة عنها (استمرار الاعتراف وفق IFRS 9)."
+
+#: erpnext/cheques
+msgid "Endorsed Cheques Liability (L2)"
+msgstr "التزام الشيكات المظهَّرة (L2)"
+
+#: erpnext/cheques
+msgid "Liability, not Payable. Associated liability of endorsements with recourse."
+msgstr "خصم وليس ذمماً دائنة. الالتزام المرتبط بالتظهير مع حق الرجوع."
+
+#: erpnext/cheques
+msgid "Assets Acquired in Settlement (A5)"
+msgstr "أصول مستلمة تسويةً للديون (A5)"
+
+#: erpnext/cheques
+msgid "Asset received from a customer to settle a returned cheque."
+msgstr "أصل مستلم من عميل لتسوية شيك راجع."
+
+#: erpnext/cheques
+msgid "Cheque Settings are not configured for company {0}."
+msgstr "إعدادات الشيكات غير مُعدّة للشركة {0}."
+
+#: erpnext/cheques
+msgid "Currency is required to resolve the cheque account {0}."
+msgstr "العملة مطلوبة لتحديد حساب الشيكات {0}."
+
+#: erpnext/cheques
+msgid "currency {0}"
+msgstr "العملة {0}"
+
+#: erpnext/cheques
+msgid "Bank Account is required to resolve the cheque account {0}."
+msgstr "الحساب البنكي مطلوب لتحديد حساب الشيكات {0}."
+
+#: erpnext/cheques
+msgid "bank account {0}"
+msgstr "الحساب البنكي {0}"
+
+#: erpnext/cheques
+msgid "Unknown cheque account role {0}."
+msgstr "دور حساب شيكات غير معروف {0}."
+
+#: erpnext/cheques
+msgid "Please set {0} for {1} in Cheque Settings of company {2}."
+msgstr "يرجى تحديد {0} لـ {1} في إعدادات الشيكات للشركة {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Only {1} can be allocated."
+msgstr "السطر #{0}: يمكن تخصيص {1} فقط."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} is allocated twice."
+msgstr "السطر #{0}: {1} مخصص مرتين."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} is not an endorsed cheque returned by {2}."
+msgstr "السطر #{0}: {1} ليس شيكاً مظهَّراً أعاده {2}."
+
+#: erpnext/cheques
+msgid "Row #{0}: {1} must be a submitted invoice of {2} on account {3} in company {4}."
+msgstr "السطر #{0}: {1} يجب أن تكون فاتورة معتمدة لـ {2} على الحساب {3} في الشركة {4}."
+
+#: erpnext/cheques
+msgid "Row #{0}: Allocated amount must be greater than zero."
+msgstr "السطر #{0}: يجب أن يكون المبلغ المخصص أكبر من صفر."
+
+#: erpnext/cheques
+msgid "Row #{0}: Allocated amount {1} exceeds the outstanding {2} of {3}."
+msgstr "السطر #{0}: المبلغ المخصص {1} يتجاوز المتبقي {2} على {3}."
+
+#: erpnext/cheques
+msgid "{0} exceeds what is outstanding on installment plan {1} ({2})."
+msgstr "{0} يتجاوز المتبقي على خطة التقسيط {1} ({2})."
+
+#: erpnext/cheques
+msgid "Installment plan {0} completed"
+msgstr "اكتملت خطة التقسيط {0}"
+
+#: erpnext/cheques
+msgid "Installment plan {0} has an outstanding again"
+msgstr "عاد رصيد متبقٍ على خطة التقسيط {0}"
+
+#: erpnext/cheques
+msgid "{0} cannot be cancelled: {1} was posted on installment plan {2} after it. Cancel it first."
+msgstr "لا يمكن إلغاء {0}: رُحّل {1} على خطة التقسيط {2} بعده. ألغه أولاً."
+
+#: erpnext/cheques
+msgid "Installment plan {0} is {1}: {2} is not possible."
+msgstr "خطة التقسيط {0} حالتها {1}: لا يمكن تنفيذ {2}."
+
+#: erpnext/cheques
+msgid "Installment plan {0} is {1}. Cancel its closure first."
+msgstr "خطة التقسيط {0} حالتها {1}. ألغِ إغلاقها أولاً."
+
+#: erpnext/cheques
+msgid "Cheque {0} belongs to installment plan {1}, closed by {2}. Cancel the closure first."
+msgstr "الشيك {0} ضمن خطة التقسيط {1} المغلقة بـ {2}. ألغِ الإغلاق أولاً."
+
+#: erpnext/cheques
+msgid "Please set the Exchange Gain / Loss Account in company {0}."
+msgstr "يرجى تحديد حساب أرباح / خسائر فروقات العملة في الشركة {0}."
+
+#: erpnext/cheques
+msgid "Cheque journal amounts cannot be negative."
+msgstr "لا يمكن أن تكون مبالغ قيود الشيكات سالبة."
+
+#: erpnext/cheques
+msgid "Exchange rate is required for account {0}."
+msgstr "سعر الصرف مطلوب للحساب {0}."
+
+#: erpnext/cheques
+msgid "Exchange difference"
+msgstr "فرق عملة"
+
+#: erpnext/cheques
+msgid "Cheque journal {0} is not balanced in company currency (difference {1})."
+msgstr "قيد الشيك {0} غير متوازن بعملة الشركة (الفرق {1})."
+
+#: erpnext/cheques
+msgid "Cheque {0} would leave a residue of {1} / {2} (company currency) in {3}."
+msgstr "الشيك {0} سيترك رصيداً متبقياً {1} / {2} (عملة الشركة) في {3}."
+
+#: erpnext/cheques
+msgid "Cheque {0} should carry {1} in account {2}, but the ledger shows {3}. Run the Cheque GL Reconciliation before continuing."
+msgstr "يجب أن يحمل الشيك {0} مبلغ {1} في الحساب {2}، لكن دفتر الأستاذ يُظهر {3}. شغّل مطابقة حسابات الشيكات قبل المتابعة."
+
+#: erpnext/cheques
+msgid "Return journal of cheque {0} has no party row."
+msgstr "قيد رجوع الشيك {0} لا يحتوي سطر طرف."
+
+#: erpnext/cheques
+msgid "Cheque {0} does not exist."
+msgstr "الشيك {0} غير موجود."
+
+#: erpnext/cheques
+msgid "Invalid target status {0} for {1}."
+msgstr "الحالة الهدف {0} غير صالحة لـ {1}."
+
+#: erpnext/cheques
+msgid "{0} cannot be cancelled because a later operation exists on cheque {1} ({2}). Cancel the later operations first."
+msgstr "لا يمكن إلغاء {0} لوجود عملية لاحقة على الشيك {1} ({2}). ألغِ العمليات اللاحقة أولاً."
+
+#: erpnext/cheques
+msgid "none"
+msgstr "لا يوجد"
+
+#: erpnext/cheques
+msgid "{0} cancelled"
+msgstr "أُلغي {0}"
+
+#: erpnext/cheques
+msgid "Outstanding {0} from the Payment Ledger"
+msgstr "المتبقي {0} من دفتر الدفعات"
+
+#: erpnext/cheques
+msgid "Cheque {0} of {1} ({2}) was due on {3} and is still in the safe"
+msgstr "الشيك {0} من {1} ({2}) استحق في {3} وما زال في الخزنة"
+
+#: erpnext/cheques
+msgid "Cheque {0} of {1} ({2}) is due on {3}: deposit it"
+msgstr "الشيك {0} من {1} ({2}) يستحق في {3}: أودِعه"
+
+#: erpnext/cheques
+msgid "Issued cheque {0} to {1} ({2}) is due on {3}: make sure the funds are available"
+msgstr "الشيك الصادر {0} إلى {1} ({2}) يستحق في {3}: تأكد من توفر الرصيد"
+
+#: erpnext/cheques
+msgid "Cheque {0} ({1}) endorsed with recourse to {2} is not confirmed {3} days after its due date"
+msgstr "الشيك {0} ({1}) المظهَّر مع حق الرجوع إلى {2} لم يُؤكَّد بعد {3} يوماً من استحقاقه"
+
+#: erpnext/cheques
+msgid "Installment plan {0} of {1}: {2} overdue in {3} installment(s) as of {4}"
+msgstr "خطة التقسيط {0} لـ {1}: {2} متأخرة في {3} قسط حتى {4}"
+
+#: erpnext/cheques
+msgid "Cheque {0} of {1} ({2}) was returned: {3} (return no. {4})"
+msgstr "رجع الشيك {0} من {1} ({2}): {3} (الرجوع رقم {4})"
+
+#: erpnext/cheques
+msgid "Cannot derive an exchange rate for a zero amount."
+msgstr "لا يمكن استنتاج سعر صرف لمبلغ صفري."
+
+#: erpnext/cheques
+msgid "Cannot book {0} at a company currency value of exactly {1}."
+msgstr "لا يمكن تسجيل {0} بقيمة {1} تماماً بعملة الشركة."
+
+#: erpnext/cheques
+msgid "Account {0} has cheque movements after {1} (e.g. {2}). Revalue it on the date of its latest movement or later, so that each cheque leaves the account at its revalued value."
+msgstr "على الحساب {0} حركات شيكات بعد {1} (مثل {2}). أعد تقييمه بتاريخ آخر حركة أو بعده، ليخرج كل شيك من الحساب بقيمته المعاد تقييمها."
+
+#: erpnext/cheques
+msgid "Cheques revalued by {0} moved afterwards ({1}). Cancel those operations first."
+msgstr "الشيكات المعاد تقييمها بـ {0} تحركت بعد ذلك ({1}). ألغِ تلك العمليات أولاً."
+
+#: erpnext/cheques
+msgid "Exchange Rate Revaluation journal {0} revalued these cheques after {1}. Cancel it first."
+msgstr "قيد إعادة تقييم العملات {0} أعاد تقييم هذه الشيكات بعد {1}. ألغه أولاً."
+
+#: erpnext/cheques
+msgid "Operation {0} is not allowed on an {1} cheque with status {2}."
+msgstr "العملية {0} غير مسموحة على شيك {1} حالته {2}."
+
+#: erpnext/cheques
+msgid "New"
+msgstr "جديد"
+
+#: erpnext/cheques
+msgid "Invalid Cheque Operation"
+msgstr "عملية شيك غير صالحة"
+
+#: erpnext/cheques
+msgid "You need the {0} role to perform the cheque operation {1}."
+msgstr "تحتاج صلاحية {0} لتنفيذ عملية الشيك {1}."
+
+#: erpnext/cheques
+msgid "From Date"
+msgstr "من تاريخ"
+
+#: erpnext/cheques
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#: erpnext/cheques
+msgid "Period"
+msgstr "الفترة"
+
+#: erpnext/cheques
+msgid "From"
+msgstr "من"
+
+#: erpnext/cheques
+msgid "To"
+msgstr "إلى"
+
+#: erpnext/cheques
+msgid "Net"
+msgstr "الصافي"
+
+#: erpnext/cheques
+msgid "Documents"
+msgstr "المستندات"
+
+#: erpnext/cheques
+msgid "Account"
+msgstr "الحساب"
+
+#: erpnext/cheques
+msgid "Only Differences"
+msgstr "الفروقات فقط"
+
+#: erpnext/cheques
+msgid "Matches"
+msgstr "مطابق"
+
+#: erpnext/cheques
+msgid "GL Balance (Company Currency)"
+msgstr "رصيد الأستاذ (عملة الشركة)"
+
+#: erpnext/cheques
+msgid "Explanation"
+msgstr "التفسير"
+
+#: erpnext/cheques
+msgid "Open Cheques Only"
+msgstr "الشيكات المفتوحة فقط"
+
+#: erpnext/cheques
+msgid "Drawer"
+msgstr "الساحب"
+
+#: erpnext/cheques
+msgid "Company Currency"
+msgstr "عملة الشركة"
+
+#: erpnext/cheques
+msgid "Received / Issued"
+msgstr "تاريخ الاستلام / الإصدار"
+
+#: erpnext/cheques
+msgid "Endorsed On"
+msgstr "تاريخ التظهير"
+
+#: erpnext/cheques
+msgid "Liability (Company Currency)"
+msgstr "الالتزام (عملة الشركة)"
+
+#: erpnext/cheques
+msgid "Days Past Due"
+msgstr "أيام بعد الاستحقاق"
+
+#: erpnext/cheques
+msgid "Confirmation Overdue"
+msgstr "تأكيد متأخر"
+
+#: erpnext/cheques
+msgid "Accepted (Without Recourse)"
+msgstr "المقبول (بدون حق الرجوع)"
+
+#: erpnext/cheques
+msgid "Confirmed On"
+msgstr "تاريخ التأكيد"
+
+#: erpnext/cheques
+msgid "Owed to Endorsee"
+msgstr "المستحق للمظهَّر له"
+
+#: erpnext/cheques
+msgid "Installment Status"
+msgstr "حالة القسط"
+
+#: erpnext/cheques
+msgid "Include Completed and Closed Plans"
+msgstr "تضمين الخطط المكتملة والمغلقة"
+
+#: erpnext/cheques
+msgid "Installment"
+msgstr "القسط"
+
+#: erpnext/cheques
+msgid "Pending Cheques (Details)"
+msgstr "شيكات قيد التحصيل (التفاصيل)"
+
+#: erpnext/cheques
+msgid "Only Plans with Differences"
+msgstr "الخطط التي فيها فروقات فقط"
+
+#: erpnext/cheques
+msgid "Date"
+msgstr "التاريخ"
+
+#: erpnext/cheques
+msgid "External credits allocated to this cheque's debt (R3) are not on its dimension in GL"
+msgstr "دفعات خارجية مخصصة على دين هذا الشيك (R3) غير مسجلة على بُعده في الأستاذ"
+
+#: erpnext/cheques
+msgid "Against {0}; no cheque dimension, not distributed in GL"
+msgstr "مقابل {0}؛ بدون بُعد شيك، وغير موزعة في الأستاذ"
+
+#: erpnext/cheques
+msgid "Balance on the installments account that no plan explains"
+msgstr "رصيد على حساب الأقساط لا تفسره أي خطة"
+
+#: erpnext/cheques
+msgid "Difference not explained by external credits: review the ledger"
+msgstr "فرق لا تفسره الدفعات الخارجية: راجع دفتر الأستاذ"
+
+#: erpnext/cheques
+msgid "Plan reconciled through the Payment Ledger; GL keeps {0} on the cheque dimensions"
+msgstr "الخطة مسوّاة عبر دفتر الدفعات؛ ويبقى في الأستاذ {0} على أبعاد الشيكات"
+
+#: erpnext/cheques
+msgid "From Return Date"
+msgstr "من تاريخ الرجوع"
+
+#: erpnext/cheques
+msgid "To Return Date"
+msgstr "إلى تاريخ الرجوع"
+
+#: erpnext/cheques
+msgid "Include Settled"
+msgstr "تضمين المسدَّدة"
+
+#: erpnext/cheques
+msgid "Days Since Return"
+msgstr "أيام منذ الرجوع"
+
+#: erpnext/cheques
+msgid "Party Returned Cheques"
+msgstr "شيكات الطرف الراجعة"
+
+#: erpnext/cheques
+msgid "<span class=\"h4\"><b>Cheques &amp; Installments</b></span>"
+msgstr "<span class=\"h4\"><b>الشيكات والأقساط</b></span>"
+
+#: erpnext/cheques
+msgctxt "Cheque Entry"
+msgid "Issue"
+msgstr "إصدار"
+
+#: erpnext/cheques
+msgctxt "Cheque Entry"
+msgid "Entry Type"
+msgstr "نوع السند"
+
+#: erpnext/cheques
+msgctxt "Cheque Entry Item"
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Clear"
+msgstr "صرف"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Return"
+msgstr "رجوع"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Deposit"
+msgstr "إيداع"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Write Off"
+msgstr "إعدام"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Items"
+msgstr "الشيكات"
+
+#: erpnext/cheques
+msgctxt "Cheque Operation"
+msgid "Paid To"
+msgstr "حساب الاستلام / الدفع"
+
+#: erpnext/cheques
+msgctxt "Cheque Installment Closure"
+msgid "Write Off"
+msgstr "إعدام"
+
+#: erpnext/cheques
+msgctxt "Cheque Installment Closure"
+msgid "Items"
+msgstr "الديون المُغلقة"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Return"
+msgstr "الرجوع"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Returned"
+msgstr "راجع"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Settled"
+msgstr "مسدَّد"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Location"
+msgstr "مكان الشيك"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Bank"
+msgstr "البنك"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Party"
+msgstr "الطرف"
+
+#: erpnext/cheques
+msgctxt "Cheque"
+msgid "Amount"
+msgstr "المبلغ"
+
+#: erpnext/cheques
+msgctxt "Cheque Entry"
+msgid "Party"
+msgstr "الطرف"
+
+#: erpnext/cheques
+msgctxt "Cheque Entry"
+msgid "Party Account"
+msgstr "حساب الطرف"
+
+#: erpnext/cheques
+msgctxt "Cheque History"
+msgid "Operation"
+msgstr "العملية"
+
+#: erpnext/cheques
+msgctxt "Cheque Installment"
+msgid "Paid"
+msgstr "المسدَّد"
+
+#: erpnext/cheques
+msgctxt "Cheque Installment"
+msgid "Status"
+msgstr "الحالة"
+#: erpnext/cheques
+msgid "Create Default Accounts"
+msgstr "إنشاء الحسابات الافتراضية"
+
+#: erpnext/cheques
+msgid "Adds the missing cheque accounts in this currency to the chart of accounts and fills the empty fields below. Existing values are kept."
+msgstr "يضيف حسابات الشيكات الناقصة بهذه العملة إلى دليل الحسابات ويعبّئ الحقول الفارغة أدناه. القيم الموجودة لا تتغير."
+
+#: erpnext/cheques
+msgid "{0} accounts created"
+msgstr "تم إنشاء {0} حساب"
+
